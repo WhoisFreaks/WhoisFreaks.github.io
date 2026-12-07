@@ -1888,13 +1888,11 @@ main().catch((err) => {
 
 ```javascript
 // IP to Country Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/country
-// Run: WHOISFREAKS_API_KEY=your_api_key node DbIpCountryStatus.js
-const { ApiClient, DatabasesIPGeolocationApi } = require("whoisfreaks-js");
+// Run (public endpoint, no API key needed): node DbIpCountryStatus.js
+const { DatabasesIPGeolocationApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesIPGeolocationApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPGeolocationApi();
 
 // dbIpCountryStatus() takes no parameters.
 async function main() {
@@ -1947,13 +1945,11 @@ main().catch((err) => {
 
 ```javascript
 // IP to City Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/city
-// Run: WHOISFREAKS_API_KEY=your_api_key node DbIpCityStatus.js
-const { ApiClient, DatabasesIPGeolocationApi } = require("whoisfreaks-js");
+// Run (public endpoint, no API key needed): node DbIpCityStatus.js
+const { DatabasesIPGeolocationApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesIPGeolocationApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPGeolocationApi();
 
 // dbIpCityStatus() takes no parameters.
 async function main() {
@@ -2040,13 +2036,11 @@ main().catch((err) => {
 
 ```javascript
 // ASN WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/asn/whois
-// Run: WHOISFREAKS_API_KEY=your_api_key node DbAsnWhoisStatus.js
-const { ApiClient, DatabasesASNWHOISApi } = require("whoisfreaks-js");
+// Run (public endpoint, no API key needed): node DbAsnWhoisStatus.js
+const { DatabasesASNWHOISApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesASNWHOISApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesASNWHOISApi();
 
 // dbAsnWhoisStatus() takes no parameters.
 async function main() {
@@ -2101,13 +2095,11 @@ main().catch((err) => {
 
 ```javascript
 // IP WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/whois
-// Run: WHOISFREAKS_API_KEY=your_api_key node DbIpWhoisStatus.js
-const { ApiClient, DatabasesIPWHOISApi } = require("whoisfreaks-js");
+// Run (public endpoint, no API key needed): node DbIpWhoisStatus.js
+const { DatabasesIPWHOISApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesIPWHOISApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPWHOISApi();
 
 // dbIpWhoisStatus() takes no parameters.
 async function main() {
@@ -2162,13 +2154,11 @@ main().catch((err) => {
 
 ```javascript
 // IP Security Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/security
-// Run: WHOISFREAKS_API_KEY=your_api_key node DbIpSecurityStatus.js
-const { ApiClient, DatabasesIPSecurityApi } = require("whoisfreaks-js");
+// Run (public endpoint, no API key needed): node DbIpSecurityStatus.js
+const { DatabasesIPSecurityApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesIPSecurityApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPSecurityApi();
 
 // dbIpSecurityStatus() takes no parameters.
 async function main() {
@@ -2223,15 +2213,13 @@ main().catch((err) => {
 
 ```javascript
 // Download a sample of the phishing threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key node DownloadThreatFeedPhishingSample.js
+// Run (public endpoint, no API key needed): node DownloadThreatFeedPhishingSample.js
 const fs = require("node:fs");
 const path = require("node:path");
-const { ApiClient, DatabasesThreatFeedApi } = require("whoisfreaks-js");
+const { DatabasesThreatFeedApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesThreatFeedApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedPhishingSample() takes no parameters.
 async function main() {
@@ -2286,15 +2274,13 @@ main().catch((err) => {
 
 ```javascript
 // Download a sample of the malware threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/malware/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key node DownloadThreatFeedMalwareSample.js
+// Run (public endpoint, no API key needed): node DownloadThreatFeedMalwareSample.js
 const fs = require("node:fs");
 const path = require("node:path");
-const { ApiClient, DatabasesThreatFeedApi } = require("whoisfreaks-js");
+const { DatabasesThreatFeedApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesThreatFeedApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedMalwareSample() takes no parameters.
 async function main() {
@@ -2349,15 +2335,13 @@ main().catch((err) => {
 
 ```javascript
 // Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key node DownloadThreatFeedSpamSample.js
+// Run (public endpoint, no API key needed): node DownloadThreatFeedSpamSample.js
 const fs = require("node:fs");
 const path = require("node:path");
-const { ApiClient, DatabasesThreatFeedApi } = require("whoisfreaks-js");
+const { DatabasesThreatFeedApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesThreatFeedApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedSpamSample() takes no parameters.
 async function main() {

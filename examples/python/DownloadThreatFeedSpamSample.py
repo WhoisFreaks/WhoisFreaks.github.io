@@ -1,14 +1,14 @@
 """Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedSpamSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedSpamSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)

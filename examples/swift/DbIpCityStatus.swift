@@ -1,7 +1,7 @@
 // IP to City Snapshot Status
 //
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -10,6 +10,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let result = try await DatabasesIPGeolocationAPI.dbIpCityStatus()

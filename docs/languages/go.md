@@ -34,7 +34,7 @@ You need Go 1.18 or later. Create a module and add the SDK:
 ```bash
 mkdir whoisfreaks-test && cd whoisfreaks-test
 go mod init whoisfreaks-test
-go get github.com/WhoisFreaks/whoisfreaks-go@v0.27.0
+go get github.com/WhoisFreaks/whoisfreaks-go@v0.28.0
 ```
 
 Create `main.go`:
@@ -2677,7 +2677,7 @@ func main() {
 // Runnable example: IP to Country Snapshot Status (GET /v3.3/status/snapshot/ip/country)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -2686,15 +2686,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesIPGeolocationAPI.DbIpCountryStatus(ctx).Execute()
@@ -2767,7 +2765,7 @@ func main() {
 // Runnable example: IP to City Snapshot Status (GET /v3.3/status/snapshot/ip/city)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -2776,15 +2774,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesIPGeolocationAPI.DbIpCityStatus(ctx).Execute()
@@ -2911,7 +2907,7 @@ func main() {
 // Runnable example: ASN WHOIS Snapshot Status (GET /v3.3/status/snapshot/asn/whois)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -2920,15 +2916,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesASNWHOISAPI.DbAsnWhoisStatus(ctx).Execute()
@@ -3003,7 +2997,7 @@ func main() {
 // Runnable example: IP WHOIS Snapshot Status (GET /v3.3/status/snapshot/ip/whois)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -3012,15 +3006,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesIPWHOISAPI.DbIpWhoisStatus(ctx).Execute()
@@ -3095,7 +3087,7 @@ func main() {
 // Runnable example: IP Security Snapshot Status (GET /v3.3/status/snapshot/ip/security)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -3104,15 +3096,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesIPSecurityAPI.DbIpSecurityStatus(ctx).Execute()
@@ -3188,7 +3178,7 @@ func main() {
 // Runnable example: Download a sample of the phishing threat feed (CSV) (GET /v3.4/download/threat-feed/phishing/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -3204,9 +3194,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedPhishingSample(ctx).Execute()
@@ -3293,7 +3282,7 @@ func main() {
 // Runnable example: Download a sample of the malware threat feed (CSV) (GET /v3.4/download/threat-feed/malware/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -3309,9 +3298,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedMalwareSample(ctx).Execute()
@@ -3398,7 +3386,7 @@ func main() {
 // Runnable example: Download a sample of the spam threat feed (CSV) (GET /v3.4/download/threat-feed/spam/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -3414,9 +3402,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedSpamSample(ctx).Execute()

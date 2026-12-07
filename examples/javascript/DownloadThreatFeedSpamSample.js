@@ -1,13 +1,11 @@
 // Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key node DownloadThreatFeedSpamSample.js
+// Run (public endpoint, no API key needed): node DownloadThreatFeedSpamSample.js
 const fs = require("node:fs");
 const path = require("node:path");
-const { ApiClient, DatabasesThreatFeedApi } = require("whoisfreaks-js");
+const { DatabasesThreatFeedApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesThreatFeedApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedSpamSample() takes no parameters.
 async function main() {

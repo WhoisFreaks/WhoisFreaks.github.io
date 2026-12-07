@@ -15,7 +15,7 @@ The official **WhoisFreaks Java SDK**: a complete client for WHOIS, DNS, SSL, do
 <dependency>
   <groupId>com.whoisfreaks</groupId>
   <artifactId>whoisfreaks</artifactId>
-  <version>0.27.0</version>
+  <version>0.28.0</version>
 </dependency>
 ```
 
@@ -62,7 +62,7 @@ Create `pom.xml`. The `exec.mainClass` property picks the class that `mvn exec:j
     <dependency>
       <groupId>com.whoisfreaks</groupId>
       <artifactId>whoisfreaks</artifactId>
-      <version>0.27.0</version>
+      <version>0.28.0</version>
     </dependency>
   </dependencies>
 
@@ -2149,18 +2149,16 @@ public class DbSubdomainsMonthly {
 // Runnable example: IP to Country Snapshot Status (GET /v3.3/status/snapshot/ip/country)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DbIpCountryStatus
 // Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesIpGeolocationApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 import com.whoisfreaks.client.model.SnapshotStatus;
 
 public class DbIpCountryStatus {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesIpGeolocationApi api = new DatabasesIpGeolocationApi(client);
 
         SnapshotStatus result = api.dbIpCountryStatus();
@@ -2216,18 +2214,16 @@ public class DbIpCountry {
 // Runnable example: IP to City Snapshot Status (GET /v3.3/status/snapshot/ip/city)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DbIpCityStatus
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesIpGeolocationApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 import com.whoisfreaks.client.model.SnapshotStatus;
 
 public class DbIpCityStatus {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesIpGeolocationApi api = new DatabasesIpGeolocationApi(client);
 
         SnapshotStatus result = api.dbIpCityStatus();
@@ -2323,18 +2319,16 @@ public class DbAsnWhois {
 // Runnable example: ASN WHOIS Snapshot Status (GET /v3.3/status/snapshot/asn/whois)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DbAsnWhoisStatus
 // Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesAsnWhoisApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 import com.whoisfreaks.client.model.SnapshotStatus;
 
 public class DbAsnWhoisStatus {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesAsnWhoisApi api = new DatabasesAsnWhoisApi(client);
 
         SnapshotStatus result = api.dbAsnWhoisStatus();
@@ -2392,18 +2386,16 @@ public class DbIpWhois {
 // Runnable example: IP WHOIS Snapshot Status (GET /v3.3/status/snapshot/ip/whois)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DbIpWhoisStatus
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesIpWhoisApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 import com.whoisfreaks.client.model.SnapshotStatus;
 
 public class DbIpWhoisStatus {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesIpWhoisApi api = new DatabasesIpWhoisApi(client);
 
         SnapshotStatus result = api.dbIpWhoisStatus();
@@ -2461,18 +2453,16 @@ public class DbIpSecurity {
 // Runnable example: IP Security Snapshot Status (GET /v3.3/status/snapshot/ip/security)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DbIpSecurityStatus
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesIpSecurityApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 import com.whoisfreaks.client.model.SnapshotStatus;
 
 public class DbIpSecurityStatus {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesIpSecurityApi api = new DatabasesIpSecurityApi(client);
 
         SnapshotStatus result = api.dbIpSecurityStatus();
@@ -2529,11 +2519,10 @@ public class DownloadThreatFeedPhishing {
 // Runnable example: Download a sample of the phishing threat feed (CSV) (GET /v3.4/download/threat-feed/phishing/sample)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DownloadThreatFeedPhishingSample
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesThreatFeedApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -2544,8 +2533,7 @@ import java.nio.file.StandardCopyOption;
 public class DownloadThreatFeedPhishingSample {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesThreatFeedApi api = new DatabasesThreatFeedApi(client);
 
         File download = api.downloadThreatFeedPhishingSample();
@@ -2603,11 +2591,10 @@ public class DownloadThreatFeedMalware {
 // Runnable example: Download a sample of the malware threat feed (CSV) (GET /v3.4/download/threat-feed/malware/sample)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DownloadThreatFeedMalwareSample
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesThreatFeedApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -2618,8 +2605,7 @@ import java.nio.file.StandardCopyOption;
 public class DownloadThreatFeedMalwareSample {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesThreatFeedApi api = new DatabasesThreatFeedApi(client);
 
         File download = api.downloadThreatFeedMalwareSample();
@@ -2677,11 +2663,10 @@ public class DownloadThreatFeedSpam {
 // Runnable example: Download a sample of the spam threat feed (CSV) (GET /v3.4/download/threat-feed/spam/sample)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DownloadThreatFeedSpamSample
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DatabasesThreatFeedApi;
-import com.whoisfreaks.client.auth.ApiKeyAuth;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -2692,8 +2677,7 @@ import java.nio.file.StandardCopyOption;
 public class DownloadThreatFeedSpamSample {
     public static void main(String[] args) throws Exception {
         ApiClient client = Configuration.getDefaultApiClient();
-        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
-        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        // Public endpoint: no API key needed.
         DatabasesThreatFeedApi api = new DatabasesThreatFeedApi(client);
 
         File download = api.downloadThreatFeedSpamSample();

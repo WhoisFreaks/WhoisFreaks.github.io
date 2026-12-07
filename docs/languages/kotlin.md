@@ -12,7 +12,7 @@ The official **WhoisFreaks Kotlin SDK**: a complete client for WHOIS, DNS, SSL, 
 ## Install
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.27.0")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.28.0")
 ```
 
 ## Build from Source
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.27.0")
+    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.28.0")
 }
 
 application {
@@ -1578,12 +1578,11 @@ fun main() {
 // Runnable example: IP to Country Snapshot Status (GET /v3.3/status/snapshot/ip/country)
 // Run it from the Getting Started project: gradle run -PmainClass=DbIpCountryStatusKt
 // Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesIPGeolocationApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesIPGeolocationApi()
 
     val result = api.dbIpCountryStatus()
@@ -1626,12 +1625,11 @@ fun main() {
 // Runnable example: IP to City Snapshot Status (GET /v3.3/status/snapshot/ip/city)
 // Run it from the Getting Started project: gradle run -PmainClass=DbIpCityStatusKt
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesIPGeolocationApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesIPGeolocationApi()
 
     val result = api.dbIpCityStatus()
@@ -1702,12 +1700,11 @@ fun main() {
 // Runnable example: ASN WHOIS Snapshot Status (GET /v3.3/status/snapshot/asn/whois)
 // Run it from the Getting Started project: gradle run -PmainClass=DbAsnWhoisStatusKt
 // Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesASNWHOISApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesASNWHOISApi()
 
     val result = api.dbAsnWhoisStatus()
@@ -1752,12 +1749,11 @@ fun main() {
 // Runnable example: IP WHOIS Snapshot Status (GET /v3.3/status/snapshot/ip/whois)
 // Run it from the Getting Started project: gradle run -PmainClass=DbIpWhoisStatusKt
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesIPWHOISApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesIPWHOISApi()
 
     val result = api.dbIpWhoisStatus()
@@ -1802,12 +1798,11 @@ fun main() {
 // Runnable example: IP Security Snapshot Status (GET /v3.3/status/snapshot/ip/security)
 // Run it from the Getting Started project: gradle run -PmainClass=DbIpSecurityStatusKt
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesIPSecurityApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesIPSecurityApi()
 
     val result = api.dbIpSecurityStatus()
@@ -1851,13 +1846,12 @@ fun main() {
 // Runnable example: Download a sample of the phishing threat feed (CSV) (GET /v3.4/download/threat-feed/phishing/sample)
 // Run it from the Getting Started project: gradle run -PmainClass=DownloadThreatFeedPhishingSampleKt
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesThreatFeedApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 import java.io.File
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesThreatFeedApi()
 
     val download = api.downloadThreatFeedPhishingSample()
@@ -1901,13 +1895,12 @@ fun main() {
 // Runnable example: Download a sample of the malware threat feed (CSV) (GET /v3.4/download/threat-feed/malware/sample)
 // Run it from the Getting Started project: gradle run -PmainClass=DownloadThreatFeedMalwareSampleKt
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesThreatFeedApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 import java.io.File
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesThreatFeedApi()
 
     val download = api.downloadThreatFeedMalwareSample()
@@ -1951,13 +1944,12 @@ fun main() {
 // Runnable example: Download a sample of the spam threat feed (CSV) (GET /v3.4/download/threat-feed/spam/sample)
 // Run it from the Getting Started project: gradle run -PmainClass=DownloadThreatFeedSpamSampleKt
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 import com.whoisfreaks.client.apis.DatabasesThreatFeedApi
-import com.whoisfreaks.client.infrastructure.ApiClient
 import java.io.File
 
 fun main() {
-    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    // Public endpoint: no API key needed.
     val api = DatabasesThreatFeedApi()
 
     val download = api.downloadThreatFeedSpamSample()

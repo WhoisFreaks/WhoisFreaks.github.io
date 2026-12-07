@@ -1,12 +1,13 @@
 # IP Security Snapshot Status
 #
 # Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "json"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
