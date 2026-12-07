@@ -5495,7 +5495,6 @@ paths:
     get:
       tags:
         - Databases - Threat Feed
-      description: Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
       operationId: downloadThreatFeedPhishingSample
       security: []
       summary: Download a sample of the phishing threat feed (CSV)
@@ -5542,7 +5541,6 @@ paths:
     get:
       tags:
         - Databases - Threat Feed
-      description: Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
       operationId: downloadThreatFeedMalwareSample
       security: []
       summary: Download a sample of the malware threat feed (CSV)
@@ -5589,7 +5587,6 @@ paths:
     get:
       tags:
         - Databases - Threat Feed
-      description: Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
       operationId: downloadThreatFeedSpamSample
       security: []
       summary: Download a sample of the spam threat feed (CSV)
