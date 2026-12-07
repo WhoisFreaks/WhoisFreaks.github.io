@@ -6,7 +6,7 @@ Install: see the [PHP guide](../../docs/languages/php.md). Set the `WHOISFREAKS_
 - [`WhoisLive.php`](WhoisLive.php): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.php`](BulkWhois.php): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.php`](WhoisHistory.php): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.php`](WhoisReverse.php): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.php`](WhoisReverse.php): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.php`](DnsLive.php): Live DNS Lookup (`GET /v2.0/dns/live`)

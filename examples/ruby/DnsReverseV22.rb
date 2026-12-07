@@ -3,7 +3,7 @@
 # Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
 #   - value (string, required): IP, CIDR, or record value
 #   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-#   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+#   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 #   - sort_by (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.

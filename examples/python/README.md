@@ -6,7 +6,7 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 - [`WhoisLive.py`](WhoisLive.py): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.py`](BulkWhois.py): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.py`](WhoisHistory.py): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.py`](WhoisReverse.py): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.py`](WhoisReverse.py): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.py`](DnsLive.py): Live DNS Lookup (`GET /v2.0/dns/live`)

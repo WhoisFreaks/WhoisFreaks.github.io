@@ -13,6 +13,7 @@ const api = new DNSApi(client);
 //   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+//   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 async function main() {
   const result = await api.dnsReverse("8.8.8.8", "a", { page: 1 });
   console.log(JSON.stringify(result, null, 2));

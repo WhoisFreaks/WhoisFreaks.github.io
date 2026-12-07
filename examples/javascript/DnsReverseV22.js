@@ -10,7 +10,7 @@ const api = new DNSApi(client);
 // dnsReverseV22(value, type, opts)
 //   value (string, required): IP, CIDR, or record value
 //   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-//   opts.exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 //   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"

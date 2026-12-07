@@ -191,12 +191,12 @@ main().catch((err) => {
 });
 ```
 
-#### Reverse WHOIS lookup by keyword
+#### Reverse WHOIS lookup by keyword, email, owner or company
 
 `GET /v2.0/whois/reverse`
 
 ```javascript
-// Reverse WHOIS lookup by keyword: GET https://api.whoisfreaks.com/v2.0/whois/reverse
+// Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
 // Run: WHOISFREAKS_API_KEY=your_api_key node WhoisReverse.js
 const { ApiClient, WHOISApi } = require("whoisfreaks-js");
 
@@ -205,12 +205,17 @@ const client = ApiClient.instance;
 client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new WHOISApi(client);
 
-// whoisReverse(keyword, opts)
-//   keyword (string, required): Keyword to search across WHOIS records
+// whoisReverse(opts)
+//   opts.keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless ex...
 //   opts.page (number, optional): Page number
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml
+//   opts.email (string, optional): Email address in the WHOIS record, matched exactly or as a regex
+//   opts.owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
+//   opts.company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true
+//   opts.mode (string, optional): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"
+//   opts.exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false; default false
 async function main() {
-  const result = await api.whoisReverse("whoisfreaks", { page: 1 });
+  const result = await api.whoisReverse({ page: 1 });
   console.log(JSON.stringify(result, null, 2));
 }
 
@@ -308,6 +313,7 @@ const api = new DNSApi(client);
 //   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+//   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 async function main() {
   const result = await api.dnsReverse("8.8.8.8", "a", { page: 1 });
   console.log(JSON.stringify(result, null, 2));
@@ -403,7 +409,7 @@ const api = new DNSApi(client);
 // dnsReverseV22(value, type, opts)
 //   value (string, required): IP, CIDR, or record value
 //   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-//   opts.exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 //   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
@@ -437,7 +443,7 @@ const api = new DNSApi(client);
 // dnsReverseV23(value, type, opts)
 //   value (string, required): IP, CIDR, or record value
 //   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-//   opts.exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 //   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"

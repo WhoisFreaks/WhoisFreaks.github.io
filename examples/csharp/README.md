@@ -6,7 +6,7 @@ Install: see the [C# / .NET guide](../../docs/languages/csharp.md). Set the `WHO
 - [`WhoisLive.cs`](WhoisLive.cs): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.cs`](BulkWhois.cs): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.cs`](WhoisHistory.cs): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.cs`](WhoisReverse.cs): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.cs`](WhoisReverse.cs): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.cs`](DnsLive.cs): Live DNS Lookup (`GET /v2.0/dns/live`)

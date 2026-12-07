@@ -20,5 +20,6 @@ with whoisfreaks.ApiClient(config) as client:
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     result = api.dns_reverse("8.8.8.8", "a", page=1)
     print(json.dumps(result.to_dict(), indent=2))

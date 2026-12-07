@@ -15,7 +15,7 @@ The official **WhoisFreaks Java SDK**: a complete client for WHOIS, DNS, SSL, do
 <dependency>
   <groupId>com.whoisfreaks</groupId>
   <artifactId>whoisfreaks</artifactId>
-  <version>0.25.1</version>
+  <version>0.26.0</version>
 </dependency>
 ```
 
@@ -62,7 +62,7 @@ Create `pom.xml`. The `exec.mainClass` property picks the class that `mvn exec:j
     <dependency>
       <groupId>com.whoisfreaks</groupId>
       <artifactId>whoisfreaks</artifactId>
-      <version>0.25.1</version>
+      <version>0.26.0</version>
     </dependency>
   </dependencies>
 
@@ -246,17 +246,22 @@ public class WhoisHistory {
 
 ```
 
-#### Reverse WHOIS lookup by keyword
+#### Reverse WHOIS lookup by keyword, email, owner or company
 
 `GET /v2.0/whois/reverse`
 
 ```java
-// Runnable example: Reverse WHOIS lookup by keyword (GET /v2.0/whois/reverse)
+// Runnable example: Reverse WHOIS lookup by keyword, email, owner or company (GET /v2.0/whois/reverse)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=WhoisReverse
 // Parameters for whoisReverse (GET /v2.0/whois/reverse):
-//   - keyword (string, required): Keyword to search across WHOIS records
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
 //   - page (integer, optional): Page number
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or as a regex.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): default returns each full WHOIS record. mini returns only num, domain_name, create_date...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.WhoisApi;
@@ -270,8 +275,8 @@ public class WhoisReverse {
         auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
         WhoisApi api = new WhoisApi(client);
 
-        // whoisReverse(keyword, page, format); null leaves an optional parameter unset
-        ReverseWhoisResponse result = api.whoisReverse("whoisfreaks", 1, null);
+        // whoisReverse(keyword, page, format, email, owner, company, mode, exact); null leaves an optional parameter unset
+        ReverseWhoisResponse result = api.whoisReverse("whoisfreaks", 1, null, null, null, null, null, null);
         System.out.println(result);
     }
 }
@@ -362,6 +367,7 @@ public class DnsHistorical {
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
@@ -375,8 +381,8 @@ public class DnsReverse {
         auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
         DnsApi api = new DnsApi(client);
 
-        // dnsReverse(value, type, exact, page, format); null leaves an optional parameter unset
-        ReverseDnsResponse result = api.dnsReverse("8.8.8.8", "a", null, 1, null);
+        // dnsReverse(value, type, exact, page, format, sort); null leaves an optional parameter unset
+        ReverseDnsResponse result = api.dnsReverse("8.8.8.8", "a", null, 1, null, null);
         System.out.println(result);
     }
 }
@@ -463,7 +469,7 @@ public class DnsHistoricalV23 {
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -499,7 +505,7 @@ public class DnsReverseV22 {
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.

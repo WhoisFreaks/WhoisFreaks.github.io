@@ -181,12 +181,12 @@ with whoisfreaks.ApiClient(config) as client:
     print(json.dumps(result.to_dict(), indent=2))
 ```
 
-#### Reverse WHOIS lookup by keyword
+#### Reverse WHOIS lookup by keyword, email, owner or company
 
 `GET /v2.0/whois/reverse`
 
 ```python
-"""Reverse WHOIS lookup by keyword: GET https://api.whoisfreaks.com/v2.0/whois/reverse
+"""Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
 
 Run it with your API key in the environment:
     WHOISFREAKS_API_KEY=your_api_key python WhoisReverse.py
@@ -203,10 +203,15 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.WHOISApi(client)
 
     # whois_reverse parameters:
-    #   keyword (str, required): Keyword to search across WHOIS records
+    #   keyword (str, optional, keyword): Domain keyword to search for. Matches every domain that contains it unless ex...
     #   page (int, optional, keyword): Page number
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml
-    result = api.whois_reverse("whoisfreaks", page=1)
+    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or as a regex
+    #   owner (str, optional, keyword): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
+    #   company (str, optional, keyword): Company name in the WHOIS record. Matched as a phrase unless exact is true
+    #   mode (str, optional, keyword): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"
+    #   exact (bool, optional, keyword): Set true to match keyword, owner or company exactly. Defaults to false; default False
+    result = api.whois_reverse(page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
 
@@ -302,6 +307,7 @@ with whoisfreaks.ApiClient(config) as client:
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     result = api.dns_reverse("8.8.8.8", "a", page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
@@ -394,7 +400,7 @@ with whoisfreaks.ApiClient(config) as client:
     # dns_reverse_v22 parameters:
     #   value (str, required): IP, CIDR, or record value
     #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-    #   exact (bool, optional, keyword): When false the value is matched as a substring, which is far slower than an e...; default True
+    #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
@@ -427,7 +433,7 @@ with whoisfreaks.ApiClient(config) as client:
     # dns_reverse_v23 parameters:
     #   value (str, required): IP, CIDR, or record value
     #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-    #   exact (bool, optional, keyword): When false the value is matched as a substring, which is far slower than an e...; default True
+    #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"

@@ -17,7 +17,7 @@ with whoisfreaks.ApiClient(config) as client:
     # dns_reverse_v22 parameters:
     #   value (str, required): IP, CIDR, or record value
     #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-    #   exact (bool, optional, keyword): When false the value is matched as a substring, which is far slower than an e...; default True
+    #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"

@@ -214,12 +214,12 @@ main().catch(async (err: unknown) => {
 });
 ```
 
-#### Reverse WHOIS lookup by keyword
+#### Reverse WHOIS lookup by keyword, email, owner or company
 
 `GET /v2.0/whois/reverse`
 
 ```typescript
-// Reverse WHOIS lookup by keyword: GET https://api.whoisfreaks.com/v2.0/whois/reverse
+// Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
 // Run: WHOISFREAKS_API_KEY=your_api_key npx tsx WhoisReverse.ts
 import { Configuration, WHOISApi, ResponseError } from "whoisfreaks";
 
@@ -227,12 +227,17 @@ import { Configuration, WHOISApi, ResponseError } from "whoisfreaks";
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new WHOISApi(config);
 
-// whoisReverse({ keyword, page?, format? })
-//   keyword (string, required): Keyword to search across WHOIS records
+// whoisReverse({ keyword?, page?, format?, email?, owner?, company?, mode?, exact? })
+//   keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless ex...
 //   page (number, optional): Page number
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out
+//   email (string, optional): Email address in the WHOIS record, matched exactly or as a regex
+//   owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
+//   company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true
+//   mode ("default" | "mini", optional): default returns each full WHOIS record. mini returns only num, domain_name, c...; default "default"
+//   exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false; default false
 async function main(): Promise<void> {
-  const result = await api.whoisReverse({ keyword: "whoisfreaks", page: 1 });
+  const result = await api.whoisReverse({ page: 1 });
   console.log(JSON.stringify(result, null, 2));
 }
 
@@ -333,12 +338,13 @@ import { Configuration, DNSApi, ResponseError } from "whoisfreaks";
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new DNSApi(config);
 
-// dnsReverse({ value, type, exact?, page?, format? })
+// dnsReverse({ value, type, exact?, page?, format?, sort? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
 //   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
+//   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 async function main(): Promise<void> {
   const result = await api.dnsReverse({ value: "8.8.8.8", type: "a", page: 1 });
   console.log(JSON.stringify(result, null, 2));
@@ -443,7 +449,7 @@ const api = new DNSApi(config);
 // dnsReverseV22({ value, type, exact?, page?, sort?, sortBy?, format? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
-//   exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 //   sortBy ("firstSeen" | "lastSeen", optional): Field to sort on. Only applies when sort is given; default "lastSeen"
@@ -480,7 +486,7 @@ const api = new DNSApi(config);
 // dnsReverseV23({ value, type, exact?, page?, sort?, sortBy?, format? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
-//   exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 //   sortBy ("firstSeen" | "lastSeen", optional): Field to sort on. Only applies when sort is given; default "lastSeen"

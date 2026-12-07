@@ -6,7 +6,7 @@ Install: see the [TypeScript guide](../../docs/languages/typescript.md). Set the
 - [`WhoisLive.ts`](WhoisLive.ts): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.ts`](BulkWhois.ts): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.ts`](WhoisHistory.ts): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.ts`](WhoisReverse.ts): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.ts`](WhoisReverse.ts): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.ts`](DnsLive.ts): Live DNS Lookup (`GET /v2.0/dns/live`)
