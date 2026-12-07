@@ -7,6 +7,8 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 - [`BulkWhois.kt`](BulkWhois.kt): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.kt`](WhoisHistory.kt): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.kt`](WhoisReverse.kt): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.kt`](WhoisReverseCount.kt): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.kt`](WhoisReverseV3.kt): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.kt`](DnsLive.kt): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 
 ## SSL
 - [`SslLookup.kt`](SslLookup.kt): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.kt`](SslLookupV2.kt): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.kt`](Geolocation.kt): IP Geolocation Lookup (`GET /v1.0/geolocation`)

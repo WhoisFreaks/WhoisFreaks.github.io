@@ -1,18 +1,18 @@
 # Endpoint Reference
 
-The WhoisFreaks API exposes **97 endpoints** across **25 categories**, organized into 3 sections. Every endpoint is available in all 10 SDKs.
+The WhoisFreaks API exposes **100 endpoints** across **25 categories**, organized into 3 sections. Every endpoint is available in all 10 SDKs.
 
 ## API Solutions
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-29 endpoints across 13 categories. See the [API Solutions overview](api-solutions.md).
+32 endpoints across 13 categories. See the [API Solutions overview](api-solutions.md).
 
-- [WHOIS](whois.md): 4 endpoints
+- [WHOIS](whois.md): 6 endpoints
 - [DNS](dns.md): 8 endpoints
 - [Domain Availability](domain-availability.md): 2 endpoints
 - [Typosquatting](typosquatting.md): 2 endpoints
-- [SSL](ssl.md): 1 endpoint
+- [SSL](ssl.md): 2 endpoints
 - [Geolocation](geolocation.md): 2 endpoints
 - [Subdomains](subdomains.md): 1 endpoint
 - [IP Reputation](ip-reputation.md): 4 endpoints
@@ -56,6 +56,8 @@ Manage your account, monitor API usage and credits, and rotate your API key.
 | API Solutions | WHOIS | POST | `/v2.0/bulkwhois/live` | `bulkWhois` |
 | API Solutions | WHOIS | GET | `/v2.0/whois/history` | `whoisHistory` |
 | API Solutions | WHOIS | GET | `/v2.0/whois/reverse` | `whoisReverse` |
+| API Solutions | WHOIS | GET | `/v2.0/whois/reverse/count` | `whoisReverseCount` |
+| API Solutions | WHOIS | GET | `/v3.0/whois/reverse` | `whoisReverseV3` |
 | API Solutions | DNS | GET | `/v2.0/dns/live` | `dnsLive` |
 | API Solutions | DNS | GET | `/v2.0/dns/historical` | `dnsHistorical` |
 | API Solutions | DNS | GET | `/v2.1/dns/reverse` | `dnsReverse` |
@@ -69,6 +71,7 @@ Manage your account, monitor API usage and credits, and rotate your API key.
 | API Solutions | Typosquatting | GET | `/v3.0/domain/typos` | `typosquatting` |
 | API Solutions | Typosquatting | GET | `/v3.0/subdomains/typos` | `subdomainTyposquatting` |
 | API Solutions | SSL | GET | `/v1.0/ssl/live` | `sslLookup` |
+| API Solutions | SSL | GET | `/v2.0/ssl/live` | `sslLookupV2` |
 | API Solutions | Geolocation | GET | `/v1.0/geolocation` | `geolocation` |
 | API Solutions | Geolocation | POST | `/v1.0/geolocation` | `bulkGeolocation` |
 | API Solutions | Subdomains | GET | `/v1.0/subdomains` | `subdomains` |

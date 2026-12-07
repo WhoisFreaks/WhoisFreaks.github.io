@@ -34,7 +34,7 @@ You need Go 1.18 or later. Create a module and add the SDK:
 ```bash
 mkdir whoisfreaks-test && cd whoisfreaks-test
 go mod init whoisfreaks-test
-go get github.com/WhoisFreaks/whoisfreaks-go@v0.26.0
+go get github.com/WhoisFreaks/whoisfreaks-go@v0.27.0
 ```
 
 Create `main.go`:
@@ -116,7 +116,7 @@ func main() {
 
 ## Endpoints
 
-All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -274,6 +274,92 @@ func main() {
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.WHOISAPI.WhoisReverse(ctx).Keyword("whoisfreaks").Page(1).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	out, _ := json.MarshalIndent(result, "", "  ")
+	fmt.Println(string(out))
+}
+
+```
+
+#### Count reverse WHOIS matches
+
+`GET /v2.0/whois/reverse/count`
+
+```go
+// Runnable example: Count reverse WHOIS matches (GET /v2.0/whois/reverse/count)
+// Run it from the Getting Started module: save it as main.go, then `go run .`
+// Parameters for whoisReverseCount (GET /v2.0/whois/reverse/count):
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
+)
+
+func main() {
+	// Set the API key once on the context; every call made with ctx sends it.
+	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
+		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
+
+	result, _, err := client.WHOISAPI.WhoisReverseCount(ctx).Keyword("whoisfreaks").Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	out, _ := json.MarshalIndent(result, "", "  ")
+	fmt.Println(string(out))
+}
+
+```
+
+#### Reverse WHOIS lookup by email (v3.0)
+
+`GET /v3.0/whois/reverse`
+
+```go
+// Runnable example: Reverse WHOIS lookup by email (v3.0) (GET /v3.0/whois/reverse)
+// Run it from the Getting Started module: save it as main.go, then `go run .`
+// Parameters for whoisReverseV3 (GET /v3.0/whois/reverse):
+//   - email (string, required): Email address to search for, matched exactly or with * as a wildcard.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - pageToken (string, optional): nextPageToken from the previous response. Leave out for the first page.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
+)
+
+func main() {
+	// Set the API key once on the context; every call made with ctx sends it.
+	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
+		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
+
+	result, _, err := client.WHOISAPI.WhoisReverseV3(ctx).Email("admin@example.com").Execute()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -839,6 +925,47 @@ func main() {
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.SSLAPI.SslLookup(ctx).DomainName("whoisfreaks.com").Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	out, _ := json.MarshalIndent(result, "", "  ")
+	fmt.Println(string(out))
+}
+
+```
+
+#### SSL certificate lookup (v2.0)
+
+`GET /v2.0/ssl/live`
+
+```go
+// Runnable example: SSL certificate lookup (v2.0) (GET /v2.0/ssl/live)
+// Run it from the Getting Started module: save it as main.go, then `go run .`
+// Parameters for sslLookupV2 (GET /v2.0/ssl/live):
+//   - domainName (string, required): Domain to fetch the certificates for
+//   - chain (boolean, optional): Set true to include the full certificate chain, up to the root.
+//   - sslRaw (boolean, optional): Set true to include the raw PEM text of the certificates.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
+)
+
+func main() {
+	// Set the API key once on the context; every call made with ctx sends it.
+	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
+		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
+
+	result, _, err := client.SSLAPI.SslLookupV2(ctx).DomainName("whoisfreaks.com").Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

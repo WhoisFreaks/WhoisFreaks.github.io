@@ -7,6 +7,8 @@ Install: see the [Java guide](../../docs/languages/java.md). Set the `WHOISFREAK
 - [`BulkWhois.java`](BulkWhois.java): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.java`](WhoisHistory.java): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.java`](WhoisReverse.java): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.java`](WhoisReverseCount.java): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.java`](WhoisReverseV3.java): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.java`](DnsLive.java): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [Java guide](../../docs/languages/java.md). Set the `WHOISFREAK
 
 ## SSL
 - [`SslLookup.java`](SslLookup.java): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.java`](SslLookupV2.java): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.java`](Geolocation.java): IP Geolocation Lookup (`GET /v1.0/geolocation`)

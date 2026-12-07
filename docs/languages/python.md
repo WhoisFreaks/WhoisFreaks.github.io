@@ -92,7 +92,7 @@ with whoisfreaks.ApiClient(config) as client:
 
 ## Endpoints
 
-All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -212,6 +212,70 @@ with whoisfreaks.ApiClient(config) as client:
     #   mode (str, optional, keyword): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"
     #   exact (bool, optional, keyword): Set true to match keyword, owner or company exactly. Defaults to false; default False
     result = api.whois_reverse(page=1)
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+#### Count reverse WHOIS matches
+
+`GET /v2.0/whois/reverse/count`
+
+```python
+"""Count reverse WHOIS matches: GET https://api.whoisfreaks.com/v2.0/whois/reverse/count
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python WhoisReverseCount.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.WHOISApi(client)
+
+    # whois_reverse_count parameters:
+    #   keyword (str, optional, keyword): Domain keyword to search for. Matches every domain that contains it unless ex...
+    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or with * as a wildcard
+    #   owner (str, optional, keyword): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
+    #   company (str, optional, keyword): Company name in the WHOIS record. Matched as a phrase unless exact is true
+    #   mode (str, optional, keyword): Count with the same matching as the default or mini reverse WHOIS mode. In mi...; one of default, mini; default "default"
+    #   exact (bool, optional, keyword): Set true to match keyword, owner or company exactly. Defaults to false; default False
+    #   includes (str, optional, keyword): Contact types an email search looks in: a comma-separated list of registrant,...; default "registrant"
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    result = api.whois_reverse_count()
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+#### Reverse WHOIS lookup by email (v3.0)
+
+`GET /v3.0/whois/reverse`
+
+```python
+"""Reverse WHOIS lookup by email (v3.0): GET https://api.whoisfreaks.com/v3.0/whois/reverse
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python WhoisReverseV3.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.WHOISApi(client)
+
+    # whois_reverse_v3 parameters:
+    #   email (str, required): Email address to search for, matched exactly or with * as a wildcard
+    #   includes (str, optional, keyword): Contact types an email search looks in: a comma-separated list of registrant,...; default "registrant"
+    #   page_token (str, optional, keyword): nextPageToken from the previous response. Leave out for the first page
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    result = api.whois_reverse_v3("admin@example.com")
     print(json.dumps(result.to_dict(), indent=2))
 ```
 
@@ -626,6 +690,36 @@ with whoisfreaks.ApiClient(config) as client:
     #   ssl_raw (bool, optional, keyword): Set true to include the raw OpenSSL response for the domain. Defaults to false; default False
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.ssl_lookup("whoisfreaks.com")
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+#### SSL certificate lookup (v2.0)
+
+`GET /v2.0/ssl/live`
+
+```python
+"""SSL certificate lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/ssl/live
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python SslLookupV2.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.SSLApi(client)
+
+    # ssl_lookup_v2 parameters:
+    #   domain_name (str, required): Domain to fetch the certificates for
+    #   chain (bool, optional, keyword): Set true to include the full certificate chain, up to the root; default False
+    #   ssl_raw (bool, optional, keyword): Set true to include the raw PEM text of the certificates; default False
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    result = api.ssl_lookup_v2("whoisfreaks.com")
     print(json.dumps(result.to_dict(), indent=2))
 ```
 

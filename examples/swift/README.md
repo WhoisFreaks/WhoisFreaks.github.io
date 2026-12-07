@@ -7,6 +7,8 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 - [`BulkWhois.swift`](BulkWhois.swift): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.swift`](WhoisHistory.swift): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.swift`](WhoisReverse.swift): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.swift`](WhoisReverseCount.swift): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.swift`](WhoisReverseV3.swift): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.swift`](DnsLive.swift): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 
 ## SSL
 - [`SslLookup.swift`](SslLookup.swift): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.swift`](SslLookupV2.swift): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.swift`](Geolocation.swift): IP Geolocation Lookup (`GET /v1.0/geolocation`)

@@ -4,7 +4,7 @@
 
 SSL certificate lookup
 
-1 endpoint. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
+2 endpoints. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
 
 ## SSL Certificate Lookup
 
@@ -145,6 +145,161 @@ func main() {
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.SSLAPI.SslLookup(ctx).DomainName("whoisfreaks.com").Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	out, _ := json.MarshalIndent(result, "", "  ")
+	fmt.Println(string(out))
+}
+
+```
+
+</details>
+
+---
+
+## SSL certificate lookup (v2.0)
+
+`GET https://api.whoisfreaks.com/v2.0/ssl/live`
+
+Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain's IP address. 1 credit per certificate returned, or 0.5 per certificate with chain=true.
+
+**Parameters**
+
+| Parameter | In | Required | Type | Default | Description |
+|-----------|----|----------|------|---------|-------------|
+| `domainName` | query | yes | string |  | Domain to fetch the certificates for |
+| `chain` | query | no | boolean | `false` | Set true to include the full certificate chain, up to the root. |
+| `sslRaw` | query | no | boolean | `false` | Set true to include the raw PEM text of the certificates. |
+| `format` | query | no | string | `json` | Response format. JSON when the parameter is left out. (one of: json, xml) |
+
+**Response** (`SslResponseV2`)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `domainName` | string |  |
+| `queryTime` | string | yyyy-MM-dd HH:mm:ss |
+| `ipAddress` | string | IP address the non-SNI certificates were fetched from |
+| `sniSslCertificates` | array<SslCertificate> |  |
+| `nonSniSslCertificates` | array<SslCertificate> |  |
+| `sniSslRaw` | string | Raw PEM of the SNI certificates, with sslRaw=true |
+| `nonSniSslRaw` | string | Raw PEM of the non-SNI certificates, with sslRaw=true |
+
+<details><summary><code>SslCertificate</code> object</summary>
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `chainOrder` | string |  |
+| `authenticationType` | string |  |
+| `validityStartDate` | string |  |
+| `validityEndDate` | string |  |
+| `serialNumber` | string |  |
+| `signatureAlgorithm` | string |  |
+| `subject` | SslUnitInfo |  |
+| `issuer` | SslUnitInfo |  |
+| `publicKey` | SslPublicKeyInfo |  |
+| `extensions` | SslExtensionsInfo |  |
+| `pemRaw` | string |  |
+
+</details>
+
+
+**Usage**
+
+<details><summary>Python</summary>
+
+```python
+"""SSL certificate lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/ssl/live
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python SslLookupV2.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.SSLApi(client)
+
+    # ssl_lookup_v2 parameters:
+    #   domain_name (str, required): Domain to fetch the certificates for
+    #   chain (bool, optional, keyword): Set true to include the full certificate chain, up to the root; default False
+    #   ssl_raw (bool, optional, keyword): Set true to include the raw PEM text of the certificates; default False
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    result = api.ssl_lookup_v2("whoisfreaks.com")
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+</details>
+
+<details><summary>TypeScript</summary>
+
+```typescript
+// SSL certificate lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/ssl/live
+// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx SslLookupV2.ts
+import { Configuration, SSLApi, ResponseError } from "whoisfreaks";
+
+// Set the API key once; the client adds it to every request.
+const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
+const api = new SSLApi(config);
+
+// sslLookupV2({ domainName, chain?, sslRaw?, format? })
+//   domainName (string, required): Domain to fetch the certificates for
+//   chain (boolean, optional): Set true to include the full certificate chain, up to the root; default false
+//   sslRaw (boolean, optional): Set true to include the raw PEM text of the certificates; default false
+//   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
+async function main(): Promise<void> {
+  const result = await api.sslLookupV2({ domainName: "whoisfreaks.com" });
+  console.log(JSON.stringify(result, null, 2));
+}
+
+main().catch(async (err: unknown) => {
+  // API errors carry the HTTP response
+  if (err instanceof ResponseError) {
+    console.error(`HTTP ${err.response.status}: ${await err.response.text()}`);
+  } else {
+    console.error(err);
+  }
+  process.exitCode = 1;
+});
+```
+
+</details>
+
+<details><summary>Go</summary>
+
+```go
+// Runnable example: SSL certificate lookup (v2.0) (GET /v2.0/ssl/live)
+// Run it from the Getting Started module: save it as main.go, then `go run .`
+// Parameters for sslLookupV2 (GET /v2.0/ssl/live):
+//   - domainName (string, required): Domain to fetch the certificates for
+//   - chain (boolean, optional): Set true to include the full certificate chain, up to the root.
+//   - sslRaw (boolean, optional): Set true to include the raw PEM text of the certificates.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
+)
+
+func main() {
+	// Set the API key once on the context; every call made with ctx sends it.
+	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
+		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
+
+	result, _, err := client.SSLAPI.SslLookupV2(ctx).DomainName("whoisfreaks.com").Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

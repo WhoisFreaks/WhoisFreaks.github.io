@@ -7,6 +7,8 @@ Install: see the [Go guide](../../docs/languages/go.md). Set the `WHOISFREAKS_AP
 - [`BulkWhois.go`](BulkWhois.go): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.go`](WhoisHistory.go): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.go`](WhoisReverse.go): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.go`](WhoisReverseCount.go): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.go`](WhoisReverseV3.go): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.go`](DnsLive.go): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [Go guide](../../docs/languages/go.md). Set the `WHOISFREAKS_AP
 
 ## SSL
 - [`SslLookup.go`](SslLookup.go): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.go`](SslLookupV2.go): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.go`](Geolocation.go): IP Geolocation Lookup (`GET /v1.0/geolocation`)
