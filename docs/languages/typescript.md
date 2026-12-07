@@ -113,7 +113,7 @@ main().catch(async (err: unknown) => {
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -963,6 +963,75 @@ const api = new DomainReputationApi(config);
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
 async function main(): Promise<void> {
   const result = await api.domainReputation({ domainName: "amazon.com" });
+  console.log(JSON.stringify(result, null, 2));
+}
+
+main().catch(async (err: unknown) => {
+  // API errors carry the HTTP response
+  if (err instanceof ResponseError) {
+    console.error(`HTTP ${err.response.status}: ${await err.response.text()}`);
+  } else {
+    console.error(err);
+  }
+  process.exitCode = 1;
+});
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```typescript
+// Signup Fraud Check: POST https://api.whoisfreaks.com/v1.0/signup/fraud
+// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx SignupFraudCheck.ts
+import { Configuration, SignupFraudDetectionApi, ResponseError, type SignupFraudRequest } from "whoisfreaks";
+
+// Set the API key once; the client adds it to every request.
+const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
+const api = new SignupFraudDetectionApi(config);
+
+// signupFraudCheck({ signupFraudRequest })
+//   signupFraudRequest (SignupFraudRequest, required): request body
+async function main(): Promise<void> {
+  const body: SignupFraudRequest = { email: "john.doe+trial3@quickmail-hub.xyz", ip: "185.220.101.4", country: "DE", deep_search: false };
+  const result = await api.signupFraudCheck({ signupFraudRequest: body });
+  console.log(JSON.stringify(result, null, 2));
+}
+
+main().catch(async (err: unknown) => {
+  // API errors carry the HTTP response
+  if (err instanceof ResponseError) {
+    console.error(`HTTP ${err.response.status}: ${await err.response.text()}`);
+  } else {
+    console.error(err);
+  }
+  process.exitCode = 1;
+});
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```typescript
+// Contact Details Lookup: GET https://api.whoisfreaks.com/v1.0/contact-details
+// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx ContactDetails.ts
+import { Configuration, ContactDetailsApi, ResponseError } from "whoisfreaks";
+
+// Set the API key once; the client adds it to every request.
+const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
+const api = new ContactDetailsApi(config);
+
+// contactDetails({ domainName, type?, page? })
+//   domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL a...
+//   type ("email" | "phone" | "fax", optional): Returns only that type (any case), best first, with only that type's total. L...
+//   page (number, optional): Page number, starting at 1. Each page holds up to 100 contacts; default 1
+async function main(): Promise<void> {
+  const result = await api.contactDetails({ domainName: "cloudflare.com", page: 1 });
   console.log(JSON.stringify(result, null, 2));
 }
 

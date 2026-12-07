@@ -45,6 +45,12 @@ Install: see the [Java guide](../../docs/languages/java.md). Set the `WHOISFREAK
 ## Domain Reputation
 - [`DomainReputation.java`](DomainReputation.java): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.java`](SignupFraudCheck.java): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.java`](ContactDetails.java): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.java`](AsnWhois.java): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

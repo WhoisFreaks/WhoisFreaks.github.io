@@ -45,6 +45,12 @@ Install: see the [TypeScript guide](../../docs/languages/typescript.md). Set the
 ## Domain Reputation
 - [`DomainReputation.ts`](DomainReputation.ts): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.ts`](SignupFraudCheck.ts): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.ts`](ContactDetails.ts): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.ts`](AsnWhois.ts): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

@@ -12,7 +12,7 @@ The official **WhoisFreaks Kotlin SDK**: a complete client for WHOIS, DNS, SSL, 
 ## Install
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.24.0")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.1")
 ```
 
 ## Build from Source
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.24.0")
+    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.1")
 }
 
 application {
@@ -111,7 +111,7 @@ fun main() {
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -751,6 +751,58 @@ fun main() {
     val api = DomainReputationApi()
 
     val result = api.domainReputation("amazon.com")
+    println(result)
+}
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```kotlin
+// Runnable example: Signup Fraud Check (POST /v1.0/signup/fraud)
+// Run it from the Getting Started project: gradle run -PmainClass=SignupFraudCheckKt
+// Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+//   - body: SignupFraudRequest (required): request body object
+import com.whoisfreaks.client.apis.SignupFraudDetectionApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+import com.whoisfreaks.client.models.SignupFraudRequest
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = SignupFraudDetectionApi()
+
+    val body = SignupFraudRequest(email = "john.doe+trial3@quickmail-hub.xyz", ip = "185.220.101.4", country = "DE", deepSearch = false)
+    val result = api.signupFraudCheck(body)
+    println(result)
+}
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```kotlin
+// Runnable example: Contact Details Lookup (GET /v1.0/contact-details)
+// Run it from the Getting Started project: gradle run -PmainClass=ContactDetailsKt
+// Parameters for contactDetails (GET /v1.0/contact-details):
+//   - domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+//   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+//   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+import com.whoisfreaks.client.apis.ContactDetailsApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = ContactDetailsApi()
+
+    val result = api.contactDetails("cloudflare.com", page = 1)
     println(result)
 }
 

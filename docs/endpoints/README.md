@@ -1,12 +1,12 @@
 # Endpoint Reference
 
-The WhoisFreaks API exposes **95 endpoints** across **23 categories**, organized into 3 sections. Every endpoint is available in all 10 SDKs.
+The WhoisFreaks API exposes **97 endpoints** across **25 categories**, organized into 3 sections. Every endpoint is available in all 10 SDKs.
 
 ## API Solutions
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-27 endpoints across 11 categories. See the [API Solutions overview](api-solutions.md).
+29 endpoints across 13 categories. See the [API Solutions overview](api-solutions.md).
 
 - [WHOIS](whois.md): 4 endpoints
 - [DNS](dns.md): 8 endpoints
@@ -17,6 +17,8 @@ Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get s
 - [Subdomains](subdomains.md): 1 endpoint
 - [IP Reputation](ip-reputation.md): 4 endpoints
 - [Domain Reputation](domain-reputation.md): 1 endpoint
+- [Signup Fraud Detection](signup-fraud-detection.md): 1 endpoint
+- [Contact Details](contact-details.md): 1 endpoint
 - [ASN WHOIS](asn-whois.md): 1 endpoint
 - [IP WHOIS](ip-whois.md): 1 endpoint
 
@@ -75,6 +77,8 @@ Manage your account, monitor API usage and credits, and rotate your API key.
 | API Solutions | IP Reputation | GET | `/v2.0/security` | `ipReputationV2` |
 | API Solutions | IP Reputation | POST | `/v2.0/security` | `bulkIpReputationV2` |
 | API Solutions | Domain Reputation | GET | `/v1/domain/security` | `domainReputation` |
+| API Solutions | Signup Fraud Detection | POST | `/v1.0/signup/fraud` | `signupFraudCheck` |
+| API Solutions | Contact Details | GET | `/v1.0/contact-details` | `contactDetails` |
 | API Solutions | ASN WHOIS | GET | `/v2.0/asn-whois` | `asnWhois` |
 | API Solutions | IP WHOIS | GET | `/v1.0/ip-whois` | `ipWhois` |
 | Account & Utilities | Account | GET | `/v1.0/api-key/rotate` | `rotateApiKey` |

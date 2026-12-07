@@ -45,6 +45,12 @@ Install: see the [Ruby guide](../../docs/languages/ruby.md). Set the `WHOISFREAK
 ## Domain Reputation
 - [`DomainReputation.rb`](DomainReputation.rb): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.rb`](SignupFraudCheck.rb): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.rb`](ContactDetails.rb): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.rb`](AsnWhois.rb): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

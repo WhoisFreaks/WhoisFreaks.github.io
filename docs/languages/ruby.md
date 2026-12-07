@@ -43,7 +43,7 @@ mkdir whoisfreaks-test && cd whoisfreaks-test
 ```ruby
 source "https://rubygems.org"
 
-gem "whoisfreaks", "~> 0.24.0"
+gem "whoisfreaks", "~> 0.25.1"
 ```
 
 3. Install it:
@@ -109,7 +109,7 @@ end
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -946,6 +946,74 @@ api = WhoisFreaks::DomainReputationApi.new
 
 begin
   result = api.domain_reputation("amazon.com")
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```ruby
+# Signup Fraud Check
+#
+# Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+#   - body: SignupFraudRequest (required): request body object
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::SignupFraudDetectionApi.new
+
+request = WhoisFreaks::SignupFraudRequest.new(email: "john.doe+trial3@quickmail-hub.xyz", ip: "185.220.101.4", country: "DE", deep_search: false)
+
+begin
+  result = api.signup_fraud_check(request)
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```ruby
+# Contact Details Lookup
+#
+# Parameters for contactDetails (GET /v1.0/contact-details):
+#   - domain_name (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+#   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+#   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::ContactDetailsApi.new
+
+begin
+  result = api.contact_details("cloudflare.com", page: 1)
   puts JSON.pretty_generate(result.to_hash)
 rescue WhoisFreaks::ApiError => e
   warn "Request failed: HTTP #{e.code} #{e.response_body}"

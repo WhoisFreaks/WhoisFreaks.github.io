@@ -15,7 +15,7 @@ The official **WhoisFreaks Java SDK**: a complete client for WHOIS, DNS, SSL, do
 <dependency>
   <groupId>com.whoisfreaks</groupId>
   <artifactId>whoisfreaks</artifactId>
-  <version>0.24.0</version>
+  <version>0.25.1</version>
 </dependency>
 ```
 
@@ -62,7 +62,7 @@ Create `pom.xml`. The `exec.mainClass` property picks the class that `mvn exec:j
     <dependency>
       <groupId>com.whoisfreaks</groupId>
       <artifactId>whoisfreaks</artifactId>
-      <version>0.24.0</version>
+      <version>0.25.1</version>
     </dependency>
   </dependencies>
 
@@ -144,7 +144,7 @@ public class WhoisLive {
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -998,6 +998,77 @@ public class DomainReputation {
 
         // domainReputation(domainName, format); null leaves an optional parameter unset
         DomainReputationResponse result = api.domainReputation("amazon.com", null);
+        System.out.println(result);
+    }
+}
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```java
+// Runnable example: Signup Fraud Check (POST /v1.0/signup/fraud)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=SignupFraudCheck
+// Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+//   - body: SignupFraudRequest (required): request body object
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.SignupFraudDetectionApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.SignupFraudRequest;
+import com.whoisfreaks.client.model.SignupFraudResponse;
+
+public class SignupFraudCheck {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        SignupFraudDetectionApi api = new SignupFraudDetectionApi(client);
+
+        SignupFraudRequest body = new SignupFraudRequest()
+            .email("john.doe+trial3@quickmail-hub.xyz")
+            .ip("185.220.101.4")
+            .country("DE")
+            .deepSearch(false);
+        SignupFraudResponse result = api.signupFraudCheck(body);
+        System.out.println(result);
+    }
+}
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```java
+// Runnable example: Contact Details Lookup (GET /v1.0/contact-details)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=ContactDetails
+// Parameters for contactDetails (GET /v1.0/contact-details):
+//   - domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+//   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+//   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.ContactDetailsApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.ContactDetailsResponse;
+
+public class ContactDetails {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        ContactDetailsApi api = new ContactDetailsApi(client);
+
+        // contactDetails(domainName, type, page); null leaves an optional parameter unset
+        ContactDetailsResponse result = api.contactDetails("cloudflare.com", null, 1);
         System.out.println(result);
     }
 }

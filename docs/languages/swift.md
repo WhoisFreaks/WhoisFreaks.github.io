@@ -12,7 +12,7 @@ The official **WhoisFreaks Swift SDK**: a complete client for WHOIS, DNS, SSL, d
 ## Install
 
 ```swift
-.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.24.0")
+.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.25.1")
 ```
 
 ## Build from Source
@@ -48,7 +48,7 @@ let package = Package(
     name: "WhoisFreaksTest",
     platforms: [.macOS(.v10_15)],
     dependencies: [
-        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.24.0"),
+        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.25.1"),
     ],
     targets: [
         .executableTarget(
@@ -117,7 +117,7 @@ do {
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -1000,6 +1000,78 @@ WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY
 
 do {
     let result = try await DomainReputationAPI.domainReputation(domainName: "amazon.com")
+    print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
+} catch ErrorResponse.error(let status, let data, _, let underlying) {
+    let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"
+    print("Request failed: HTTP \(status) \(body)")
+    exit(1)
+} catch {
+    print("Request failed: \(error)")
+    exit(1)
+}
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```swift
+// Signup Fraud Check
+//
+// Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+//   - body: SignupFraudRequest (required): request body object
+//
+// Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
+
+import Foundation
+import WhoisFreaks
+
+// Read the API key from the environment and set it once.
+WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+
+let request = SignupFraudRequest(email: "john.doe+trial3@quickmail-hub.xyz", ip: "185.220.101.4", country: "DE", deepSearch: false)
+
+do {
+    let result = try await SignupFraudDetectionAPI.signupFraudCheck(signupFraudRequest: request)
+    print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
+} catch ErrorResponse.error(let status, let data, _, let underlying) {
+    let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"
+    print("Request failed: HTTP \(status) \(body)")
+    exit(1)
+} catch {
+    print("Request failed: \(error)")
+    exit(1)
+}
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```swift
+// Contact Details Lookup
+//
+// Parameters for contactDetails (GET /v1.0/contact-details):
+//   - domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+//   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+//   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+//
+// Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
+
+import Foundation
+import WhoisFreaks
+
+// Read the API key from the environment and set it once.
+WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+
+do {
+    let result = try await ContactDetailsAPI.contactDetails(domainName: "cloudflare.com", page: 1)
     print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
 } catch ErrorResponse.error(let status, let data, _, let underlying) {
     let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"

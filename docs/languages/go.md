@@ -34,7 +34,7 @@ You need Go 1.18 or later. Create a module and add the SDK:
 ```bash
 mkdir whoisfreaks-test && cd whoisfreaks-test
 go mod init whoisfreaks-test
-go get github.com/WhoisFreaks/whoisfreaks-go@v0.24.0
+go get github.com/WhoisFreaks/whoisfreaks-go@v0.25.1
 ```
 
 Create `main.go`:
@@ -116,7 +116,7 @@ func main() {
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -1158,6 +1158,94 @@ func main() {
 
 	result, _, err := client.DomainReputationAPI.DomainReputation(ctx).
 		DomainName("amazon.com").Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	out, _ := json.MarshalIndent(result, "", "  ")
+	fmt.Println(string(out))
+}
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```go
+// Runnable example: Signup Fraud Check (POST /v1.0/signup/fraud)
+// Run it from the Getting Started module: save it as main.go, then `go run .`
+// Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+//   - body: SignupFraudRequest (required): request body object
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
+)
+
+func main() {
+	// Set the API key once on the context; every call made with ctx sends it.
+	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
+		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
+
+	body := whoisfreaks.NewSignupFraudRequest("john.doe+trial3@quickmail-hub.xyz")
+	body.SetIp("185.220.101.4")
+	body.SetCountry("DE")
+	body.SetDeepSearch(false)
+	result, _, err := client.SignupFraudDetectionAPI.SignupFraudCheck(ctx).
+		SignupFraudRequest(*body).Execute()
+	if err != nil {
+		log.Fatal(err)
+	}
+	out, _ := json.MarshalIndent(result, "", "  ")
+	fmt.Println(string(out))
+}
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```go
+// Runnable example: Contact Details Lookup (GET /v1.0/contact-details)
+// Run it from the Getting Started module: save it as main.go, then `go run .`
+// Parameters for contactDetails (GET /v1.0/contact-details):
+//   - domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+//   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+//   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"os"
+
+	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
+)
+
+func main() {
+	// Set the API key once on the context; every call made with ctx sends it.
+	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
+		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
+
+	result, _, err := client.ContactDetailsAPI.ContactDetails(ctx).
+		DomainName("cloudflare.com").Page(1).Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

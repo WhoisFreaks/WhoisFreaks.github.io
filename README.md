@@ -1,7 +1,7 @@
 # WhoisFreaks SDK Documentation
 
 Official documentation for the **WhoisFreaks** SDKs: one API, 10
-languages, 95 endpoints. Every SDK is generated from the same
+languages, 97 endpoints. Every SDK is generated from the same
 [OpenAPI specification](spec/whoisfreaks-openapi.yaml) and published to
 its language's standard registry.
 
@@ -11,7 +11,7 @@ its language's standard registry.
 
 - [Authentication](docs/authentication.md): get and configure your API key
 - [Language guides](#language-guides): install + usage for each SDK
-- [Endpoint reference](docs/endpoints/README.md): all 95 endpoints, grouped by category
+- [Endpoint reference](docs/endpoints/README.md): all 97 endpoints, grouped by category
 - [Runnable examples](examples/README.md): copy-paste, ready-to-run example for every endpoint in every language
 
 ## Language guides
@@ -56,11 +56,11 @@ The equivalent for every other language is in its [language guide](#language-gui
 
 The API is organized into three sections. See the [full endpoint reference](docs/endpoints/README.md) for every operation with its URL, parameters, response fields and Python, TypeScript and Go examples. The [language guides](#language-guides) show every operation in all 10 languages.
 
-### [API Solutions](docs/endpoints/api-solutions.md) (27 endpoints)
+### [API Solutions](docs/endpoints/api-solutions.md) (29 endpoints)
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-[WHOIS](docs/endpoints/whois.md), [DNS](docs/endpoints/dns.md), [Domain Availability](docs/endpoints/domain-availability.md), [Typosquatting](docs/endpoints/typosquatting.md), [SSL](docs/endpoints/ssl.md), [Geolocation](docs/endpoints/geolocation.md), [Subdomains](docs/endpoints/subdomains.md), [IP Reputation](docs/endpoints/ip-reputation.md), [Domain Reputation](docs/endpoints/domain-reputation.md), [ASN WHOIS](docs/endpoints/asn-whois.md), [IP WHOIS](docs/endpoints/ip-whois.md)
+[WHOIS](docs/endpoints/whois.md), [DNS](docs/endpoints/dns.md), [Domain Availability](docs/endpoints/domain-availability.md), [Typosquatting](docs/endpoints/typosquatting.md), [SSL](docs/endpoints/ssl.md), [Geolocation](docs/endpoints/geolocation.md), [Subdomains](docs/endpoints/subdomains.md), [IP Reputation](docs/endpoints/ip-reputation.md), [Domain Reputation](docs/endpoints/domain-reputation.md), [Signup Fraud Detection](docs/endpoints/signup-fraud-detection.md), [Contact Details](docs/endpoints/contact-details.md), [ASN WHOIS](docs/endpoints/asn-whois.md), [IP WHOIS](docs/endpoints/ip-whois.md)
 
 ### [Databases](docs/endpoints/databases.md) (65 endpoints)
 
@@ -95,7 +95,7 @@ stay in sync with the API. To regenerate after a spec change or an SDK release
 (`SDK_VERSION` sets the version in install lines):
 
 ```bash
-SDK_VERSION=0.24.0 python3 scripts/gen_docs.py spec/whoisfreaks-openapi.yaml .
+SDK_VERSION=0.25.1 python3 scripts/gen_docs.py spec/whoisfreaks-openapi.yaml .
 ```
 
 ## Support

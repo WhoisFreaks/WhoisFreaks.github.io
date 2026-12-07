@@ -2,7 +2,7 @@
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-**27 endpoints** across **11 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
+**29 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
 
 ## Categories
 
@@ -93,6 +93,22 @@ Real-time domain threat assessment and trust scoring
 1 endpoint:
 
 - **Domain Reputation Lookup**: `GET /v1/domain/security`
+
+### [Signup Fraud Detection](signup-fraud-detection.md)
+
+Decide whether a new signup is real from its email, IP and country
+
+1 endpoint:
+
+- **Signup Fraud Check**: `POST /v1.0/signup/fraud`
+
+### [Contact Details](contact-details.md)
+
+Emails, phone and fax numbers a website publishes for itself
+
+1 endpoint:
+
+- **Contact Details Lookup**: `GET /v1.0/contact-details`
 
 ### [ASN WHOIS](asn-whois.md)
 
