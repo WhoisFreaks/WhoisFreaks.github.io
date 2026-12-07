@@ -12,7 +12,7 @@ The official **WhoisFreaks Kotlin SDK**: a complete client for WHOIS, DNS, SSL, 
 ## Install
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.1")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.26.0")
 ```
 
 ## Build from Source
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.25.1")
+    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.26.0")
 }
 
 application {
@@ -186,17 +186,22 @@ fun main() {
 
 ```
 
-#### Reverse WHOIS lookup by keyword
+#### Reverse WHOIS lookup by keyword, email, owner or company
 
 `GET /v2.0/whois/reverse`
 
 ```kotlin
-// Runnable example: Reverse WHOIS lookup by keyword (GET /v2.0/whois/reverse)
+// Runnable example: Reverse WHOIS lookup by keyword, email, owner or company (GET /v2.0/whois/reverse)
 // Run it from the Getting Started project: gradle run -PmainClass=WhoisReverseKt
 // Parameters for whoisReverse (GET /v2.0/whois/reverse):
-//   - keyword (string, required): Keyword to search across WHOIS records
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
 //   - page (integer, optional): Page number
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or as a regex.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): default returns each full WHOIS record. mini returns only num, domain_name, create_date...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
 import com.whoisfreaks.client.apis.WHOISApi
 import com.whoisfreaks.client.infrastructure.ApiClient
 
@@ -204,7 +209,7 @@ fun main() {
     ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
     val api = WHOISApi()
 
-    val result = api.whoisReverse("whoisfreaks", page = 1)
+    val result = api.whoisReverse(keyword = "whoisfreaks", page = 1)
     println(result)
 }
 
@@ -278,6 +283,7 @@ fun main() {
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 import com.whoisfreaks.client.apis.DNSApi
 import com.whoisfreaks.client.infrastructure.ApiClient
 
@@ -355,7 +361,7 @@ fun main() {
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -383,7 +389,7 @@ fun main() {
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.

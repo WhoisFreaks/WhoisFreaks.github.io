@@ -552,19 +552,24 @@ func main() {
 
 ---
 
-## Reverse WHOIS lookup by keyword
+## Reverse WHOIS lookup by keyword, email, owner or company
 
 `GET https://api.whoisfreaks.com/v2.0/whois/reverse`
 
-Find every domain whose WHOIS record carries a keyword, owner name, company, email or postal address. Results are paginated 100 domains per page.
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 **Parameters**
 
 | Parameter | In | Required | Type | Default | Description |
 |-----------|----|----------|------|---------|-------------|
-| `keyword` | query | yes | string |  | Keyword to search across WHOIS records |
+| `keyword` | query | no | string |  | Domain keyword to search for. Matches every domain that contains it unless exact is true. |
 | `page` | query | no | integer |  | Page number |
 | `format` | query | no | string |  | Response format. JSON when the parameter is left out. (one of: json, xml) |
+| `email` | query | no | string |  | Email address in the WHOIS record, matched exactly or as a regex. |
+| `owner` | query | no | string |  | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. |
+| `company` | query | no | string |  | Company name in the WHOIS record. Matched as a phrase unless exact is true. |
+| `mode` | query | no | string | `default` | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name. (one of: default, mini) |
+| `exact` | query | no | boolean | `false` | Set true to match keyword, owner or company exactly. Defaults to false. |
 
 **Response** (`ReverseWhoisResponse`)
 
@@ -611,7 +616,7 @@ Find every domain whose WHOIS record carries a keyword, owner name, company, ema
 <details><summary>Python</summary>
 
 ```python
-"""Reverse WHOIS lookup by keyword: GET https://api.whoisfreaks.com/v2.0/whois/reverse
+"""Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
 
 Run it with your API key in the environment:
     WHOISFREAKS_API_KEY=your_api_key python WhoisReverse.py
@@ -628,10 +633,15 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.WHOISApi(client)
 
     # whois_reverse parameters:
-    #   keyword (str, required): Keyword to search across WHOIS records
+    #   keyword (str, optional, keyword): Domain keyword to search for. Matches every domain that contains it unless ex...
     #   page (int, optional, keyword): Page number
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml
-    result = api.whois_reverse("whoisfreaks", page=1)
+    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or as a regex
+    #   owner (str, optional, keyword): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
+    #   company (str, optional, keyword): Company name in the WHOIS record. Matched as a phrase unless exact is true
+    #   mode (str, optional, keyword): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"
+    #   exact (bool, optional, keyword): Set true to match keyword, owner or company exactly. Defaults to false; default False
+    result = api.whois_reverse(page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
 
@@ -640,7 +650,7 @@ with whoisfreaks.ApiClient(config) as client:
 <details><summary>TypeScript</summary>
 
 ```typescript
-// Reverse WHOIS lookup by keyword: GET https://api.whoisfreaks.com/v2.0/whois/reverse
+// Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
 // Run: WHOISFREAKS_API_KEY=your_api_key npx tsx WhoisReverse.ts
 import { Configuration, WHOISApi, ResponseError } from "whoisfreaks";
 
@@ -648,12 +658,17 @@ import { Configuration, WHOISApi, ResponseError } from "whoisfreaks";
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new WHOISApi(config);
 
-// whoisReverse({ keyword, page?, format? })
-//   keyword (string, required): Keyword to search across WHOIS records
+// whoisReverse({ keyword?, page?, format?, email?, owner?, company?, mode?, exact? })
+//   keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless ex...
 //   page (number, optional): Page number
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out
+//   email (string, optional): Email address in the WHOIS record, matched exactly or as a regex
+//   owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
+//   company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true
+//   mode ("default" | "mini", optional): default returns each full WHOIS record. mini returns only num, domain_name, c...; default "default"
+//   exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false; default false
 async function main(): Promise<void> {
-  const result = await api.whoisReverse({ keyword: "whoisfreaks", page: 1 });
+  const result = await api.whoisReverse({ page: 1 });
   console.log(JSON.stringify(result, null, 2));
 }
 
@@ -673,12 +688,17 @@ main().catch(async (err: unknown) => {
 <details><summary>Go</summary>
 
 ```go
-// Runnable example: Reverse WHOIS lookup by keyword (GET /v2.0/whois/reverse)
+// Runnable example: Reverse WHOIS lookup by keyword, email, owner or company (GET /v2.0/whois/reverse)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for whoisReverse (GET /v2.0/whois/reverse):
-//   - keyword (string, required): Keyword to search across WHOIS records
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
 //   - page (integer, optional): Page number
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or as a regex.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): default returns each full WHOIS record. mini returns only num, domain_name, create_date...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
 
 package main
 

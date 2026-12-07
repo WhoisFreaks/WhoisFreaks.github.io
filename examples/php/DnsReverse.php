@@ -7,6 +7,7 @@
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 
 require __DIR__ . '/vendor/autoload.php';
 

@@ -936,6 +936,7 @@ paths:
             default: 1
           example: 1
         - $ref: "#/components/parameters/Format"
+        - $ref: "#/components/parameters/SortOrder"
       responses:
         "200":
           description: Successful response
@@ -5075,15 +5076,15 @@ paths:
       tags:
         - WHOIS
       operationId: whoisReverse
-      summary: Reverse WHOIS lookup by keyword
-      description: "Find every domain whose WHOIS record carries a keyword, owner name, company, email or postal address. Results are paginated 100 domains per page."
+      summary: Reverse WHOIS lookup by keyword, email, owner or company
+      description: "Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page."
       parameters:
         - name: keyword
           in: query
-          required: true
+          required: false
           schema:
             type: string
-          description: Keyword to search across WHOIS records
+          description: "Domain keyword to search for. Matches every domain that contains it unless exact is true."
           example: whoisfreaks
         - name: page
           in: query
@@ -5101,6 +5102,41 @@ paths:
             enum:
               - json
               - xml
+        - name: email
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Email address in the WHOIS record, matched exactly or as a regex."
+        - name: owner
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true."
+        - name: company
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Company name in the WHOIS record. Matched as a phrase unless exact is true."
+        - name: mode
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - default
+              - mini
+            default: default
+          description: "default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name."
+        - name: exact
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+          description: "Set true to match keyword, owner or company exactly. Defaults to false."
       responses:
         "200":
           description: Reverse WHOIS results (paginated)
@@ -6153,10 +6189,8 @@ components:
       in: query
       schema:
         type: boolean
-        default: true
-      description:
-        When false the value is matched as a substring, which is far slower than an exact match
-        on a large record type.
+        default: false
+      description: "Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP."
   responses:
     Unauthorized:
       description: Invalid API key

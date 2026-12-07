@@ -346,6 +346,7 @@ Search domains by IP or DNS value. 5 credits per page.
 | `exact` | query | no | boolean | `false` | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. |
 | `page` | query | no | integer | `1` | Page of results to return. Defaults to 1. |
 | `format` | query | no | string | `json` | Response format. JSON when the parameter is left out. (one of: json, xml) |
+| `sort` | query | no | string |  | Sort direction. Omit to leave the results unsorted. (one of: asc, desc) |
 
 **Response** (`ReverseDnsResponse`)
 
@@ -398,6 +399,7 @@ with whoisfreaks.ApiClient(config) as client:
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     result = api.dns_reverse("8.8.8.8", "a", page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
@@ -415,12 +417,13 @@ import { Configuration, DNSApi, ResponseError } from "whoisfreaks";
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new DNSApi(config);
 
-// dnsReverse({ value, type, exact?, page?, format? })
+// dnsReverse({ value, type, exact?, page?, format?, sort? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
 //   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
+//   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 async function main(): Promise<void> {
   const result = await api.dnsReverse({ value: "8.8.8.8", type: "a", page: 1 });
   console.log(JSON.stringify(result, null, 2));
@@ -450,6 +453,7 @@ main().catch(async (err: unknown) => {
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 
 package main
 
@@ -811,7 +815,7 @@ Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen inst
 |-----------|----|----------|------|---------|-------------|
 | `value` | query | yes | string |  | IP, CIDR, or record value |
 | `type` | query | yes | string |  | DNS record type to search by. (one of: a, mx, cname, ns, aaaa, txt, soa) |
-| `exact` | query | no | boolean | `true` | When false the value is matched as a substring, which is far slower than an exact match on a large record type. |
+| `exact` | query | no | boolean | `false` | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. |
 | `page` | query | no | integer | `1` | Page of results to return. Defaults to 1. |
 | `sort` | query | no | string |  | Sort direction. Omit to leave the results unsorted. (one of: asc, desc) |
 | `sortBy` | query | no | string | `lastSeen` | Field to sort on. Only applies when sort is given. (one of: firstSeen, lastSeen) |
@@ -866,7 +870,7 @@ with whoisfreaks.ApiClient(config) as client:
     # dns_reverse_v22 parameters:
     #   value (str, required): IP, CIDR, or record value
     #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-    #   exact (bool, optional, keyword): When false the value is matched as a substring, which is far slower than an e...; default True
+    #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
@@ -891,7 +895,7 @@ const api = new DNSApi(config);
 // dnsReverseV22({ value, type, exact?, page?, sort?, sortBy?, format? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
-//   exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 //   sortBy ("firstSeen" | "lastSeen", optional): Field to sort on. Only applies when sort is given; default "lastSeen"
@@ -922,7 +926,7 @@ main().catch(async (err: unknown) => {
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -972,7 +976,7 @@ Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of 
 |-----------|----|----------|------|---------|-------------|
 | `value` | query | yes | string |  | IP, CIDR, or record value |
 | `type` | query | yes | string |  | DNS record type to search by. (one of: a, mx, cname, ns, aaaa, txt, soa) |
-| `exact` | query | no | boolean | `true` | When false the value is matched as a substring, which is far slower than an exact match on a large record type. |
+| `exact` | query | no | boolean | `false` | Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP. |
 | `page` | query | no | integer | `1` | Page of results to return. Defaults to 1. |
 | `sort` | query | no | string |  | Sort direction. Omit to leave the results unsorted. (one of: asc, desc) |
 | `sortBy` | query | no | string | `lastSeen` | Field to sort on. Only applies when sort is given. (one of: firstSeen, lastSeen) |
@@ -1028,7 +1032,7 @@ with whoisfreaks.ApiClient(config) as client:
     # dns_reverse_v23 parameters:
     #   value (str, required): IP, CIDR, or record value
     #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
-    #   exact (bool, optional, keyword): When false the value is matched as a substring, which is far slower than an e...; default True
+    #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
@@ -1053,7 +1057,7 @@ const api = new DNSApi(config);
 // dnsReverseV23({ value, type, exact?, page?, sort?, sortBy?, format? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
-//   exact (boolean, optional): When false the value is matched as a substring, which is far slower than an e...; default true
+//   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 //   sortBy ("firstSeen" | "lastSeen", optional): Field to sort on. Only applies when sort is given; default "lastSeen"
@@ -1084,7 +1088,7 @@ main().catch(async (err: unknown) => {
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.

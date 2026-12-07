@@ -6,7 +6,7 @@ Install: see the [JavaScript guide](../../docs/languages/javascript.md). Set the
 - [`WhoisLive.js`](WhoisLive.js): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.js`](BulkWhois.js): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.js`](WhoisHistory.js): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.js`](WhoisReverse.js): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.js`](WhoisReverse.js): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.js`](DnsLive.js): Live DNS Lookup (`GET /v2.0/dns/live`)

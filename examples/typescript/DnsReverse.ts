@@ -6,12 +6,13 @@ import { Configuration, DNSApi, ResponseError } from "whoisfreaks";
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new DNSApi(config);
 
-// dnsReverse({ value, type, exact?, page?, format? })
+// dnsReverse({ value, type, exact?, page?, format?, sort? })
 //   value (string, required): IP, CIDR, or record value
 //   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
 //   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
+//   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted
 async function main(): Promise<void> {
   const result = await api.dnsReverse({ value: "8.8.8.8", type: "a", page: 1 });
   console.log(JSON.stringify(result, null, 2));

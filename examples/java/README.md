@@ -6,7 +6,7 @@ Install: see the [Java guide](../../docs/languages/java.md). Set the `WHOISFREAK
 - [`WhoisLive.java`](WhoisLive.java): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.java`](BulkWhois.java): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.java`](WhoisHistory.java): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.java`](WhoisReverse.java): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.java`](WhoisReverse.java): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.java`](DnsLive.java): Live DNS Lookup (`GET /v2.0/dns/live`)

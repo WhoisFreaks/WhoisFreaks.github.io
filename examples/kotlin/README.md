@@ -6,7 +6,7 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 - [`WhoisLive.kt`](WhoisLive.kt): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.kt`](BulkWhois.kt): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.kt`](WhoisHistory.kt): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.kt`](WhoisReverse.kt): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.kt`](WhoisReverse.kt): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.kt`](DnsLive.kt): Live DNS Lookup (`GET /v2.0/dns/live`)

@@ -6,7 +6,7 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 - [`WhoisLive.swift`](WhoisLive.swift): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.swift`](BulkWhois.swift): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.swift`](WhoisHistory.swift): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.swift`](WhoisReverse.swift): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.swift`](WhoisReverse.swift): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.swift`](DnsLive.swift): Live DNS Lookup (`GET /v2.0/dns/live`)

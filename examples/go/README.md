@@ -6,7 +6,7 @@ Install: see the [Go guide](../../docs/languages/go.md). Set the `WHOISFREAKS_AP
 - [`WhoisLive.go`](WhoisLive.go): Live WHOIS Lookup (`GET /v2.0/whois/live`)
 - [`BulkWhois.go`](BulkWhois.go): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.go`](WhoisHistory.go): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
-- [`WhoisReverse.go`](WhoisReverse.go): Reverse WHOIS lookup by keyword (`GET /v2.0/whois/reverse`)
+- [`WhoisReverse.go`](WhoisReverse.go): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.go`](DnsLive.go): Live DNS Lookup (`GET /v2.0/dns/live`)

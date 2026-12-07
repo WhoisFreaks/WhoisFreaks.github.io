@@ -4,7 +4,7 @@
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
 //   - value (string, required): IP, CIDR, or record value
 //   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
-//   - exact (boolean, optional): When false the value is matched as a substring, which is far slower than an exact match...
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -24,7 +24,7 @@ $config = Configuration::getDefaultConfiguration()
 $api = new DNSApi(new Client(), $config);
 
 try {
-    $result = $api->dnsReverseV23('8.8.8.8', 'a', true, 1);  // value, type, exact, page
+    $result = $api->dnsReverseV23('8.8.8.8', 'a', false, 1);  // value, type, exact, page
     echo $result, PHP_EOL;  // models print as JSON
 } catch (ApiException $e) {
     fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);

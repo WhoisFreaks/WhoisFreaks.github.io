@@ -15,7 +15,7 @@ WHOIS lookup APIs (live, historical, reverse, bulk)
 - **Live WHOIS Lookup**: `GET /v2.0/whois/live`
 - **Bulk WHOIS Lookup**: `POST /v2.0/bulkwhois/live`
 - **Historical WHOIS records for a domain**: `GET /v2.0/whois/history`
-- **Reverse WHOIS lookup by keyword**: `GET /v2.0/whois/reverse`
+- **Reverse WHOIS lookup by keyword, email, owner or company**: `GET /v2.0/whois/reverse`
 
 ### [DNS](dns.md)
 
