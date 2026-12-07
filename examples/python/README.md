@@ -7,6 +7,8 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 - [`BulkWhois.py`](BulkWhois.py): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.py`](WhoisHistory.py): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.py`](WhoisReverse.py): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.py`](WhoisReverseCount.py): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.py`](WhoisReverseV3.py): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.py`](DnsLive.py): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 
 ## SSL
 - [`SslLookup.py`](SslLookup.py): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.py`](SslLookupV2.py): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.py`](Geolocation.py): IP Geolocation Lookup (`GET /v1.0/geolocation`)

@@ -7,6 +7,8 @@ Install: see the [C# / .NET guide](../../docs/languages/csharp.md). Set the `WHO
 - [`BulkWhois.cs`](BulkWhois.cs): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.cs`](WhoisHistory.cs): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.cs`](WhoisReverse.cs): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.cs`](WhoisReverseCount.cs): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.cs`](WhoisReverseV3.cs): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.cs`](DnsLive.cs): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [C# / .NET guide](../../docs/languages/csharp.md). Set the `WHO
 
 ## SSL
 - [`SslLookup.cs`](SslLookup.cs): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.cs`](SslLookupV2.cs): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.cs`](Geolocation.cs): IP Geolocation Lookup (`GET /v1.0/geolocation`)

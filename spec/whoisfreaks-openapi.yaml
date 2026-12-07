@@ -2760,6 +2760,45 @@ paths:
                     - Certificate Sign
         4XX:
           $ref: "#/components/responses/ErrorResponse"
+  /v2.0/ssl/live:
+    get:
+      tags:
+        - SSL
+      operationId: sslLookupV2
+      summary: SSL certificate lookup (v2.0)
+      description: "Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain's IP address. 1 credit per certificate returned, or 0.5 per certificate with chain=true."
+      parameters:
+        - name: domainName
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Domain to fetch the certificates for
+          example: whoisfreaks.com
+        - name: chain
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+          description: "Set true to include the full certificate chain, up to the root."
+        - name: sslRaw
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+          description: "Set true to include the raw PEM text of the certificates."
+        - $ref: "#/components/parameters/Format"
+      responses:
+        "200":
+          description: SNI and non-SNI SSL certificates
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SslResponseV2"
+        4XX:
+          $ref: "#/components/responses/ErrorResponse"
   /v1.0/geolocation:
     get:
       tags:
@@ -5319,6 +5358,113 @@ paths:
                     whois_raw_registry: 'Domain Name: EXAMPLE.COM
 
                       Registry Domain ID: ...'
+  /v2.0/whois/reverse/count:
+    get:
+      tags:
+        - WHOIS
+      operationId: whoisReverseCount
+      summary: Count reverse WHOIS matches
+      description: "Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call."
+      parameters:
+        - name: keyword
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Domain keyword to search for. Matches every domain that contains it unless exact is true."
+          example: whoisfreaks
+        - name: email
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Email address in the WHOIS record, matched exactly or with * as a wildcard."
+        - name: owner
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true."
+        - name: company
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "Company name in the WHOIS record. Matched as a phrase unless exact is true."
+        - name: mode
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - default
+              - mini
+            default: default
+          description: "Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only."
+        - name: exact
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+          description: "Set true to match keyword, owner or company exactly. Defaults to false."
+        - name: includes
+          in: query
+          required: false
+          schema:
+            type: string
+            default: registrant
+          description: "Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini."
+        - $ref: "#/components/parameters/Format"
+      responses:
+        "200":
+          description: Number of matching domains
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReverseWhoisCountResponse"
+              example:
+                count: 1520
+        4XX:
+          $ref: "#/components/responses/ErrorResponse"
+  /v3.0/whois/reverse:
+    get:
+      tags:
+        - WHOIS
+      operationId: whoisReverseV3
+      summary: Reverse WHOIS lookup by email (v3.0)
+      description: "Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page."
+      parameters:
+        - name: email
+          in: query
+          required: true
+          schema:
+            type: string
+          description: "Email address to search for, matched exactly or with * as a wildcard."
+          example: admin@example.com
+        - name: includes
+          in: query
+          required: false
+          schema:
+            type: string
+            default: registrant
+          description: "Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant."
+        - name: pageToken
+          in: query
+          required: false
+          schema:
+            type: string
+          description: "nextPageToken from the previous response. Leave out for the first page."
+        - $ref: "#/components/parameters/Format"
+      responses:
+        "200":
+          description: Reverse WHOIS results (cursor paginated)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReverseWhoisV3Response"
+        4XX:
+          $ref: "#/components/responses/ErrorResponse"
   /v3.4/download/threat-feed/phishing:
     servers: *id001
     get:
@@ -6229,6 +6375,191 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
   schemas:
+    ReverseWhoisCountResponse:
+      type: object
+      properties:
+        count:
+          type: integer
+          format: int64
+          description: Number of matching domains. An estimate above 500,000.
+    ReverseWhoisV3Response:
+      type: object
+      properties:
+        status:
+          type: boolean
+        totalRecords:
+          type: integer
+          format: int64
+          description: Approximate number of distinct matching domains
+        currentPage:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int64
+        hasNextPage:
+          type: boolean
+          description: "True when nextPageToken is set. The page after the last full page can come back empty."
+        nextPageToken:
+          type: string
+          description: Pass as pageToken to get the next page
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/WhoisRecordV3"
+    WhoisRecordV3:
+      type: object
+      properties:
+        domainName:
+          type: string
+        queryTime:
+          type: string
+          description: "yyyy-MM-dd HH:mm:ss"
+        secureDns:
+          type: boolean
+        domainHandle:
+          type: string
+        createDate:
+          type: string
+        updateDate:
+          type: string
+        expiryDate:
+          type: string
+        domainRegistrar:
+          $ref: "#/components/schemas/RegistrarInformationV3"
+        resellerContact:
+          $ref: "#/components/schemas/ResellerContactV3"
+        registrantContact:
+          $ref: "#/components/schemas/ContactV3"
+        administrativeContact:
+          $ref: "#/components/schemas/ContactV3"
+        technicalContact:
+          $ref: "#/components/schemas/ContactV3"
+        billingContact:
+          $ref: "#/components/schemas/ContactV3"
+        eligibilityInfo:
+          $ref: "#/components/schemas/EligibilityInfoV3"
+        abuseContact:
+          $ref: "#/components/schemas/RegistrarInformationV3"
+        nameServers:
+          type: array
+          items:
+            type: string
+        domainStatus:
+          type: array
+          items:
+            type: string
+    RegistrarInformationV3:
+      type: object
+      properties:
+        id:
+          type: string
+        idType:
+          type: string
+        ianaId:
+          type: string
+        registryId:
+          type: string
+        handle:
+          type: string
+        status:
+          type: string
+        registrarName:
+          type: string
+        normalizedName:
+          type: string
+        whoisServer:
+          type: string
+        rdapServer:
+          type: string
+        websiteUrl:
+          type: string
+        emailAddress:
+          type: string
+        phoneNumber:
+          type: string
+        authoritativeRegistryName:
+          type: string
+        organizationNumber:
+          type: string
+        isSponsor:
+          type: boolean
+    ContactV3:
+      type: object
+      properties:
+        id:
+          type: string
+        idType:
+          type: string
+        handle:
+          type: string
+        name:
+          type: string
+        company:
+          type: string
+        street:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        countryName:
+          type: string
+        countryCode:
+          type: string
+        emailAddress:
+          type: string
+        phone:
+          type: string
+        fax:
+          type: string
+        mailingAddress:
+          type: string
+    ResellerContactV3:
+      type: object
+      properties:
+        name:
+          type: string
+        emailAddress:
+          type: string
+        phone:
+          type: string
+    EligibilityInfoV3:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+    SslResponseV2:
+      type: object
+      properties:
+        domainName:
+          type: string
+        queryTime:
+          type: string
+          description: "yyyy-MM-dd HH:mm:ss"
+        ipAddress:
+          type: string
+          description: IP address the non-SNI certificates were fetched from
+        sniSslCertificates:
+          type: array
+          items:
+            $ref: "#/components/schemas/SslCertificate"
+        nonSniSslCertificates:
+          type: array
+          items:
+            $ref: "#/components/schemas/SslCertificate"
+        sniSslRaw:
+          type: string
+          description: Raw PEM of the SNI certificates, with sslRaw=true
+        nonSniSslRaw:
+          type: string
+          description: Raw PEM of the non-SNI certificates, with sslRaw=true
     RegistrarInformation:
       type: object
       properties:

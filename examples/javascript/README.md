@@ -7,6 +7,8 @@ Install: see the [JavaScript guide](../../docs/languages/javascript.md). Set the
 - [`BulkWhois.js`](BulkWhois.js): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.js`](WhoisHistory.js): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.js`](WhoisReverse.js): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.js`](WhoisReverseCount.js): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.js`](WhoisReverseV3.js): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.js`](DnsLive.js): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [JavaScript guide](../../docs/languages/javascript.md). Set the
 
 ## SSL
 - [`SslLookup.js`](SslLookup.js): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.js`](SslLookupV2.js): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.js`](Geolocation.js): IP Geolocation Lookup (`GET /v1.0/geolocation`)

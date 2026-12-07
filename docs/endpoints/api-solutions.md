@@ -2,7 +2,7 @@
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-**29 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
+**32 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
 
 ## Categories
 
@@ -10,12 +10,14 @@ Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get s
 
 WHOIS lookup APIs (live, historical, reverse, bulk)
 
-4 endpoints:
+6 endpoints:
 
 - **Live WHOIS Lookup**: `GET /v2.0/whois/live`
 - **Bulk WHOIS Lookup**: `POST /v2.0/bulkwhois/live`
 - **Historical WHOIS records for a domain**: `GET /v2.0/whois/history`
 - **Reverse WHOIS lookup by keyword, email, owner or company**: `GET /v2.0/whois/reverse`
+- **Count reverse WHOIS matches**: `GET /v2.0/whois/reverse/count`
+- **Reverse WHOIS lookup by email (v3.0)**: `GET /v3.0/whois/reverse`
 
 ### [DNS](dns.md)
 
@@ -54,9 +56,10 @@ Detect typo variants of brand domains
 
 SSL certificate lookup
 
-1 endpoint:
+2 endpoints:
 
 - **SSL Certificate Lookup**: `GET /v1.0/ssl/live`
+- **SSL certificate lookup (v2.0)**: `GET /v2.0/ssl/live`
 
 ### [Geolocation](geolocation.md)
 

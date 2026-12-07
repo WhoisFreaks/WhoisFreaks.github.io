@@ -15,7 +15,7 @@ The official **WhoisFreaks Java SDK**: a complete client for WHOIS, DNS, SSL, do
 <dependency>
   <groupId>com.whoisfreaks</groupId>
   <artifactId>whoisfreaks</artifactId>
-  <version>0.26.0</version>
+  <version>0.27.0</version>
 </dependency>
 ```
 
@@ -62,7 +62,7 @@ Create `pom.xml`. The `exec.mainClass` property picks the class that `mvn exec:j
     <dependency>
       <groupId>com.whoisfreaks</groupId>
       <artifactId>whoisfreaks</artifactId>
-      <version>0.26.0</version>
+      <version>0.27.0</version>
     </dependency>
   </dependencies>
 
@@ -144,7 +144,7 @@ public class WhoisLive {
 
 ## Endpoints
 
-All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -277,6 +277,76 @@ public class WhoisReverse {
 
         // whoisReverse(keyword, page, format, email, owner, company, mode, exact); null leaves an optional parameter unset
         ReverseWhoisResponse result = api.whoisReverse("whoisfreaks", 1, null, null, null, null, null, null);
+        System.out.println(result);
+    }
+}
+
+```
+
+#### Count reverse WHOIS matches
+
+`GET /v2.0/whois/reverse/count`
+
+```java
+// Runnable example: Count reverse WHOIS matches (GET /v2.0/whois/reverse/count)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=WhoisReverseCount
+// Parameters for whoisReverseCount (GET /v2.0/whois/reverse/count):
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.WhoisApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.ReverseWhoisCountResponse;
+
+public class WhoisReverseCount {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        WhoisApi api = new WhoisApi(client);
+
+        // whoisReverseCount(keyword, email, owner, company, mode, exact, includes, format); null leaves an optional parameter unset
+        ReverseWhoisCountResponse result = api.whoisReverseCount("whoisfreaks", null, null, null, null, null, null, null);
+        System.out.println(result);
+    }
+}
+
+```
+
+#### Reverse WHOIS lookup by email (v3.0)
+
+`GET /v3.0/whois/reverse`
+
+```java
+// Runnable example: Reverse WHOIS lookup by email (v3.0) (GET /v3.0/whois/reverse)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=WhoisReverseV3
+// Parameters for whoisReverseV3 (GET /v3.0/whois/reverse):
+//   - email (string, required): Email address to search for, matched exactly or with * as a wildcard.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - pageToken (string, optional): nextPageToken from the previous response. Leave out for the first page.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.WhoisApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.ReverseWhoisV3Response;
+
+public class WhoisReverseV3 {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        WhoisApi api = new WhoisApi(client);
+
+        // whoisReverseV3(email, includes, pageToken, format); null leaves an optional parameter unset
+        ReverseWhoisV3Response result = api.whoisReverseV3("admin@example.com", null, null, null);
         System.out.println(result);
     }
 }
@@ -738,6 +808,39 @@ public class SslLookup {
 
         // sslLookup(domainName, chain, sslRaw, format); null leaves an optional parameter unset
         SslResponse result = api.sslLookup("whoisfreaks.com", null, null, null);
+        System.out.println(result);
+    }
+}
+
+```
+
+#### SSL certificate lookup (v2.0)
+
+`GET /v2.0/ssl/live`
+
+```java
+// Runnable example: SSL certificate lookup (v2.0) (GET /v2.0/ssl/live)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=SslLookupV2
+// Parameters for sslLookupV2 (GET /v2.0/ssl/live):
+//   - domainName (string, required): Domain to fetch the certificates for
+//   - chain (boolean, optional): Set true to include the full certificate chain, up to the root.
+//   - sslRaw (boolean, optional): Set true to include the raw PEM text of the certificates.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.SslApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.SslResponseV2;
+
+public class SslLookupV2 {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        SslApi api = new SslApi(client);
+
+        // sslLookupV2(domainName, chain, sslRaw, format); null leaves an optional parameter unset
+        SslResponseV2 result = api.sslLookupV2("whoisfreaks.com", null, null, null);
         System.out.println(result);
     }
 }

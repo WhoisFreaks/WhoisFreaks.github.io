@@ -12,7 +12,7 @@ The official **WhoisFreaks Kotlin SDK**: a complete client for WHOIS, DNS, SSL, 
 ## Install
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.26.0")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.27.0")
 ```
 
 ## Build from Source
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.26.0")
+    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.27.0")
 }
 
 application {
@@ -111,7 +111,7 @@ fun main() {
 
 ## Endpoints
 
-All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -210,6 +210,60 @@ fun main() {
     val api = WHOISApi()
 
     val result = api.whoisReverse(keyword = "whoisfreaks", page = 1)
+    println(result)
+}
+
+```
+
+#### Count reverse WHOIS matches
+
+`GET /v2.0/whois/reverse/count`
+
+```kotlin
+// Runnable example: Count reverse WHOIS matches (GET /v2.0/whois/reverse/count)
+// Run it from the Getting Started project: gradle run -PmainClass=WhoisReverseCountKt
+// Parameters for whoisReverseCount (GET /v2.0/whois/reverse/count):
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.apis.WHOISApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = WHOISApi()
+
+    val result = api.whoisReverseCount(keyword = "whoisfreaks")
+    println(result)
+}
+
+```
+
+#### Reverse WHOIS lookup by email (v3.0)
+
+`GET /v3.0/whois/reverse`
+
+```kotlin
+// Runnable example: Reverse WHOIS lookup by email (v3.0) (GET /v3.0/whois/reverse)
+// Run it from the Getting Started project: gradle run -PmainClass=WhoisReverseV3Kt
+// Parameters for whoisReverseV3 (GET /v3.0/whois/reverse):
+//   - email (string, required): Email address to search for, matched exactly or with * as a wildcard.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - pageToken (string, optional): nextPageToken from the previous response. Leave out for the first page.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.apis.WHOISApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = WHOISApi()
+
+    val result = api.whoisReverseV3("admin@example.com")
     println(result)
 }
 
@@ -561,6 +615,31 @@ fun main() {
     val api = SSLApi()
 
     val result = api.sslLookup("whoisfreaks.com")
+    println(result)
+}
+
+```
+
+#### SSL certificate lookup (v2.0)
+
+`GET /v2.0/ssl/live`
+
+```kotlin
+// Runnable example: SSL certificate lookup (v2.0) (GET /v2.0/ssl/live)
+// Run it from the Getting Started project: gradle run -PmainClass=SslLookupV2Kt
+// Parameters for sslLookupV2 (GET /v2.0/ssl/live):
+//   - domainName (string, required): Domain to fetch the certificates for
+//   - chain (boolean, optional): Set true to include the full certificate chain, up to the root.
+//   - sslRaw (boolean, optional): Set true to include the raw PEM text of the certificates.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.apis.SSLApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = SSLApi()
+
+    val result = api.sslLookupV2("whoisfreaks.com")
     println(result)
 }
 

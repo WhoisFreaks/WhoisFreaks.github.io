@@ -7,6 +7,8 @@ Install: see the [PHP guide](../../docs/languages/php.md). Set the `WHOISFREAKS_
 - [`BulkWhois.php`](BulkWhois.php): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.php`](WhoisHistory.php): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.php`](WhoisReverse.php): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.php`](WhoisReverseCount.php): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.php`](WhoisReverseV3.php): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.php`](DnsLive.php): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [PHP guide](../../docs/languages/php.md). Set the `WHOISFREAKS_
 
 ## SSL
 - [`SslLookup.php`](SslLookup.php): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.php`](SslLookupV2.php): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.php`](Geolocation.php): IP Geolocation Lookup (`GET /v1.0/geolocation`)

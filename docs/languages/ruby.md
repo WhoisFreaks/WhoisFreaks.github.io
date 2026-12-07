@@ -43,7 +43,7 @@ mkdir whoisfreaks-test && cd whoisfreaks-test
 ```ruby
 source "https://rubygems.org"
 
-gem "whoisfreaks", "~> 0.26.0"
+gem "whoisfreaks", "~> 0.27.0"
 ```
 
 3. Install it:
@@ -109,7 +109,7 @@ end
 
 ## Endpoints
 
-All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -237,6 +237,76 @@ api = WhoisFreaks::WHOISApi.new
 
 begin
   result = api.whois_reverse(keyword: "whoisfreaks", page: 1)
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
+#### Count reverse WHOIS matches
+
+`GET /v2.0/whois/reverse/count`
+
+```ruby
+# Count reverse WHOIS matches
+#
+# Parameters for whoisReverseCount (GET /v2.0/whois/reverse/count):
+#   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
+#   - email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard.
+#   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+#   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+#   - mode (string (one of: default, mini), optional): Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an...
+#   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
+#   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::WHOISApi.new
+
+begin
+  result = api.whois_reverse_count(keyword: "whoisfreaks")
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
+#### Reverse WHOIS lookup by email (v3.0)
+
+`GET /v3.0/whois/reverse`
+
+```ruby
+# Reverse WHOIS lookup by email (v3.0)
+#
+# Parameters for whoisReverseV3 (GET /v3.0/whois/reverse):
+#   - email (string, required): Email address to search for, matched exactly or with * as a wildcard.
+#   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+#   - page_token (string, optional): nextPageToken from the previous response. Leave out for the first page.
+#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::WHOISApi.new
+
+begin
+  result = api.whois_reverse_v3("admin@example.com")
   puts JSON.pretty_generate(result.to_hash)
 rescue WhoisFreaks::ApiError => e
   warn "Request failed: HTTP #{e.code} #{e.response_body}"
@@ -692,6 +762,39 @@ api = WhoisFreaks::SSLApi.new
 
 begin
   result = api.ssl_lookup("whoisfreaks.com")
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
+#### SSL certificate lookup (v2.0)
+
+`GET /v2.0/ssl/live`
+
+```ruby
+# SSL certificate lookup (v2.0)
+#
+# Parameters for sslLookupV2 (GET /v2.0/ssl/live):
+#   - domain_name (string, required): Domain to fetch the certificates for
+#   - chain (boolean, optional): Set true to include the full certificate chain, up to the root.
+#   - ssl_raw (boolean, optional): Set true to include the raw PEM text of the certificates.
+#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::SSLApi.new
+
+begin
+  result = api.ssl_lookup_v2("whoisfreaks.com")
   puts JSON.pretty_generate(result.to_hash)
 rescue WhoisFreaks::ApiError => e
   warn "Request failed: HTTP #{e.code} #{e.response_body}"

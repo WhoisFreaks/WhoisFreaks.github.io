@@ -12,7 +12,7 @@ The official **WhoisFreaks Swift SDK**: a complete client for WHOIS, DNS, SSL, d
 ## Install
 
 ```swift
-.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.26.0")
+.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.27.0")
 ```
 
 ## Build from Source
@@ -48,7 +48,7 @@ let package = Package(
     name: "WhoisFreaksTest",
     platforms: [.macOS(.v10_15)],
     dependencies: [
-        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.26.0"),
+        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.27.0"),
     ],
     targets: [
         .executableTarget(
@@ -117,7 +117,7 @@ do {
 
 ## Endpoints
 
-All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -249,6 +249,80 @@ WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY
 
 do {
     let result = try await WHOISAPI.whoisReverse(keyword: "whoisfreaks", page: 1)
+    print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
+} catch ErrorResponse.error(let status, let data, _, let underlying) {
+    let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"
+    print("Request failed: HTTP \(status) \(body)")
+    exit(1)
+} catch {
+    print("Request failed: \(error)")
+    exit(1)
+}
+
+```
+
+#### Count reverse WHOIS matches
+
+`GET /v2.0/whois/reverse/count`
+
+```swift
+// Count reverse WHOIS matches
+//
+// Parameters for whoisReverseCount (GET /v2.0/whois/reverse/count):
+//   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard.
+//   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
+//   - mode (string (one of: default, mini), optional): Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an...
+//   - exact (boolean, optional): Set true to match keyword, owner or company exactly. Defaults to false.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//
+// Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
+
+import Foundation
+import WhoisFreaks
+
+// Read the API key from the environment and set it once.
+WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+
+do {
+    let result = try await WHOISAPI.whoisReverseCount(keyword: "whoisfreaks")
+    print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
+} catch ErrorResponse.error(let status, let data, _, let underlying) {
+    let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"
+    print("Request failed: HTTP \(status) \(body)")
+    exit(1)
+} catch {
+    print("Request failed: \(error)")
+    exit(1)
+}
+
+```
+
+#### Reverse WHOIS lookup by email (v3.0)
+
+`GET /v3.0/whois/reverse`
+
+```swift
+// Reverse WHOIS lookup by email (v3.0)
+//
+// Parameters for whoisReverseV3 (GET /v3.0/whois/reverse):
+//   - email (string, required): Email address to search for, matched exactly or with * as a wildcard.
+//   - includes (string, optional): Contact types an email search looks in: a comma-separated list of registrant, technical...
+//   - pageToken (string, optional): nextPageToken from the previous response. Leave out for the first page.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//
+// Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
+
+import Foundation
+import WhoisFreaks
+
+// Read the API key from the environment and set it once.
+WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+
+do {
+    let result = try await WHOISAPI.whoisReverseV3(email: "admin@example.com")
     print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
 } catch ErrorResponse.error(let status, let data, _, let underlying) {
     let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"
@@ -730,6 +804,41 @@ WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY
 
 do {
     let result = try await SSLAPI.sslLookup(domainName: "whoisfreaks.com")
+    print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
+} catch ErrorResponse.error(let status, let data, _, let underlying) {
+    let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"
+    print("Request failed: HTTP \(status) \(body)")
+    exit(1)
+} catch {
+    print("Request failed: \(error)")
+    exit(1)
+}
+
+```
+
+#### SSL certificate lookup (v2.0)
+
+`GET /v2.0/ssl/live`
+
+```swift
+// SSL certificate lookup (v2.0)
+//
+// Parameters for sslLookupV2 (GET /v2.0/ssl/live):
+//   - domainName (string, required): Domain to fetch the certificates for
+//   - chain (boolean, optional): Set true to include the full certificate chain, up to the root.
+//   - sslRaw (boolean, optional): Set true to include the raw PEM text of the certificates.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//
+// Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
+
+import Foundation
+import WhoisFreaks
+
+// Read the API key from the environment and set it once.
+WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+
+do {
+    let result = try await SSLAPI.sslLookupV2(domainName: "whoisfreaks.com")
     print(String(decoding: try CodableHelper.jsonEncoder.encode(result), as: UTF8.self))
 } catch ErrorResponse.error(let status, let data, _, let underlying) {
     let body = data.map { String(decoding: $0, as: UTF8.self) } ?? "\(underlying)"

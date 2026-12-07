@@ -7,6 +7,8 @@ Install: see the [Ruby guide](../../docs/languages/ruby.md). Set the `WHOISFREAK
 - [`BulkWhois.rb`](BulkWhois.rb): Bulk WHOIS Lookup (`POST /v2.0/bulkwhois/live`)
 - [`WhoisHistory.rb`](WhoisHistory.rb): Historical WHOIS records for a domain (`GET /v2.0/whois/history`)
 - [`WhoisReverse.rb`](WhoisReverse.rb): Reverse WHOIS lookup by keyword, email, owner or company (`GET /v2.0/whois/reverse`)
+- [`WhoisReverseCount.rb`](WhoisReverseCount.rb): Count reverse WHOIS matches (`GET /v2.0/whois/reverse/count`)
+- [`WhoisReverseV3.rb`](WhoisReverseV3.rb): Reverse WHOIS lookup by email (v3.0) (`GET /v3.0/whois/reverse`)
 
 ## DNS
 - [`DnsLive.rb`](DnsLive.rb): Live DNS Lookup (`GET /v2.0/dns/live`)
@@ -28,6 +30,7 @@ Install: see the [Ruby guide](../../docs/languages/ruby.md). Set the `WHOISFREAK
 
 ## SSL
 - [`SslLookup.rb`](SslLookup.rb): SSL Certificate Lookup (`GET /v1.0/ssl/live`)
+- [`SslLookupV2.rb`](SslLookupV2.rb): SSL certificate lookup (v2.0) (`GET /v2.0/ssl/live`)
 
 ## Geolocation
 - [`Geolocation.rb`](Geolocation.rb): IP Geolocation Lookup (`GET /v1.0/geolocation`)
