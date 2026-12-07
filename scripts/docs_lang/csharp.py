@@ -8,6 +8,7 @@ show by name. Dates are DateOnly; downloads return a FileParameter whose
 Content stream is copied to a file.
 """
 import json
+import re
 
 ENV = "WHOISFREAKS_API_KEY"
 
@@ -57,6 +58,11 @@ def _returns(op, ctx):
     return "string", None
 
 
+def _camel(name):
+    parts = [w for w in re.split(r"[^A-Za-z0-9]+", name) if w]
+    return parts[0][:1].lower() + parts[0][1:] + "".join(w[:1].upper() + w[1:] for w in parts[1:])
+
+
 def _lit(v, p=None):
     if p and p.get("format") == "date":
         y, m, d = (int(x) for x in str(v).split("-"))
@@ -80,7 +86,7 @@ def example(op, ctx):
         if p is None:
             model = op["body_model"]
             usings.update({"System.Collections.Generic", "WhoisFreaks.Model"})
-            fields = ", ".join(f"{k}: {_lit(v)}" for k, v in ctx.body_example(op).items())
+            fields = ", ".join(f"{_camel(k)}: {_lit(v)}" for k, v in ctx.body_example(op).items())
             body = [f"var body = new {model}({fields});"]
             pname = model[0].lower() + model[1:]
             args.append(f"{pname}: body" if named else "body")

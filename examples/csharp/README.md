@@ -45,6 +45,12 @@ Install: see the [C# / .NET guide](../../docs/languages/csharp.md). Set the `WHO
 ## Domain Reputation
 - [`DomainReputation.cs`](DomainReputation.cs): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.cs`](SignupFraudCheck.cs): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.cs`](ContactDetails.cs): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.cs`](AsnWhois.cs): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

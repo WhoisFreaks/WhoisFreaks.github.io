@@ -104,7 +104,7 @@ try {
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -1065,6 +1065,88 @@ $api = new DomainReputationApi(new Client(), $config);
 
 try {
     $result = $api->domainReputation('amazon.com');
+    echo $result, PHP_EOL;  // models print as JSON
+} catch (ApiException $e) {
+    fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
+    exit(1);
+}
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```php
+<?php
+// Signup Fraud Check
+//
+// Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+//   - body: SignupFraudRequest (required): request body object
+
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
+use WhoisFreaks\Api\SignupFraudDetectionApi;
+use WhoisFreaks\ApiException;
+use WhoisFreaks\Configuration;
+use WhoisFreaks\Model\SignupFraudRequest;
+
+// Read the API key from the environment and set it once.
+$config = Configuration::getDefaultConfiguration()
+    ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
+
+$api = new SignupFraudDetectionApi(new Client(), $config);
+
+$request = new SignupFraudRequest([
+    'email' => 'john.doe+trial3@quickmail-hub.xyz',
+    'ip' => '185.220.101.4',
+    'country' => 'DE',
+    'deepSearch' => false,
+]);
+
+try {
+    $result = $api->signupFraudCheck($request);
+    echo $result, PHP_EOL;  // models print as JSON
+} catch (ApiException $e) {
+    fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
+    exit(1);
+}
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```php
+<?php
+// Contact Details Lookup
+//
+// Parameters for contactDetails (GET /v1.0/contact-details):
+//   - domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+//   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+//   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
+use WhoisFreaks\Api\ContactDetailsApi;
+use WhoisFreaks\ApiException;
+use WhoisFreaks\Configuration;
+
+// Read the API key from the environment and set it once.
+$config = Configuration::getDefaultConfiguration()
+    ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
+
+$api = new ContactDetailsApi(new Client(), $config);
+
+try {
+    $result = $api->contactDetails('cloudflare.com', null, 1);  // domainName, type, page
     echo $result, PHP_EOL;  // models print as JSON
 } catch (ApiException $e) {
     fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);

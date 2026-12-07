@@ -45,6 +45,12 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 ## Domain Reputation
 - [`DomainReputation.swift`](DomainReputation.swift): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.swift`](SignupFraudCheck.swift): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.swift`](ContactDetails.swift): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.swift`](AsnWhois.swift): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

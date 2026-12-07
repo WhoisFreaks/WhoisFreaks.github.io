@@ -34,7 +34,7 @@ You need the .NET 8 SDK or later. Create a console app and add the package:
 ```bash
 dotnet new console -o whoisfreaks-test
 cd whoisfreaks-test
-dotnet add package WhoisFreaks --version 0.24.0
+dotnet add package WhoisFreaks --version 0.25.1
 ```
 
 Replace `Program.cs` with:
@@ -93,7 +93,7 @@ Console.WriteLine(result.ToJson());
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -818,6 +818,64 @@ config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DomainReputationApi(config);
 
 DomainReputationResponse result = api.DomainReputation("amazon.com");
+Console.WriteLine(result.ToJson());
+
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```csharp
+// Runnable example: Signup Fraud Check (POST /v1.0/signup/fraud)
+// Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
+// Parameters for signupFraudCheck (POST /v1.0/signup/fraud):
+//   - body: SignupFraudRequest (required): request body object
+using System;
+using System.Collections.Generic;
+using WhoisFreaks.Api;
+using WhoisFreaks.Client;
+using WhoisFreaks.Model;
+
+var config = new Configuration();
+var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
+    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
+config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+var api = new SignupFraudDetectionApi(config);
+
+var body = new SignupFraudRequest(email: "john.doe+trial3@quickmail-hub.xyz", ip: "185.220.101.4", country: "DE", deepSearch: false);
+SignupFraudResponse result = api.SignupFraudCheck(body);
+Console.WriteLine(result.ToJson());
+
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```csharp
+// Runnable example: Contact Details Lookup (GET /v1.0/contact-details)
+// Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
+// Parameters for contactDetails (GET /v1.0/contact-details):
+//   - domainName (string, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and interna...
+//   - type (string (one of: email, phone, fax), optional): Returns only that type (any case), best first, with only that type's total. Leave it ou...
+//   - page (integer, optional): Page number, starting at 1. Each page holds up to 100 contacts.
+using System;
+using WhoisFreaks.Api;
+using WhoisFreaks.Client;
+using WhoisFreaks.Model;
+
+var config = new Configuration();
+var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
+    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
+config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+var api = new ContactDetailsApi(config);
+
+ContactDetailsResponse result = api.ContactDetails("cloudflare.com", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```

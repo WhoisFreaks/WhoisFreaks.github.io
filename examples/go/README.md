@@ -45,6 +45,12 @@ Install: see the [Go guide](../../docs/languages/go.md). Set the `WHOISFREAKS_AP
 ## Domain Reputation
 - [`DomainReputation.go`](DomainReputation.go): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.go`](SignupFraudCheck.go): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.go`](ContactDetails.go): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.go`](AsnWhois.go): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

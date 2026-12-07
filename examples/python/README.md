@@ -45,6 +45,12 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 ## Domain Reputation
 - [`DomainReputation.py`](DomainReputation.py): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.py`](SignupFraudCheck.py): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.py`](ContactDetails.py): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.py`](AsnWhois.py): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

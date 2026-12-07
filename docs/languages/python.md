@@ -92,7 +92,7 @@ with whoisfreaks.ApiClient(config) as client:
 
 ## Endpoints
 
-All 95 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 97 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -853,6 +853,67 @@ with whoisfreaks.ApiClient(config) as client:
     #   domain_name (str, required): The domain name to assess
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.domain_reputation("amazon.com")
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+### Signup Fraud Detection
+
+#### Signup Fraud Check
+
+`POST /v1.0/signup/fraud`
+
+```python
+"""Signup Fraud Check: POST https://api.whoisfreaks.com/v1.0/signup/fraud
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python SignupFraudCheck.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.SignupFraudDetectionApi(client)
+
+    # signup_fraud_check parameters:
+    #   signup_fraud_request (SignupFraudRequest, required): request body
+    body = whoisfreaks.SignupFraudRequest(email="john.doe+trial3@quickmail-hub.xyz", ip="185.220.101.4", country="DE", deep_search=False)
+    result = api.signup_fraud_check(body)
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+### Contact Details
+
+#### Contact Details Lookup
+
+`GET /v1.0/contact-details`
+
+```python
+"""Contact Details Lookup: GET https://api.whoisfreaks.com/v1.0/contact-details
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python ContactDetails.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.ContactDetailsApi(client)
+
+    # contact_details parameters:
+    #   domain_name (str, required): The website to look up, e.g. cloudflare.com or shop.example.com. A full URL a...
+    #   type (str, optional, keyword): Returns only that type (any case), best first, with only that type's total. L...; one of email, phone, fax
+    #   page (int, optional, keyword): Page number, starting at 1. Each page holds up to 100 contacts; default 1
+    result = api.contact_details("cloudflare.com", page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
 

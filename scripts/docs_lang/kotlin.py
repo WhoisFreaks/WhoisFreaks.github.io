@@ -7,6 +7,7 @@ dnsReverse type) are nested enum classes; date params are java.time.LocalDate;
 downloads return a temporary java.io.File (deleteOnExit) that is copied out.
 """
 import json
+import re
 
 ENV = "WHOISFREAKS_API_KEY"
 PKG = "com.whoisfreaks.client"
@@ -32,6 +33,11 @@ def _signature(op):
     params = [p for p in op["params"] if p["name"] != "apiKey"]
     body = [None] if op.get("body_model") else []
     return [p for p in params if p["required"]] + body + [p for p in params if not p["required"]]
+
+
+def _camel(name):
+    parts = [w for w in re.split(r"[^A-Za-z0-9]+", name) if w]
+    return parts[0][:1].lower() + parts[0][1:] + "".join(w[:1].upper() + w[1:] for w in parts[1:])
 
 
 def _lit(v, p, imports, api=None, op=None):
@@ -75,7 +81,7 @@ def example(op, ctx):
         if p is None:
             model = op["body_model"]
             imports.add(f"{PKG}.models.{model}")
-            fields = ", ".join(f"{k} = {_lit(v, None, imports)}"
+            fields = ", ".join(f"{_camel(k)} = {_lit(v, None, imports)}"
                                for k, v in ctx.body_example(op).items())
             body = [f"    val body = {model}({fields})"]
             pname = model[0].lower() + model[1:]

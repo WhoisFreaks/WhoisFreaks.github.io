@@ -45,6 +45,12 @@ Install: see the [JavaScript guide](../../docs/languages/javascript.md). Set the
 ## Domain Reputation
 - [`DomainReputation.js`](DomainReputation.js): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.js`](SignupFraudCheck.js): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.js`](ContactDetails.js): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.js`](AsnWhois.js): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

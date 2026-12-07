@@ -45,6 +45,12 @@ Install: see the [PHP guide](../../docs/languages/php.md). Set the `WHOISFREAKS_
 ## Domain Reputation
 - [`DomainReputation.php`](DomainReputation.php): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.php`](SignupFraudCheck.php): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.php`](ContactDetails.php): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.php`](AsnWhois.php): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 

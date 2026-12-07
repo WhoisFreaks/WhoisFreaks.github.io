@@ -7,6 +7,7 @@ plain "YYYY-MM-DD" strings, and downloads return a temporary *os.File that the
 example copies to its destination.
 """
 import json
+import re
 
 ENV = "WHOISFREAKS_API_KEY"
 GO_KEYWORDS = {"break", "case", "chan", "const", "continue", "default", "defer", "else",
@@ -30,7 +31,7 @@ def _value(p, ctx):
 
 
 def _exported(name):
-    s = name[0].upper() + name[1:]
+    s = "".join(w[:1].upper() + w[1:] for w in re.split(r"[^A-Za-z0-9]+", name) if w)
     return s + "_" if name in GO_KEYWORDS else s
 
 

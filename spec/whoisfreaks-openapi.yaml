@@ -6,7 +6,7 @@ info:
     \ Domain Reputation, and bulk database downloads.\n\n## Authentication\nAll requests require an `apiKey`\
     \ query parameter.\n\n## Resources\n- Docs: https://whoisfreaks.com/documentation\n- Billing: https://billing.whoisfreaks.com\n\
     - Support: support@whoisfreaks.com\n"
-  version: 2026-11-18.1
+  version: 2026-12-07.1
   contact:
     name: WhoisFreaks Support
     email: support@whoisfreaks.com
@@ -40,6 +40,10 @@ tags:
     description: IP threat intelligence
   - name: Domain Reputation
     description: Real-time domain threat assessment and trust scoring
+  - name: Signup Fraud Detection
+    description: Decide whether a new signup is real from its email, IP and country
+  - name: Contact Details
+    description: Emails, phone and fax numbers a website publishes for itself
   - name: ASN WHOIS
     description: Autonomous System Number WHOIS
   - name: IP WHOIS
@@ -3648,6 +3652,239 @@ paths:
                   - External redirect observed
                   - No DMARC record
                 errors: []
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /v1.0/signup/fraud:
+    post:
+      tags:
+        - Signup Fraud Detection
+      summary: Signup Fraud Check
+      description:
+        Send the email address from your signup form, and optionally the signup IP and the country
+        the user gave, and get back one decision (allow, review or block), a risk score from 0 to
+        100 and the reasons behind it. The mailbox, the email's domain (WHOIS, DNS and Domain
+        Reputation) and the IP (IP Reputation) are checked in parallel; the answer comes within 5
+        seconds, or 15 seconds with deep_search. If one check is slow or fails, the API still
+        answers 200 with a verdict from the checks that completed. Emails and IPs are not stored
+        or logged.
+      operationId: signupFraudCheck
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupFraudRequest"
+            example:
+              email: john.doe+trial3@quickmail-hub.xyz
+              ip: 185.220.101.4
+              country: DE
+              deep_search: false
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignupFraudResponse"
+              example:
+                request_id: sf_6f1c2a9e0b7d4c5f8a1e3b2d9c7f6a10
+                verdict: block
+                risk_score: 100
+                risk_level: high
+                reasons:
+                  - code: newly_registered_domain
+                    severity: high
+                    weight: 45
+                    description: Domain was registered in the last few days
+                    evidence: quickmail-hub.xyz created 2026-11-11 (2 days ago)
+                  - code: tor_network
+                    severity: high
+                    weight: 40
+                    description: IP is a Tor exit node
+                    evidence: 185.220.101.4
+                  - code: private_whois
+                    severity: low
+                    weight: 10
+                    description: Young domain with hidden / redacted registrant
+                    evidence: registrant hidden, domain 2 days old
+                  - code: risky_tld
+                    severity: low
+                    weight: 10
+                    description: TLD is frequently abused
+                    evidence: .xyz
+                  - code: no_spf_or_dmarc
+                    severity: low
+                    weight: 10
+                    description: Custom domain publishes neither SPF nor DMARC
+                    evidence: quickmail-hub.xyz
+                  - code: plus_addressed_email
+                    severity: low
+                    weight: 5
+                    description: Address uses a +tag sub-address
+                    evidence: +trial3
+                email:
+                  address: john.doe+trial3@quickmail-hub.xyz
+                  normalized: john.doe@quickmail-hub.xyz
+                  is_free_provider: false
+                  is_disposable: false
+                  is_role: false
+                  is_subaddressed: true
+                  is_relay: false
+                  username_random_score: 0.0
+                domain:
+                  name: quickmail-hub.xyz
+                  is_trusted_provider: false
+                  is_known_abusive: false
+                  registered: true
+                  created_date: '2026-11-11'
+                  updated_date: '2026-11-11'
+                  expiry_date: '2027-11-11'
+                  age_days: 2
+                  registrar: Example Registrar, Inc.
+                  privacy_whois: true
+                  mx_records:
+                    - mx1.quickmail-hub.xyz
+                  has_null_mx: false
+                  has_spf: false
+                  has_dmarc: false
+                  is_risky_tld: true
+                  is_spam_listed: false
+                  reputation:
+                    verdict: suspicious
+                    severity: medium
+                    confidence: 0.71
+                    trust_score: 18
+                    trust_band: low
+                    is_dga: false
+                    dga_score: 0.22
+                    threat_types: []
+                    recommended_action: monitor
+                    deliverability_score: 40
+                    deliverability_grade: poor
+                    dkim_found: false
+                    why_flagged:
+                      - Newly registered domain
+                      - Missing SPF and DMARC
+                ip:
+                  address: 185.220.101.4
+                  is_public: true
+                  country_code: DE
+                  country_name: Germany
+                  asn: AS60729
+                  as_organization: Example Hosting GmbH
+                  as_type: hosting
+                  threat_score: 88
+                  is_vpn: false
+                  is_proxy: false
+                  is_residential_proxy: false
+                  is_tor: true
+                  is_relay: false
+                  is_anonymous: true
+                  is_known_attacker: false
+                  is_bot: false
+                  is_known_good_bot: false
+                  is_spam: false
+                  is_cloud_provider: false
+                  is_corporate_gateway: false
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "408":
+          $ref: "#/components/responses/RequestTimeout"
+        "415":
+          description: The request body was not sent as application/json
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /v1.0/contact-details:
+    get:
+      tags:
+        - Contact Details
+      summary: Contact Details Lookup
+      description:
+        Returns the emails, phone numbers and fax numbers a website publishes for itself, each with
+        the page it was found on and the dates it was first and last seen in our crawl. Phone and
+        fax numbers are in E.164 form. Contacts that belong to someone else (other companies'
+        emails, values from long lists and directories, values shared by many websites, and
+        people-search or public-records sites) are filtered out. Up to 100 contacts per page.
+      operationId: contactDetails
+      parameters:
+        - name: domainName
+          in: query
+          required: true
+          schema:
+            type: string
+          description:
+            The website to look up, e.g. cloudflare.com or shop.example.com. A full URL and
+            internationalized names are accepted too. A leading www. is removed, so www.example.com
+            and example.com return the same record; any other subdomain is looked up as its own
+            record.
+          example: cloudflare.com
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - email
+              - phone
+              - fax
+          description:
+            Returns only that type (any case), best first, with only that type's total. Leave it out
+            to get all three types in one list, with a total for each.
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number, starting at 1. Each page holds up to 100 contacts.
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDetailsResponse"
+              example:
+                domain_name: cloudflare.com
+                page: 1
+                total_pages: 1
+                total_emails: 37
+                total_phones: 4
+                total_faxes: 0
+                contacts:
+                  - type: email
+                    value: legal@cloudflare.com
+                    source_page: https://www.cloudflare.com/fr-fr/enterpriseterms/
+                    first_seen: '2022-01-16'
+                    last_seen: '2026-06-18'
+                  - type: phone
+                    value: '+18554770748'
+                    source_page: https://www.cloudflare.com/en-gb/plans/enterprise/contact/
+                    first_seen: '2023-11-30'
+                    last_seen: '2023-11-30'
+                  - type: email
+                    value: support@cloudflare.com
+                    source_page: https://www.cloudflare.com/apps/list/get-more-customers
+                    first_seen: '2022-01-18'
+                    last_seen: '2025-05-16'
+                  - type: phone
+                    value: '+498926207202'
+                    source_page: https://www.cloudflare.com/pt-br/impressum-germany/
+                    first_seen: '2022-01-20'
+                    last_seen: '2025-05-16'
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -7759,6 +7996,393 @@ components:
           type: array
           items:
             type: string
+      additionalProperties: true
+    SignupFraudRequest:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          description: The email address typed into your signup form. An invalid address returns 400 and nothing is checked.
+        ip:
+          type: string
+          description: The IP address the signup request came from, IPv4 or IPv6. Leave it out to skip the IP checks. Private and reserved IPs are not looked up (private_ip).
+        country:
+          type: string
+          description: The country the user gave at signup, as a two-letter ISO 3166-1 code (case-insensitive; XK is accepted and UK is read as GB). When ip is also sent and the IP is in a different country, country_mismatch is added. Any other value returns 400.
+        deep_search:
+          type: boolean
+          default: false
+          description: true also validates the mailbox itself for every domain (exists, catch-all, full). Takes up to 15 seconds instead of 5. Well-established providers such as Gmail and Outlook always get the mailbox check.
+      description: Request body for POST /v1.0/signup/fraud.
+      example:
+        email: john.doe+trial3@quickmail-hub.xyz
+        ip: 185.220.101.4
+        country: DE
+        deep_search: false
+    SignupFraudResponse:
+      type: object
+      properties:
+        request_id:
+          type: string
+          description: ID of this check. Quote it when you contact support about a result.
+        verdict:
+          type: string
+          enum:
+            - allow
+            - review
+            - block
+          description: "The decision for this signup. allow: let it through. review: add a step (email verification, CAPTCHA, phone check, or hold free credits). block: refuse it, or create the account without trial credits."
+        risk_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Sum of the weights of the reasons that fired, capped to 0 to 100. Hard-block reasons set it to 100.
+        risk_level:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+          description: low (0 to 39), medium (40 to 69) or high (70 to 100).
+        reasons:
+          type: array
+          items:
+            $ref: "#/components/schemas/SignupFraudReason"
+          description: Every signal that fired, hard blocks first, then by weight. Empty when nothing fired.
+        email:
+          $ref: "#/components/schemas/SignupFraudEmail"
+        domain:
+          $ref: "#/components/schemas/SignupFraudDomain"
+        ip:
+          $ref: "#/components/schemas/SignupFraudIp"
+      additionalProperties: true
+    SignupFraudReason:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Stable identifier your systems can key off, e.g. tor_network or disposable_domain.
+        severity:
+          type: string
+          enum:
+            - critical
+            - high
+            - medium
+            - low
+            - info
+          description: "critical for hard blocks; otherwise from the weight: high (30 or more), medium (15 to 29), low (1 to 14), info (0 or negative)."
+        weight:
+          type: integer
+          description: Points this reason adds to risk_score. Negative for trust signals; 100 for hard blocks.
+        description:
+          type: string
+          description: Plain-English explanation of the code.
+        evidence:
+          type: string
+          description: The data behind the reason, such as the domain's creation date or the IP. Omitted when there is nothing to show.
+      additionalProperties: true
+    SignupFraudEmail:
+      type: object
+      description: What the address itself shows.
+      properties:
+        address:
+          type: string
+          description: The address as sent.
+        normalized:
+          type: string
+          description: The address with +tags removed (and dots removed for Gmail).
+        is_free_provider:
+          type: boolean
+          description: The domain is a free mail provider such as Gmail or Outlook.
+        is_disposable:
+          type: boolean
+          description: The domain is a disposable or temporary email service.
+        is_role:
+          type: boolean
+          description: Role or shared address (admin@, info@, support@...).
+        is_subaddressed:
+          type: boolean
+          description: The address uses a +tag.
+        is_relay:
+          type: boolean
+          description: Privacy relay or alias, such as Apple Hide My Email.
+        username_random_score:
+          type: number
+          description: 0 to 1, how machine-generated the username looks. Higher is more random.
+        did_you_mean:
+          type: string
+          description: The likely intended address when the domain looks like a typo of a popular mail domain. Present only then.
+        deliverability:
+          type: string
+          enum:
+            - valid
+            - accept_all
+            - invalid
+            - risky
+            - unknown
+            - app_server_blocked
+          description: Result of the mailbox check. Present only when the mailbox was checked.
+        is_catch_all:
+          type: boolean
+          description: The domain accepts mail for any address. Mailbox check only.
+        is_mailbox_full:
+          type: boolean
+          description: The mailbox is full, often a sign it is abandoned. Mailbox check only.
+      additionalProperties: true
+    SignupFraudDomain:
+      type: object
+      description: What the email's domain shows (WHOIS, DNS and Domain Reputation). For well-established providers only name, is_trusted_provider, is_known_abusive and is_risky_tld are returned.
+      properties:
+        name:
+          type: string
+          description: The email's domain.
+        is_trusted_provider:
+          type: boolean
+          description: Well-established email provider.
+        is_known_abusive:
+          type: boolean
+          description: Known disposable or abusive email provider (a hard block).
+        registered:
+          type: boolean
+          description: The domain is registered.
+        created_date:
+          type: string
+          format: date
+          description: Registration date.
+        updated_date:
+          type: string
+          format: date
+          description: Last update of the registration.
+        expiry_date:
+          type: string
+          format: date
+          description: Expiry date.
+        age_days:
+          type: integer
+          description: Days since registration.
+        registrar:
+          type: string
+          description: Registrar name.
+        privacy_whois:
+          type: boolean
+          description: The registrant is hidden or redacted.
+        mx_records:
+          type: array
+          items:
+            type: string
+          description: The domain's mail servers.
+        mx_provider:
+          type: string
+          description: Mail provider recognised from the MX records, such as google, microsoft, zoho, proofpoint.
+        has_null_mx:
+          type: boolean
+          description: The domain publishes a null MX and accepts no email (a hard block).
+        disposable_mx_host:
+          type: string
+          description: The mail server shared with known disposable services, when one is found.
+        has_spf:
+          type: boolean
+          description: The domain publishes an SPF record.
+        has_dmarc:
+          type: boolean
+          description: The domain publishes a DMARC record.
+        dmarc_policy:
+          type: string
+          description: The DMARC policy, when DMARC exists.
+        is_risky_tld:
+          type: boolean
+          description: The TLD is frequently abused.
+        is_spam_listed:
+          type: boolean
+          description: The domain is listed in spam databases.
+        reputation:
+          $ref: "#/components/schemas/SignupFraudDomainReputation"
+      additionalProperties: true
+    SignupFraudDomainReputation:
+      type: object
+      description: Summary of the Domain Reputation API for this domain. Absent when the lookup was skipped or did not answer in time.
+      properties:
+        verdict:
+          type: string
+          description: Domain Reputation verdict.
+        severity:
+          type: string
+          description: Severity of the main threat.
+        confidence:
+          type: number
+          description: Confidence of the verdict, 0 to 1.
+        trust_score:
+          type: integer
+          description: 0 to 100; higher is more trustworthy.
+        trust_band:
+          type: string
+          description: Band of trust_score.
+        is_dga:
+          type: boolean
+          description: The name looks algorithmically generated.
+        dga_score:
+          type: number
+          description: 0 to 1 DGA likelihood.
+        threat_types:
+          type: array
+          items:
+            type: string
+          description: Threat categories matched, such as phishing or spam.
+        pivot_matches:
+          type: array
+          items:
+            type: object
+            properties:
+              pivot:
+                type: string
+              pivot_type:
+                type: string
+              total_related_threats:
+                type: integer
+              confidence:
+                type: number
+            additionalProperties: true
+          description: Infrastructure shared with known malicious domains.
+        recommended_action:
+          type: string
+          description: Domain Reputation's own recommendation.
+        deliverability_score:
+          type: integer
+          description: Email setup score, 0 to 100.
+        deliverability_grade:
+          type: string
+          description: Grade of deliverability_score.
+        dkim_found:
+          type: boolean
+          description: A DKIM selector was found.
+        why_flagged:
+          type: array
+          items:
+            type: string
+          description: Human-readable reasons from Domain Reputation.
+      additionalProperties: true
+    SignupFraudIp:
+      type: object
+      description: What the signup IP shows (IP Reputation). Absent when no ip was sent.
+      properties:
+        address:
+          type: string
+          description: The IP as sent.
+        is_public:
+          type: boolean
+          description: false for private or reserved IPs; then no IP lookup is made and private_ip is added.
+        country_code:
+          type: string
+          description: ISO 3166-1 alpha-2 country of the IP.
+        country_name:
+          type: string
+          description: Country name.
+        asn:
+          type: string
+          description: Autonomous system number.
+        as_organization:
+          type: string
+          description: Organization that owns the AS.
+        as_type:
+          type: string
+          description: Type of network, as reported by the IP Reputation API.
+        threat_score:
+          type: integer
+          description: 0 to 100; 50 or more adds elevated_threat_ip, 75 or more high_threat_ip.
+        is_vpn:
+          type: boolean
+          description: VPN service.
+        is_proxy:
+          type: boolean
+          description: Proxy.
+        is_residential_proxy:
+          type: boolean
+          description: Residential proxy network.
+        is_tor:
+          type: boolean
+          description: Tor exit node.
+        is_relay:
+          type: boolean
+          description: Privacy relay egress, such as iCloud Private Relay.
+        is_anonymous:
+          type: boolean
+          description: Any anonymizer (VPN, proxy, Tor or relay).
+        is_known_attacker:
+          type: boolean
+          description: Known source of attacks.
+        is_bot:
+          type: boolean
+          description: Bot activity seen from this IP.
+        is_known_good_bot:
+          type: boolean
+          description: A known good bot, such as a search engine crawler.
+        is_spam:
+          type: boolean
+          description: Associated with spam.
+        is_cloud_provider:
+          type: boolean
+          description: Cloud or hosting provider.
+        cloud_provider:
+          type: string
+          description: Name of the cloud provider, when known.
+        is_corporate_gateway:
+          type: boolean
+          description: Corporate secure web gateway (Zscaler, Netskope...); lowers the score.
+      additionalProperties: true
+    ContactDetailsResponse:
+      type: object
+      properties:
+        domain_name:
+          type: string
+          description: The hostname that was looked up, lowercased, with a leading www. removed and an internationalized name in its xn-- form.
+        page:
+          type: integer
+          description: The page returned, starting at 1.
+        total_pages:
+          type: integer
+          description: Number of pages for the contacts you asked for (all types, or only the type you passed), at up to 100 contacts per page.
+        total_emails:
+          type: integer
+          description: Number of emails the site has. Left out when type is phone or fax.
+        total_phones:
+          type: integer
+          description: Number of phone numbers the site has. Left out when type is email or fax.
+        total_faxes:
+          type: integer
+          description: Number of fax numbers the site has. Left out when type is email or phone.
+        contacts:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactDetail"
+          description: The site's contacts on this page. Without type, all three types are mixed in a fixed order, so paging never repeats or skips a contact. With type, they are ranked best first.
+      additionalProperties: true
+    ContactDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - email
+            - phone
+            - fax
+          description: What the value is.
+        value:
+          type: string
+          description: The email address in lowercase, or the phone or fax number in E.164 form.
+        source_page:
+          type: string
+          format: uri
+          description: A page of the site the value was found on.
+        first_seen:
+          type: string
+          format: date
+          description: Date of the first crawl the value was seen in.
+        last_seen:
+          type: string
+          format: date
+          description: Date of the latest crawl the value was seen in. An old date means the site may no longer show it.
       additionalProperties: true
     DomainReputationResponse:
       type: object

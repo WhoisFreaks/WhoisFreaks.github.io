@@ -6,6 +6,7 @@ that the example leaves unset are passed as null. Date params are LocalDate,
 downloads return a temporary java.io.File that the example moves into place.
 """
 import json
+import re
 
 ENV = "WHOISFREAKS_API_KEY"
 PKG = "com.whoisfreaks.client"
@@ -60,6 +61,11 @@ def _str(s):
     return json.dumps(str(s))
 
 
+def _camel(name):
+    parts = [w for w in re.split(r"[^A-Za-z0-9]+", name) if w]
+    return parts[0][:1].lower() + parts[0][1:] + "".join(w[:1].upper() + w[1:] for w in parts[1:])
+
+
 def _lit(v, p, imports):
     if p and p.get("format") == "date":
         y, m, d = (int(x) for x in str(v).split("-"))
@@ -100,7 +106,7 @@ def example(op, ctx):
             model = op["body_model"]
             imports.add(f"{PKG}.model.{model}")
             fields = ctx.body_example(op)
-            chain = "".join(f"\n            .{k}({_lit(v, None, imports)})" for k, v in fields.items())
+            chain = "".join(f"\n            .{_camel(k)}({_lit(v, None, imports)})" for k, v in fields.items())
             body = [f"        {model} body = new {model}(){chain};"]
             args.append("body")
             names.append(model[0].lower() + model[1:])

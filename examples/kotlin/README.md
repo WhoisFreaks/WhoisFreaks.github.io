@@ -45,6 +45,12 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 ## Domain Reputation
 - [`DomainReputation.kt`](DomainReputation.kt): Domain Reputation Lookup (`GET /v1/domain/security`)
 
+## Signup Fraud Detection
+- [`SignupFraudCheck.kt`](SignupFraudCheck.kt): Signup Fraud Check (`POST /v1.0/signup/fraud`)
+
+## Contact Details
+- [`ContactDetails.kt`](ContactDetails.kt): Contact Details Lookup (`GET /v1.0/contact-details`)
+
 ## ASN WHOIS
 - [`AsnWhois.kt`](AsnWhois.kt): ASN WHOIS Lookup (`GET /v2.0/asn-whois`)
 
