@@ -1,11 +1,9 @@
 // IP to City Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/city
-// Run: WHOISFREAKS_API_KEY=your_api_key node DbIpCityStatus.js
-const { ApiClient, DatabasesIPGeolocationApi } = require("whoisfreaks-js");
+// Run (public endpoint, no API key needed): node DbIpCityStatus.js
+const { DatabasesIPGeolocationApi } = require("whoisfreaks-js");
 
-// Set the API key once; the client adds it to every request.
-const client = ApiClient.instance;
-client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
-const api = new DatabasesIPGeolocationApi(client);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPGeolocationApi();
 
 // dbIpCityStatus() takes no parameters.
 async function main() {

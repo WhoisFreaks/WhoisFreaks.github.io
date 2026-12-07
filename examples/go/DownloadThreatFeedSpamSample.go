@@ -1,7 +1,7 @@
 // Runnable example: Download a sample of the spam threat feed (CSV) (GET /v3.4/download/threat-feed/spam/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -17,9 +17,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedSpamSample(ctx).Execute()

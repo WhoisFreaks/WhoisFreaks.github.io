@@ -2071,12 +2071,11 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // IP to Country Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/country
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbIpCountryStatus.ts
-import { Configuration, DatabasesIPGeolocationApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbIpCountryStatus.ts
+import { DatabasesIPGeolocationApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesIPGeolocationApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPGeolocationApi();
 
 // dbIpCountryStatus() takes no parameters.
 async function main(): Promise<void> {
@@ -2136,12 +2135,11 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // IP to City Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/city
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbIpCityStatus.ts
-import { Configuration, DatabasesIPGeolocationApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbIpCityStatus.ts
+import { DatabasesIPGeolocationApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesIPGeolocationApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPGeolocationApi();
 
 // dbIpCityStatus() takes no parameters.
 async function main(): Promise<void> {
@@ -2238,12 +2236,11 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // ASN WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/asn/whois
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbAsnWhoisStatus.ts
-import { Configuration, DatabasesASNWHOISApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbAsnWhoisStatus.ts
+import { DatabasesASNWHOISApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesASNWHOISApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesASNWHOISApi();
 
 // dbAsnWhoisStatus() takes no parameters.
 async function main(): Promise<void> {
@@ -2305,12 +2302,11 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // IP WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/whois
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbIpWhoisStatus.ts
-import { Configuration, DatabasesIPWHOISApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbIpWhoisStatus.ts
+import { DatabasesIPWHOISApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesIPWHOISApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPWHOISApi();
 
 // dbIpWhoisStatus() takes no parameters.
 async function main(): Promise<void> {
@@ -2372,12 +2368,11 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // IP Security Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/security
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbIpSecurityStatus.ts
-import { Configuration, DatabasesIPSecurityApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbIpSecurityStatus.ts
+import { DatabasesIPSecurityApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesIPSecurityApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPSecurityApi();
 
 // dbIpSecurityStatus() takes no parameters.
 async function main(): Promise<void> {
@@ -2439,14 +2434,13 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // Download a sample of the phishing threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedPhishingSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedPhishingSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedPhishingSample() takes no parameters.
 async function main(): Promise<void> {
@@ -2508,14 +2502,13 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // Download a sample of the malware threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/malware/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedMalwareSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedMalwareSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedMalwareSample() takes no parameters.
 async function main(): Promise<void> {
@@ -2577,14 +2570,13 @@ main().catch(async (err: unknown) => {
 
 ```typescript
 // Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedSpamSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedSpamSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedSpamSample() takes no parameters.
 async function main(): Promise<void> {

@@ -12,7 +12,7 @@ The official **WhoisFreaks Swift SDK**: a complete client for WHOIS, DNS, SSL, d
 ## Install
 
 ```swift
-.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.27.0")
+.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.28.0")
 ```
 
 ## Build from Source
@@ -48,7 +48,7 @@ let package = Package(
     name: "WhoisFreaksTest",
     platforms: [.macOS(.v10_15)],
     dependencies: [
-        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.27.0"),
+        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.28.0"),
     ],
     targets: [
         .executableTarget(
@@ -2143,7 +2143,7 @@ do {
 // IP to Country Snapshot Status
 //
 // Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2152,6 +2152,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let result = try await DatabasesIPGeolocationAPI.dbIpCountryStatus()
@@ -2211,7 +2212,7 @@ do {
 // IP to City Snapshot Status
 //
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2220,6 +2221,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let result = try await DatabasesIPGeolocationAPI.dbIpCityStatus()
@@ -2317,7 +2319,7 @@ do {
 // ASN WHOIS Snapshot Status
 //
 // Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2326,6 +2328,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let result = try await DatabasesASNWHOISAPI.dbAsnWhoisStatus()
@@ -2387,7 +2390,7 @@ do {
 // IP WHOIS Snapshot Status
 //
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2396,6 +2399,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let result = try await DatabasesIPWHOISAPI.dbIpWhoisStatus()
@@ -2457,7 +2461,7 @@ do {
 // IP Security Snapshot Status
 //
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2466,6 +2470,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let result = try await DatabasesIPSecurityAPI.dbIpSecurityStatus()
@@ -2527,7 +2532,7 @@ do {
 // Download a sample of the phishing threat feed (CSV)
 //
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2536,6 +2541,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let file = try await DatabasesThreatFeedAPI.downloadThreatFeedPhishingSample()
@@ -2599,7 +2605,7 @@ do {
 // Download a sample of the malware threat feed (CSV)
 //
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2608,6 +2614,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let file = try await DatabasesThreatFeedAPI.downloadThreatFeedMalwareSample()
@@ -2671,7 +2678,7 @@ do {
 // Download a sample of the spam threat feed (CSV)
 //
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -2680,6 +2687,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let file = try await DatabasesThreatFeedAPI.downloadThreatFeedSpamSample()

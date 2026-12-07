@@ -1,7 +1,7 @@
 // Runnable example: IP Security Snapshot Status (GET /v3.3/status/snapshot/ip/security)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -10,15 +10,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesIPSecurityAPI.DbIpSecurityStatus(ctx).Execute()

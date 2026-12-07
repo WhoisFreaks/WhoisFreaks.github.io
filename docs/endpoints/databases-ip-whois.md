@@ -143,7 +143,9 @@ func main() {
 
 `GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/whois`
 
-IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+Public endpoint: no API key required.
+
+Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 **Parameters**
 
@@ -167,16 +169,15 @@ None. The API key is set once on the client.
 ```python
 """IP WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/whois
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DbIpWhoisStatus.py
+Run it (public endpoint, no API key needed):
+    python DbIpWhoisStatus.py
 """
 import json
-import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesIPWHOISApi(client)
@@ -192,12 +193,11 @@ with whoisfreaks.ApiClient(config) as client:
 
 ```typescript
 // IP WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/whois
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbIpWhoisStatus.ts
-import { Configuration, DatabasesIPWHOISApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbIpWhoisStatus.ts
+import { DatabasesIPWHOISApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesIPWHOISApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPWHOISApi();
 
 // dbIpWhoisStatus() takes no parameters.
 async function main(): Promise<void> {
@@ -224,7 +224,7 @@ main().catch(async (err: unknown) => {
 // Runnable example: IP WHOIS Snapshot Status (GET /v3.3/status/snapshot/ip/whois)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -233,15 +233,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
-	"os"
 
 	whoisfreaks "github.com/WhoisFreaks/whoisfreaks-go"
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	result, _, err := client.DatabasesIPWHOISAPI.DbIpWhoisStatus(ctx).Execute()

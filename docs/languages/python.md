@@ -1808,16 +1808,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """IP to Country Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/country
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DbIpCountryStatus.py
+Run it (public endpoint, no API key needed):
+    python DbIpCountryStatus.py
 """
 import json
-import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesIPGeolocationApi(client)
@@ -1864,16 +1863,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """IP to City Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/city
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DbIpCityStatus.py
+Run it (public endpoint, no API key needed):
+    python DbIpCityStatus.py
 """
 import json
-import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesIPGeolocationApi(client)
@@ -1952,16 +1950,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """ASN WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/asn/whois
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DbAsnWhoisStatus.py
+Run it (public endpoint, no API key needed):
+    python DbAsnWhoisStatus.py
 """
 import json
-import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesASNWHOISApi(client)
@@ -2010,16 +2007,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """IP WHOIS Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/whois
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DbIpWhoisStatus.py
+Run it (public endpoint, no API key needed):
+    python DbIpWhoisStatus.py
 """
 import json
-import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesIPWHOISApi(client)
@@ -2068,16 +2064,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """IP Security Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/security
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DbIpSecurityStatus.py
+Run it (public endpoint, no API key needed):
+    python DbIpSecurityStatus.py
 """
 import json
-import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesIPSecurityApi(client)
@@ -2125,15 +2120,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """Download a sample of the phishing threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedPhishingSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedPhishingSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)
@@ -2182,15 +2177,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """Download a sample of the malware threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/malware/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedMalwareSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedMalwareSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)
@@ -2239,15 +2234,15 @@ with whoisfreaks.ApiClient(config) as client:
 ```python
 """Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedSpamSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedSpamSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)

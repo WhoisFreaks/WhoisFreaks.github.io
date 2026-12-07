@@ -43,7 +43,7 @@ mkdir whoisfreaks-test && cd whoisfreaks-test
 ```ruby
 source "https://rubygems.org"
 
-gem "whoisfreaks", "~> 0.27.0"
+gem "whoisfreaks", "~> 0.28.0"
 ```
 
 3. Install it:
@@ -2022,12 +2022,13 @@ end
 # IP to Country Snapshot Status
 #
 # Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "json"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2086,12 +2087,13 @@ end
 # IP to City Snapshot Status
 #
 # Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "json"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2186,12 +2188,13 @@ end
 # ASN WHOIS Snapshot Status
 #
 # Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "json"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2252,12 +2255,13 @@ end
 # IP WHOIS Snapshot Status
 #
 # Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "json"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2318,12 +2322,13 @@ end
 # IP Security Snapshot Status
 #
 # Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "json"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2383,12 +2388,13 @@ end
 # Download a sample of the phishing threat feed (CSV)
 #
 # Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "fileutils"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2449,12 +2455,13 @@ end
 # Download a sample of the malware threat feed (CSV)
 #
 # Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "fileutils"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end
@@ -2515,12 +2522,13 @@ end
 # Download a sample of the spam threat feed (CSV)
 #
 # Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "fileutils"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end

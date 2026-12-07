@@ -2,7 +2,7 @@
 // Download a sample of the phishing threat feed (CSV)
 //
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -12,6 +12,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 

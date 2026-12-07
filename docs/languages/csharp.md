@@ -34,7 +34,7 @@ You need the .NET 8 SDK or later. Create a console app and add the package:
 ```bash
 dotnet new console -o whoisfreaks-test
 cd whoisfreaks-test
-dotnet add package WhoisFreaks --version 0.27.0
+dotnet add package WhoisFreaks --version 0.28.0
 ```
 
 Replace `Program.cs` with:
@@ -1795,16 +1795,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: IP to Country Snapshot Status (GET /v3.3/status/snapshot/ip/country)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 using WhoisFreaks.Model;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesIPGeolocationApi(config);
 
 SnapshotStatus result = api.DbIpCountryStatus();
@@ -1852,16 +1850,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: IP to City Snapshot Status (GET /v3.3/status/snapshot/ip/city)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 using WhoisFreaks.Model;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesIPGeolocationApi(config);
 
 SnapshotStatus result = api.DbIpCityStatus();
@@ -1943,16 +1939,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: ASN WHOIS Snapshot Status (GET /v3.3/status/snapshot/asn/whois)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 using WhoisFreaks.Model;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesASNWHOISApi(config);
 
 SnapshotStatus result = api.DbAsnWhoisStatus();
@@ -2002,16 +1996,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: IP WHOIS Snapshot Status (GET /v3.3/status/snapshot/ip/whois)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 using WhoisFreaks.Model;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesIPWHOISApi(config);
 
 SnapshotStatus result = api.DbIpWhoisStatus();
@@ -2061,16 +2053,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: IP Security Snapshot Status (GET /v3.3/status/snapshot/ip/security)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 using WhoisFreaks.Model;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesIPSecurityApi(config);
 
 SnapshotStatus result = api.DbIpSecurityStatus();
@@ -2120,16 +2110,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: Download a sample of the phishing threat feed (CSV) (GET /v3.4/download/threat-feed/phishing/sample)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using System.IO;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesThreatFeedApi(config);
 
 FileParameter download = api.DownloadThreatFeedPhishingSample();
@@ -2184,16 +2172,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: Download a sample of the malware threat feed (CSV) (GET /v3.4/download/threat-feed/malware/sample)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using System.IO;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesThreatFeedApi(config);
 
 FileParameter download = api.DownloadThreatFeedMalwareSample();
@@ -2248,16 +2234,14 @@ Console.WriteLine($"Saved {new FileInfo(path).Length} bytes to {path}");
 // Runnable example: Download a sample of the spam threat feed (CSV) (GET /v3.4/download/threat-feed/spam/sample)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 using System;
 using System.IO;
 using WhoisFreaks.Api;
 using WhoisFreaks.Client;
 
 var config = new Configuration();
-var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
-    ?? throw new InvalidOperationException("Set the WHOISFREAKS_API_KEY environment variable");
-config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
+// Public endpoint: no API key needed.
 var api = new DatabasesThreatFeedApi(config);
 
 FileParameter download = api.DownloadThreatFeedSpamSample();

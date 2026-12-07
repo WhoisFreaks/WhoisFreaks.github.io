@@ -2,7 +2,7 @@
 // IP to City Snapshot Status
 //
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -12,6 +12,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 

@@ -1,12 +1,13 @@
 # Download a sample of the spam threat feed (CSV)
 #
 # Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-#   (no parameters; the API key is set on the client)
+#   (no parameters; no API key required)
 
 require "fileutils"
 require "whoisfreaks"
 
 # Read the API key from the environment and set it once.
+# (This endpoint is public, so the key is not sent with this request.)
 WhoisFreaks.configure do |config|
   config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
 end

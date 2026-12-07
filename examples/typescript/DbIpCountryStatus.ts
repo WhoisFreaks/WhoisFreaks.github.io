@@ -1,10 +1,9 @@
 // IP to Country Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/country
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DbIpCountryStatus.ts
-import { Configuration, DatabasesIPGeolocationApi, ResponseError } from "whoisfreaks";
+// Run (public endpoint, no API key needed): npx tsx DbIpCountryStatus.ts
+import { DatabasesIPGeolocationApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesIPGeolocationApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesIPGeolocationApi();
 
 // dbIpCountryStatus() takes no parameters.
 async function main(): Promise<void> {

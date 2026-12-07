@@ -1,7 +1,7 @@
 // Download a sample of the spam threat feed (CSV)
 //
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 //
 // Top-level code for Sources/<YourTarget>/main.swift (see Getting Started).
 
@@ -10,6 +10,7 @@ import WhoisFreaks
 
 // Read the API key from the environment and set it once.
 WhoisFreaksAPI.apiKey = ProcessInfo.processInfo.environment["WHOISFREAKS_API_KEY"]
+// (This endpoint is public, so the key is not sent with this request.)
 
 do {
     let file = try await DatabasesThreatFeedAPI.downloadThreatFeedSpamSample()

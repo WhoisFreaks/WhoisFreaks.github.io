@@ -1,12 +1,11 @@
 // Download a sample of the phishing threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedPhishingSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedPhishingSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedPhishingSample() takes no parameters.
 async function main(): Promise<void> {

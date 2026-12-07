@@ -143,6 +143,8 @@ func main() {
 
 `GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample`
 
+Public endpoint: no API key required.
+
 Download an open sample of the phishing domain feed as a gzip-compressed CSV file. No API key and no date are needed.
 
 **Parameters**
@@ -156,15 +158,15 @@ None. The API key is set once on the client.
 ```python
 """Download a sample of the phishing threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedPhishingSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedPhishingSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)
@@ -183,14 +185,13 @@ with whoisfreaks.ApiClient(config) as client:
 
 ```typescript
 // Download a sample of the phishing threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/phishing/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedPhishingSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedPhishingSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedPhishingSample() takes no parameters.
 async function main(): Promise<void> {
@@ -219,7 +220,7 @@ main().catch(async (err: unknown) => {
 // Runnable example: Download a sample of the phishing threat feed (CSV) (GET /v3.4/download/threat-feed/phishing/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -235,9 +236,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedPhishingSample(ctx).Execute()
@@ -404,6 +404,8 @@ func main() {
 
 `GET https://files.whoisfreaks.com/v3.4/download/threat-feed/malware/sample`
 
+Public endpoint: no API key required.
+
 Download an open sample of the malware domain feed as a gzip-compressed CSV file. No API key and no date are needed.
 
 **Parameters**
@@ -417,15 +419,15 @@ None. The API key is set once on the client.
 ```python
 """Download a sample of the malware threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/malware/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedMalwareSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedMalwareSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)
@@ -444,14 +446,13 @@ with whoisfreaks.ApiClient(config) as client:
 
 ```typescript
 // Download a sample of the malware threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/malware/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedMalwareSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedMalwareSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedMalwareSample() takes no parameters.
 async function main(): Promise<void> {
@@ -480,7 +481,7 @@ main().catch(async (err: unknown) => {
 // Runnable example: Download a sample of the malware threat feed (CSV) (GET /v3.4/download/threat-feed/malware/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -496,9 +497,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedMalwareSample(ctx).Execute()
@@ -665,6 +665,8 @@ func main() {
 
 `GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample`
 
+Public endpoint: no API key required.
+
 Download an open sample of the spam domain feed as a gzip-compressed CSV file. No API key and no date are needed.
 
 **Parameters**
@@ -678,15 +680,15 @@ None. The API key is set once on the client.
 ```python
 """Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
 
-Run it with your API key in the environment:
-    WHOISFREAKS_API_KEY=your_api_key python DownloadThreatFeedSpamSample.py
+Run it (public endpoint, no API key needed):
+    python DownloadThreatFeedSpamSample.py
 """
 import os
 
 import whoisfreaks
 
 config = whoisfreaks.Configuration()
-config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+# Public endpoint: no API key needed.
 
 with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DatabasesThreatFeedApi(client)
@@ -705,14 +707,13 @@ with whoisfreaks.ApiClient(config) as client:
 
 ```typescript
 // Download a sample of the spam threat feed (CSV): GET https://files.whoisfreaks.com/v3.4/download/threat-feed/spam/sample
-// Run: WHOISFREAKS_API_KEY=your_api_key npx tsx DownloadThreatFeedSpamSample.ts
+// Run (public endpoint, no API key needed): npx tsx DownloadThreatFeedSpamSample.ts
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Configuration, DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
+import { DatabasesThreatFeedApi, ResponseError } from "whoisfreaks";
 
-// Set the API key once; the client adds it to every request.
-const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
-const api = new DatabasesThreatFeedApi(config);
+// Public endpoint: no API key needed.
+const api = new DatabasesThreatFeedApi();
 
 // downloadThreatFeedSpamSample() takes no parameters.
 async function main(): Promise<void> {
@@ -741,7 +742,7 @@ main().catch(async (err: unknown) => {
 // Runnable example: Download a sample of the spam threat feed (CSV) (GET /v3.4/download/threat-feed/spam/sample)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 package main
 
@@ -757,9 +758,8 @@ import (
 )
 
 func main() {
-	// Set the API key once on the context; every call made with ctx sends it.
-	ctx := context.WithValue(context.Background(), whoisfreaks.ContextAPIKeys,
-		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
+	// Public endpoint: no API key needed.
+	ctx := context.Background()
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
 	file, _, err := client.DatabasesThreatFeedAPI.DownloadThreatFeedSpamSample(ctx).Execute()

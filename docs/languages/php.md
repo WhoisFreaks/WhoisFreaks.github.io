@@ -2255,7 +2255,7 @@ try {
 // IP to Country Snapshot Status
 //
 // Parameters for dbIpCountryStatus (GET /v3.3/status/snapshot/ip/country):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2265,6 +2265,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2326,7 +2327,7 @@ try {
 // IP to City Snapshot Status
 //
 // Parameters for dbIpCityStatus (GET /v3.3/status/snapshot/ip/city):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2336,6 +2337,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2436,7 +2438,7 @@ try {
 // ASN WHOIS Snapshot Status
 //
 // Parameters for dbAsnWhoisStatus (GET /v3.3/status/snapshot/asn/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2446,6 +2448,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2509,7 +2512,7 @@ try {
 // IP WHOIS Snapshot Status
 //
 // Parameters for dbIpWhoisStatus (GET /v3.3/status/snapshot/ip/whois):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2519,6 +2522,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2582,7 +2586,7 @@ try {
 // IP Security Snapshot Status
 //
 // Parameters for dbIpSecurityStatus (GET /v3.3/status/snapshot/ip/security):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2592,6 +2596,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2655,7 +2660,7 @@ try {
 // Download a sample of the phishing threat feed (CSV)
 //
 // Parameters for downloadThreatFeedPhishingSample (GET /v3.4/download/threat-feed/phishing/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2665,6 +2670,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2729,7 +2735,7 @@ try {
 // Download a sample of the malware threat feed (CSV)
 //
 // Parameters for downloadThreatFeedMalwareSample (GET /v3.4/download/threat-feed/malware/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2739,6 +2745,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
@@ -2803,7 +2810,7 @@ try {
 // Download a sample of the spam threat feed (CSV)
 //
 // Parameters for downloadThreatFeedSpamSample (GET /v3.4/download/threat-feed/spam/sample):
-//   (no parameters; the API key is set on the client)
+//   (no parameters; no API key required)
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -2813,6 +2820,7 @@ use WhoisFreaks\ApiException;
 use WhoisFreaks\Configuration;
 
 // Read the API key from the environment and set it once.
+// (This endpoint is public, so the key is not sent with this request.)
 $config = Configuration::getDefaultConfiguration()
     ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
 
