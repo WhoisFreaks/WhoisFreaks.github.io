@@ -448,44 +448,44 @@ paths:
                     is_sponsor: true
                   registrant_contact:
                     id: N/A
-                    name: Ejaz  Ahmed
+                    name: 'E***  A***'
                     company: None
-                    street: Lahore
+                    street: 'L***'
                     city: Lahore
                     state: Punjab
-                    zip_code: '54000'
+                    zip_code: '***'
                     country_name: Pakistan
                     country_code: PK
-                    email_address: ejaz_ahmed@outlook.com
-                    phone: '+92.3366009992'
-                    fax: '+92.3366009992'
-                    mailing_address: 54000 Lahore Punjab, Pakistan
+                    email_address: 'e***@outlook.com'
+                    phone: '+92.***'
+                    fax: '+92.***'
+                    mailing_address: '5*** L*** P***, P***'
                   administrative_contact:
-                    name: Ejaz  Ahmed
+                    name: 'E***  A***'
                     company: None
-                    street: Lahore
+                    street: 'L***'
                     city: Lahore
                     state: Punjab
-                    zip_code: '54000'
+                    zip_code: '***'
                     country_name: Pakistan
                     country_code: PK
-                    email_address: ejaz_ahmed@outlook.com
-                    phone: '+92.3366009992'
-                    fax: '+92.3366009992'
-                    mailing_address: 54000 Lahore Punjab, Pakistan
+                    email_address: 'e***@outlook.com'
+                    phone: '+92.***'
+                    fax: '+92.***'
+                    mailing_address: '5*** L*** P***, P***'
                   technical_contact:
-                    name: Ejaz  Ahmed
+                    name: 'E***  A***'
                     company: None
-                    street: Lahore
+                    street: 'L***'
                     city: Lahore
                     state: Punjab
-                    zip_code: '54000'
+                    zip_code: '***'
                     country_name: Pakistan
                     country_code: PK
-                    email_address: ejaz_ahmed@outlook.com
-                    phone: '+92.3366009992'
-                    fax: '+92.3366009992'
-                    mailing_address: 54000 Lahore Punjab, Pakistan
+                    email_address: 'e***@outlook.com'
+                    phone: '+92.***'
+                    fax: '+92.***'
+                    mailing_address: '5*** L*** P***, P***'
                   billing_contact:
                     name: N/A
                     company: N/A
@@ -511,7 +511,7 @@ paths:
                   - nash.ns.cloudflare.com
                   domain_status:
                   - clientTransferProhibited
-                  whois_raw_domain: ' Domain Name: jfreaks.com                                                                                         Registry Domain ID: 2017968397_DOMAIN_COM-VRSN Registrar WHOIS Server: whois.onlinenic.com Registrar URL: http://www.onlinenic.com Updated Date: 2024-02-01T07:31:58Z Creation Date: 2016-04-01T04:00:00Z Registrar Registration Expiration Date: 2029-04-01T04:00:00Z Registrar: Onlinenic Inc Registrar IANA ID: 82 Registrar Abuse Contact Email: abuse@onlinenic.com Registrar Abuse Contact Phone: +1.5107698492 Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited Registry Registrant ID: Not Available From Registry Registrant Name: Ejaz  Ahmed Registrant Organization: None Registrant Street: Lahore Registrant City: Lahore Registrant State/Province: Punjab Registrant Postal Code: 54000 Registrant Country: PK Registrant Phone: +92.3366009992 Registrant Phone Ext: Registrant Fax: +92.3366009992 Registrant Fax Ext: Registrant Email: ejaz_ahmed@outlook.com Registry Admin ID: Not Available From Registry Admin Name: Ejaz  Ahmed Admin Organization: None Admin Street: Lahore Admin City: Lahore Admin State/Province: Punjab Admin Postal Code: 54000 Admin Country: PK Admin Phone: +92.3366009992 Admin Phone Ext: Admin Fax: +92.3366009992 Admin Fax Ext: Admin Email: ejaz_ahmed@outlook.com Registry Tech ID: Not Available From Registry Tech Name: Ejaz  Ahmed Tech Organization: None Tech Street: Lahore Tech City: Lahore Tech State/Province: Punjab Tech Postal Code: 54000 Tech Country: PK Tech Phone: +92.3366009992 Tech Phone Ext: Tech Fax: +92.3366009992 Tech Fax Ext: Tech Email: ejaz_ahmed@outlook.com Name Server: cheryl.ns.cloudflare.com Name Server: nash.ns.cloudflare.com DNSSEC: unsigned URL of the ICANN WHOIS Data Problem Reporting System: http://wdprs.internic.net/ >>> Last update of WHOIS database: 2024-02-01T07:31:58Z <<<    For more information on Whois status codes, please visit https://icann.org/epp  This data is provided by OnlineNIC, Inc. for information purposes, and to assist persons obtaining information about or related to domain name registration records. OnlineNIC, Inc. does not guarantee its accuracy. By submitting a WHOIS query, you agree that you will use this data only for lawful purposes and that, under no circumstances, you will use this data to 1) allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations via E-mail  (spam); or 2) enable high volume, automated, electronic processes that apply to this WHOIS server. These terms may be changed without prior notice. By submitting this query, you agree to abide by this policy.'
+                  whois_raw_domain: ' Domain Name: jfreaks.com                                                                                         Registry Domain ID: 2017968397_DOMAIN_COM-VRSN Registrar WHOIS Server: whois.onlinenic.com Registrar URL: http://www.onlinenic.com Updated Date: 2024-02-01T07:31:58Z Creation Date: 2016-04-01T04:00:00Z Registrar Registration Expiration Date: 2029-04-01T04:00:00Z Registrar: Onlinenic Inc Registrar IANA ID: 82 Registrar Abuse Contact Email: abuse@onlinenic.com Registrar Abuse Contact Phone: +1.5107698492 Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited Registry Registrant ID: Not Available From Registry Registrant Name: E***  A*** Registrant Organization: None Registrant Street: L*** Registrant City: Lahore Registrant State/Province: Punjab Registrant Postal Code: *** Registrant Country: PK Registrant Phone: +92.*** Registrant Phone Ext: Registrant Fax: +92.*** Registrant Fax Ext: Registrant Email: e***@outlook.com Registry Admin ID: Not Available From Registry Admin Name: E***  A*** Admin Organization: None Admin Street: L*** Admin City: Lahore Admin State/Province: Punjab Admin Postal Code: *** Admin Country: PK Admin Phone: +92.*** Admin Phone Ext: Admin Fax: +92.*** Admin Fax Ext: Admin Email: e***@outlook.com Registry Tech ID: Not Available From Registry Tech Name: E***  A*** Tech Organization: None Tech Street: L*** Tech City: Lahore Tech State/Province: Punjab Tech Postal Code: *** Tech Country: PK Tech Phone: +92.*** Tech Phone Ext: Tech Fax: +92.*** Tech Fax Ext: Tech Email: e***@outlook.com Name Server: cheryl.ns.cloudflare.com Name Server: nash.ns.cloudflare.com DNSSEC: unsigned URL of the ICANN WHOIS Data Problem Reporting System: http://wdprs.internic.net/ >>> Last update of WHOIS database: 2024-02-01T07:31:58Z <<<    For more information on Whois status codes, please visit https://icann.org/epp  This data is provided by OnlineNIC, Inc. for information purposes, and to assist persons obtaining information about or related to domain name registration records. OnlineNIC, Inc. does not guarantee its accuracy. By submitting a WHOIS query, you agree that you will use this data only for lawful purposes and that, under no circumstances, you will use this data to 1) allow, enable, or otherwise support the transmission of mass unsolicited, commercial advertising or solicitations via E-mail  (spam); or 2) enable high volume, automated, electronic processes that apply to this WHOIS server. These terms may be changed without prior notice. By submitting this query, you agree to abide by this policy.'
                   registry_data:
                     domain_name: JFREAKS.COM
                     query_time: '2024-07-11 13:48:23'
