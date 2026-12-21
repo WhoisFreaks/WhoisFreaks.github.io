@@ -382,7 +382,7 @@ def body_table(op):
     for k, v in (sch.get("properties") or {}).items():
         t = v.get("type", "any")
         if t == "array":
-            t = f"array<{(v.get('items') or {}).get('type', 'any')}>"
+            t = f"array&lt;{(v.get('items') or {}).get('type', 'any')}&gt;"
         note = f"Up to {v['maxItems']} items." if v.get("maxItems") else ""
         rows.append(f"| `{k}` | {t} | {'yes' if k in req else 'no'} | {(v.get('description') or note).strip()} |")
     return "\n".join(rows) + "\n\nExample: `" + json.dumps(body_example(op)) + "`"
@@ -433,7 +433,7 @@ def response_fields_table(op):
         if v.get("type") == "array":
             it = v.get("items", {})
             inner = it["$ref"].split("/")[-1] if "$ref" in it else it.get("type", "any")
-            return f"array<{inner}>"
+            return f"array&lt;{inner}&gt;"
         return v.get("type", "any")
     rows = ["| Field | Type | Description |", "|-------|------|-------------|"]
     for k, v in schema["properties"].items():
@@ -460,7 +460,7 @@ def response_fields_table(op):
         for k, v in sub["properties"].items():
             d = (v.get("description") or "").replace("\n", " ").strip()
             sr.append(f"| `{k}` | {type_of(v)} | {d} |")
-        out += [f"<details><summary><code>{ref}</code> object</summary>", "",
+        out += ['<details markdown="1">', f'<summary markdown="span"><code>{ref}</code> object</summary>', "",
                 "\n".join(sr), "", "</details>", ""]
     return "\n".join(out)
 
@@ -493,7 +493,7 @@ for tag, ops in OPS.items():
         body += ["**Usage**", ""]
         for lang in ("python", "typescript", "go"):
             fence, code = render_example(lang, op)
-            body += [f"<details><summary>{LANGS[lang]['label']}</summary>", "",
+            body += ['<details markdown="1">', f'<summary markdown="span">{LANGS[lang]["label"]}</summary>', "",
                      f"```{fence}", code, "```", "", "</details>", ""]
         body += ["---", ""]
     w(f"docs/endpoints/{slug(tag)}.md", "\n".join(body))

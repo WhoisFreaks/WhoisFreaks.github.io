@@ -20,7 +20,8 @@ DNS Database Daily. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """DNS Database Daily: GET https://files.whoisfreaks.com/v3.2/download/dbupdate/daily/dns
@@ -50,7 +51,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // DNS Database Daily: GET https://files.whoisfreaks.com/v3.2/download/dbupdate/daily/dns
@@ -85,7 +87,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: DNS Database Daily (GET /v3.2/download/dbupdate/daily/dns)
@@ -153,7 +156,8 @@ DNS Database Weekly. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """DNS Database Weekly: GET https://files.whoisfreaks.com/v3.2/download/dbupdate/weekly/dns
@@ -183,7 +187,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // DNS Database Weekly: GET https://files.whoisfreaks.com/v3.2/download/dbupdate/weekly/dns
@@ -218,7 +223,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: DNS Database Weekly (GET /v3.2/download/dbupdate/weekly/dns)
@@ -286,7 +292,8 @@ DNS Database Monthly. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """DNS Database Monthly: GET https://files.whoisfreaks.com/v3.2/download/dbupdate/monthly/dns
@@ -316,7 +323,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // DNS Database Monthly: GET https://files.whoisfreaks.com/v3.2/download/dbupdate/monthly/dns
@@ -351,7 +359,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: DNS Database Monthly (GET /v3.2/download/dbupdate/monthly/dns)

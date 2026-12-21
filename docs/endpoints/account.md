@@ -18,7 +18,8 @@ None. The API key is set once on the client.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Rotate API Key: GET https://api.whoisfreaks.com/v1.0/api-key/rotate
@@ -43,7 +44,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Rotate API Key: GET https://api.whoisfreaks.com/v1.0/api-key/rotate
@@ -73,7 +75,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Rotate API Key (GET /v1.0/api-key/rotate)
@@ -130,7 +133,8 @@ None. The API key is set once on the client.
 | `apiCredits` | ApiCredits |  |
 | `apiSubscription` | ApiSubscription |  |
 
-<details><summary><code>ApiCredits</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>ApiCredits</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -139,7 +143,8 @@ None. The API key is set once on the client.
 
 </details>
 
-<details><summary><code>ApiSubscription</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>ApiSubscription</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -154,7 +159,8 @@ None. The API key is set once on the client.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Account Usage: GET https://api.whoisfreaks.com/v1.0/whoisapi/usage
@@ -180,7 +186,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Account Usage: GET https://api.whoisfreaks.com/v1.0/whoisapi/usage
@@ -210,7 +217,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Account Usage (GET /v1.0/whoisapi/usage)
@@ -274,7 +282,8 @@ None. The API key is set once on the client.
 | `threat_feed` | ThreatFeedStatus |  |
 | `database_updates` | DatabaseUpdates |  |
 
-<details><summary><code>NewlyStatus</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>NewlyStatus</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -286,7 +295,8 @@ None. The API key is set once on the client.
 
 </details>
 
-<details><summary><code>DateRangeStatus</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DateRangeStatus</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -295,7 +305,8 @@ None. The API key is set once on the client.
 
 </details>
 
-<details><summary><code>ThreatFeedStatus</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>ThreatFeedStatus</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -305,7 +316,8 @@ None. The API key is set once on the client.
 
 </details>
 
-<details><summary><code>DatabaseUpdates</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DatabaseUpdates</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -319,7 +331,8 @@ None. The API key is set once on the client.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Database File Status (Public): GET https://files.whoisfreaks.com/v3.4/status
@@ -344,7 +357,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Database File Status (Public): GET https://files.whoisfreaks.com/v3.4/status
@@ -373,7 +387,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Database File Status (Public) (GET /v3.4/status)

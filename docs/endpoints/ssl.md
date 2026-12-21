@@ -28,10 +28,11 @@ Real-time SSL cert with optional chain.
 | `domainName` | string |  |
 | `queryTime` | string |  |
 | `validation` | SslValidation |  |
-| `sslCertificates` | array<SslCertificate> |  |
+| `sslCertificates` | array&lt;SslCertificate&gt; |  |
 | `sslRaw` | string |  |
 
-<details><summary><code>SslValidation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SslValidation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -42,7 +43,8 @@ Real-time SSL cert with optional chain.
 
 </details>
 
-<details><summary><code>SslCertificate</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SslCertificate</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -63,7 +65,8 @@ Real-time SSL cert with optional chain.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """SSL Certificate Lookup: GET https://api.whoisfreaks.com/v1.0/ssl/live
@@ -93,7 +96,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // SSL Certificate Lookup: GET https://api.whoisfreaks.com/v1.0/ssl/live
@@ -127,7 +131,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: SSL Certificate Lookup (GET /v1.0/ssl/live)
@@ -194,12 +199,13 @@ Real-time SSL certificates for a domain, fetched both with SNI and without SNI f
 | `ipAddress` | string | IP address the non-SNI certificates were fetched from |
 | `sniValidation` | SslValidation |  |
 | `nonSniValidation` | SslValidation |  |
-| `sniSslCertificates` | array<SslCertificate> |  |
-| `nonSniSslCertificates` | array<SslCertificate> |  |
+| `sniSslCertificates` | array&lt;SslCertificate&gt; |  |
+| `nonSniSslCertificates` | array&lt;SslCertificate&gt; |  |
 | `sniSslRaw` | string | Raw PEM of the SNI certificates, with sslRaw=true |
 | `nonSniSslRaw` | string | Raw PEM of the non-SNI certificates, with sslRaw=true |
 
-<details><summary><code>SslValidation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SslValidation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -210,7 +216,8 @@ Real-time SSL certificates for a domain, fetched both with SNI and without SNI f
 
 </details>
 
-<details><summary><code>SslCertificate</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SslCertificate</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -231,7 +238,8 @@ Real-time SSL certificates for a domain, fetched both with SNI and without SNI f
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """SSL certificate lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/ssl/live
@@ -261,7 +269,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // SSL certificate lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/ssl/live
@@ -295,7 +304,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: SSL certificate lookup (v2.0) (GET /v2.0/ssl/live)

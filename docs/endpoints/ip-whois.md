@@ -30,168 +30,173 @@ WHOIS for an IP address. 1 credit.
 | `whois_server` | string |  |
 | `whois_raw_response` | string |  |
 | `r_whois_raw_response` | string |  |
-| `inet_nums` | array<InetNum> |  |
+| `inet_nums` | array&lt;InetNum&gt; |  |
 | `organization` | WhoisOrganization |  |
 | `irt` | Irt |  |
-| `administrative_contacts` | array<WhoisPerson> |  |
-| `technical_contacts` | array<WhoisPerson> |  |
-| `abuse_contacts` | array<WhoisPerson> |  |
-| `routes` | array<Route> |  |
+| `administrative_contacts` | array&lt;WhoisPerson&gt; |  |
+| `technical_contacts` | array&lt;WhoisPerson&gt; |  |
+| `abuse_contacts` | array&lt;WhoisPerson&gt; |  |
+| `routes` | array&lt;Route&gt; |  |
 
-<details><summary><code>InetNum</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>InetNum</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `start_ip` | string |  |
 | `end_ip` | string |  |
-| `cidr` | array<string> |  |
+| `cidr` | array&lt;string&gt; |  |
 | `net_name` | string |  |
 | `net_handle` | string |  |
-| `description` | array<string> |  |
-| `countries` | array<string> |  |
+| `description` | array&lt;string&gt; |  |
+| `countries` | array&lt;string&gt; |  |
 | `geofeed` | string |  |
 | `latitude` | number |  |
 | `longitude` | number |  |
 | `city` | string |  |
-| `languages` | array<string> |  |
+| `languages` | array&lt;string&gt; |  |
 | `status` | string |  |
 | `organization` | string |  |
 | `sponsoring_organization` | string |  |
-| `remarks` | array<string> |  |
+| `remarks` | array&lt;string&gt; |  |
 | `assignment_size` | string |  |
-| `notify` | array<string> |  |
-| `mnt_by` | array<string> |  |
-| `mnt_lower` | array<string> |  |
-| `mnt_domains` | array<string> |  |
-| `mnt_routes` | array<string> |  |
-| `mnt_irt` | array<string> |  |
+| `notify` | array&lt;string&gt; |  |
+| `mnt_by` | array&lt;string&gt; |  |
+| `mnt_lower` | array&lt;string&gt; |  |
+| `mnt_domains` | array&lt;string&gt; |  |
+| `mnt_routes` | array&lt;string&gt; |  |
+| `mnt_irt` | array&lt;string&gt; |  |
 | `date_created` | string |  |
 | `date_updated` | string |  |
 | `source` | string |  |
-| `parents` | array<string> |  |
+| `parents` | array&lt;string&gt; |  |
 
 </details>
 
-<details><summary><code>WhoisOrganization</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>WhoisOrganization</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `handle` | string |  |
 | `name` | string |  |
 | `type` | string |  |
-| `description` | array<string> |  |
-| `address` | array<string> |  |
+| `description` | array&lt;string&gt; |  |
+| `address` | array&lt;string&gt; |  |
 | `street` | string |  |
 | `city` | string |  |
 | `district` | string |  |
 | `state` | string |  |
 | `zip_code` | string |  |
-| `country` | array<string> |  |
+| `country` | array&lt;string&gt; |  |
 | `latitude` | number |  |
 | `longitude` | number |  |
-| `email` | array<string> |  |
-| `abuse_mailbox` | array<string> |  |
-| `phone` | array<string> |  |
-| `fax_no` | array<string> |  |
-| `organizations` | array<string> |  |
-| `admin_contacts` | array<string> |  |
-| `tech_contacts` | array<string> |  |
-| `abuse_contacts` | array<string> |  |
-| `languages` | array<string> |  |
-| `remarks` | array<string> |  |
-| `notify` | array<string> |  |
-| `ref_nfy` | array<string> |  |
-| `mnt_ref` | array<string> |  |
-| `mnt_by` | array<string> |  |
+| `email` | array&lt;string&gt; |  |
+| `abuse_mailbox` | array&lt;string&gt; |  |
+| `phone` | array&lt;string&gt; |  |
+| `fax_no` | array&lt;string&gt; |  |
+| `organizations` | array&lt;string&gt; |  |
+| `admin_contacts` | array&lt;string&gt; |  |
+| `tech_contacts` | array&lt;string&gt; |  |
+| `abuse_contacts` | array&lt;string&gt; |  |
+| `languages` | array&lt;string&gt; |  |
+| `remarks` | array&lt;string&gt; |  |
+| `notify` | array&lt;string&gt; |  |
+| `ref_nfy` | array&lt;string&gt; |  |
+| `mnt_ref` | array&lt;string&gt; |  |
+| `mnt_by` | array&lt;string&gt; |  |
 | `date_created` | string |  |
 | `date_updated` | string |  |
 | `source` | string |  |
 
 </details>
 
-<details><summary><code>Irt</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>Irt</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `handle` | string |  |
-| `address` | array<string> |  |
+| `address` | array&lt;string&gt; |  |
 | `street` | string |  |
 | `city` | string |  |
 | `district` | string |  |
 | `state` | string |  |
 | `zip_code` | string |  |
 | `country` | string |  |
-| `email` | array<string> |  |
-| `abuse_mailbox` | array<string> |  |
-| `phone` | array<string> |  |
-| `fax_no` | array<string> |  |
-| `organizations` | array<string> |  |
-| `admin_contacts` | array<string> |  |
-| `tech_contacts` | array<string> |  |
-| `remarks` | array<string> |  |
-| `signature` | array<string> |  |
-| `encryption` | array<string> |  |
-| `auth` | array<string> |  |
-| `notify` | array<string> |  |
-| `irt_nfy` | array<string> |  |
-| `mnt_by` | array<string> |  |
-| `mnt_ref` | array<string> |  |
+| `email` | array&lt;string&gt; |  |
+| `abuse_mailbox` | array&lt;string&gt; |  |
+| `phone` | array&lt;string&gt; |  |
+| `fax_no` | array&lt;string&gt; |  |
+| `organizations` | array&lt;string&gt; |  |
+| `admin_contacts` | array&lt;string&gt; |  |
+| `tech_contacts` | array&lt;string&gt; |  |
+| `remarks` | array&lt;string&gt; |  |
+| `signature` | array&lt;string&gt; |  |
+| `encryption` | array&lt;string&gt; |  |
+| `auth` | array&lt;string&gt; |  |
+| `notify` | array&lt;string&gt; |  |
+| `irt_nfy` | array&lt;string&gt; |  |
+| `mnt_by` | array&lt;string&gt; |  |
+| `mnt_ref` | array&lt;string&gt; |  |
 
 </details>
 
-<details><summary><code>WhoisPerson</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>WhoisPerson</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `handle` | string |  |
 | `name` | string |  |
-| `address` | array<string> |  |
+| `address` | array&lt;string&gt; |  |
 | `street` | string |  |
 | `city` | string |  |
 | `district` | string |  |
 | `state` | string |  |
 | `zip_code` | string |  |
 | `country` | string |  |
-| `email` | array<string> |  |
-| `abuse_mailbox` | array<string> |  |
-| `phone` | array<string> |  |
-| `fax_no` | array<string> |  |
-| `organizations` | array<string> |  |
-| `admin_contacts` | array<string> |  |
-| `tech_contacts` | array<string> |  |
-| `remarks` | array<string> |  |
-| `notify` | array<string> |  |
-| `mnt_by` | array<string> |  |
-| `mnt_ref` | array<string> |  |
+| `email` | array&lt;string&gt; |  |
+| `abuse_mailbox` | array&lt;string&gt; |  |
+| `phone` | array&lt;string&gt; |  |
+| `fax_no` | array&lt;string&gt; |  |
+| `organizations` | array&lt;string&gt; |  |
+| `admin_contacts` | array&lt;string&gt; |  |
+| `tech_contacts` | array&lt;string&gt; |  |
+| `remarks` | array&lt;string&gt; |  |
+| `notify` | array&lt;string&gt; |  |
+| `mnt_by` | array&lt;string&gt; |  |
+| `mnt_ref` | array&lt;string&gt; |  |
 | `date_created` | string |  |
 | `date_updated` | string |  |
 | `source` | string |  |
 
 </details>
 
-<details><summary><code>Route</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>Route</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `route` | string |  |
-| `description` | array<string> |  |
+| `description` | array&lt;string&gt; |  |
 | `origin` | string |  |
-| `pingable` | array<string> |  |
-| `ping_hdl` | array<string> |  |
-| `holes` | array<string> |  |
+| `pingable` | array&lt;string&gt; |  |
+| `ping_hdl` | array&lt;string&gt; |  |
+| `holes` | array&lt;string&gt; |  |
 | `country` | string |  |
-| `organizations` | array<string> |  |
-| `member_of` | array<string> |  |
-| `inject` | array<string> |  |
+| `organizations` | array&lt;string&gt; |  |
+| `member_of` | array&lt;string&gt; |  |
+| `inject` | array&lt;string&gt; |  |
 | `aggr_mtd` | string |  |
 | `aggr_bndry` | string |  |
 | `export_comps` | string |  |
 | `components` | string |  |
-| `remarks` | array<string> |  |
-| `notify` | array<string> |  |
-| `mnt_lower` | array<string> |  |
-| `mnt_routes` | array<string> |  |
-| `mnt_by` | array<string> |  |
+| `remarks` | array&lt;string&gt; |  |
+| `notify` | array&lt;string&gt; |  |
+| `mnt_lower` | array&lt;string&gt; |  |
+| `mnt_routes` | array&lt;string&gt; |  |
+| `mnt_by` | array&lt;string&gt; |  |
 | `date_created` | string |  |
 | `date_updated` | string |  |
 | `source` | string |  |
@@ -201,7 +206,8 @@ WHOIS for an IP address. 1 credit.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP WHOIS Lookup: GET https://api.whoisfreaks.com/v1.0/ip-whois
@@ -229,7 +235,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP WHOIS Lookup: GET https://api.whoisfreaks.com/v1.0/ip-whois
@@ -261,7 +268,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP WHOIS Lookup (GET /v1.0/ip-whois)

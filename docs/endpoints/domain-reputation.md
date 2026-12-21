@@ -32,9 +32,10 @@ Real-time domain threat assessment. Returns risk verdict, trust score, DGA analy
 | `trust_signals` | TrustSignals |  |
 | `intelligence` | ReputationIntelligence |  |
 | `evidence_summary` | EvidenceSummary |  |
-| `errors` | array<string> |  |
+| `errors` | array&lt;string&gt; |  |
 
-<details><summary><code>DomainReputationInput</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DomainReputationInput</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -42,7 +43,8 @@ Real-time domain threat assessment. Returns risk verdict, trust score, DGA analy
 
 </details>
 
-<details><summary><code>RiskCategory</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>RiskCategory</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -50,13 +52,14 @@ Real-time domain threat assessment. Returns risk verdict, trust score, DGA analy
 | `confidence` | number |  |
 | `primary_threat` | string |  |
 | `severity` | string |  |
-| `threat_types` | array<string> |  |
-| `sources` | array<ThreatSource> |  |
-| `pivot_matches` | array<PivotMatch> |  |
+| `threat_types` | array&lt;string&gt; |  |
+| `sources` | array&lt;ThreatSource&gt; |  |
+| `pivot_matches` | array&lt;PivotMatch&gt; |  |
 
 </details>
 
-<details><summary><code>DgaScore</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DgaScore</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -68,7 +71,8 @@ Real-time domain threat assessment. Returns risk verdict, trust score, DGA analy
 
 </details>
 
-<details><summary><code>TrustSignals</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>TrustSignals</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -79,14 +83,15 @@ Real-time domain threat assessment. Returns risk verdict, trust score, DGA analy
 
 </details>
 
-<details><summary><code>ReputationIntelligence</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>ReputationIntelligence</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `ioc_type` | string |  |
 | `ioc_value` | string |  |
-| `related_iocs` | array<RelatedIoc> |  |
-| `feed_tags` | array<string> |  |
+| `related_iocs` | array&lt;RelatedIoc&gt; |  |
+| `feed_tags` | array&lt;string&gt; |  |
 | `stix_pattern` | string |  |
 | `recommended_action` | string |  |
 | `first_seen` | string |  |
@@ -94,18 +99,20 @@ Real-time domain threat assessment. Returns risk verdict, trust score, DGA analy
 
 </details>
 
-<details><summary><code>EvidenceSummary</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>EvidenceSummary</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `why_flagged` | array<string> |  |
+| `why_flagged` | array&lt;string&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Domain Reputation Lookup: GET https://api.whoisfreaks.com/v1/domain/security
@@ -133,7 +140,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Domain Reputation Lookup: GET https://api.whoisfreaks.com/v1/domain/security
@@ -165,7 +173,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Domain Reputation Lookup (GET /v1/domain/security)

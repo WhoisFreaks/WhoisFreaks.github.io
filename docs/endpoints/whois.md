@@ -41,12 +41,13 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 | `billing_contact` | PersonalInformation |  |
 | `eligibility_info` | EligibilityInfo |  |
 | `abuse_contact` | RegistrarInformation |  |
-| `name_servers` | array<string> |  |
-| `domain_status` | array<string> |  |
+| `name_servers` | array&lt;string&gt; |  |
+| `domain_status` | array&lt;string&gt; |  |
 | `whois_raw_domain` | string |  |
 | `registry_data` | RegistryData |  |
 
-<details><summary><code>RegistrarInformation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>RegistrarInformation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -69,7 +70,8 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 
 </details>
 
-<details><summary><code>ResellerContact</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>ResellerContact</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -79,7 +81,8 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 
 </details>
 
-<details><summary><code>PersonalInformation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>PersonalInformation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -101,7 +104,8 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 
 </details>
 
-<details><summary><code>EligibilityInfo</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>EligibilityInfo</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -111,7 +115,8 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 
 </details>
 
-<details><summary><code>RegistryData</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>RegistryData</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -123,8 +128,8 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 | `update_date` | string |  |
 | `expiry_date` | string |  |
 | `domain_registrar` | RegistrarInformation |  |
-| `name_servers` | array<string> |  |
-| `domain_status` | array<string> |  |
+| `name_servers` | array&lt;string&gt; |  |
+| `domain_status` | array&lt;string&gt; |  |
 | `whois_raw_registery` | string | Raw registry WHOIS text (field name spelled as the API returns it) |
 
 </details>
@@ -132,7 +137,8 @@ Real-time WHOIS lookup from authoritative servers. Cost 1 credit.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Live WHOIS Lookup: GET https://api.whoisfreaks.com/v2.0/whois/live
@@ -160,7 +166,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Live WHOIS Lookup: GET https://api.whoisfreaks.com/v2.0/whois/live
@@ -192,7 +199,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Live WHOIS Lookup (GET /v2.0/whois/live)
@@ -249,7 +257,7 @@ Up to 100 domains in one request. 1 credit per successful domain.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `domainNames` | array<string> | yes | Up to 100 items. |
+| `domainNames` | array&lt;string&gt; | yes | Up to 100 items. |
 
 Example: `{"domainNames": ["whoisfreaks.com", "jfreaks.com"]}`
 
@@ -257,9 +265,10 @@ Example: `{"domainNames": ["whoisfreaks.com", "jfreaks.com"]}`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `bulk_whois_response` | array<BulkWhoisItem> |  |
+| `bulk_whois_response` | array&lt;BulkWhoisItem&gt; |  |
 
-<details><summary><code>BulkWhoisItem</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>BulkWhoisItem</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -282,8 +291,8 @@ Example: `{"domainNames": ["whoisfreaks.com", "jfreaks.com"]}`
 | `billing_contact` | PersonalInformation |  |
 | `eligibility_info` | EligibilityInfo |  |
 | `abuse_contact` | RegistrarInformation |  |
-| `name_servers` | array<string> |  |
-| `domain_status` | array<string> |  |
+| `name_servers` | array&lt;string&gt; |  |
+| `domain_status` | array&lt;string&gt; |  |
 | `whois_raw_domain` | string |  |
 | `registry_data` | RegistryData |  |
 
@@ -292,7 +301,8 @@ Example: `{"domainNames": ["whoisfreaks.com", "jfreaks.com"]}`
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk WHOIS Lookup: POST https://api.whoisfreaks.com/v2.0/bulkwhois/live
@@ -321,7 +331,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk WHOIS Lookup: POST https://api.whoisfreaks.com/v2.0/bulkwhois/live
@@ -354,7 +365,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk WHOIS Lookup (POST /v2.0/bulkwhois/live)
@@ -416,9 +428,10 @@ Every WHOIS record captured for the domain since 1986, in one response (no pagin
 | `status` | boolean |  |
 | `whois` | string |  |
 | `total_records` | string |  |
-| `whois_domains_historical` | array<WhoisHistoricalItem> |  |
+| `whois_domains_historical` | array&lt;WhoisHistoricalItem&gt; |  |
 
-<details><summary><code>WhoisHistoricalItem</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>WhoisHistoricalItem</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -441,8 +454,8 @@ Every WHOIS record captured for the domain since 1986, in one response (no pagin
 | `billing_contact` | PersonalInformation |  |
 | `eligibility_info` | EligibilityInfo |  |
 | `abuse_contact` | RegistrarInformation |  |
-| `name_servers` | array<string> |  |
-| `domain_status` | array<string> |  |
+| `name_servers` | array&lt;string&gt; |  |
+| `domain_status` | array&lt;string&gt; |  |
 | `whois_raw_domain` | string |  |
 | `registry_data` | RegistryData |  |
 
@@ -451,7 +464,8 @@ Every WHOIS record captured for the domain since 1986, in one response (no pagin
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Historical WHOIS records for a domain: GET https://api.whoisfreaks.com/v2.0/whois/history
@@ -479,7 +493,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Historical WHOIS records for a domain: GET https://api.whoisfreaks.com/v2.0/whois/history
@@ -511,7 +526,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Historical WHOIS records for a domain (GET /v2.0/whois/history)
@@ -578,9 +594,10 @@ Find every domain whose WHOIS record carries a keyword, email, owner name or com
 | `total_Result` | integer |  |
 | `total_Pages` | integer |  |
 | `current_Page` | integer |  |
-| `whois_domains_historical` | array<WhoisHistoricalItem> |  |
+| `whois_domains_historical` | array&lt;WhoisHistoricalItem&gt; |  |
 
-<details><summary><code>WhoisHistoricalItem</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>WhoisHistoricalItem</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -603,8 +620,8 @@ Find every domain whose WHOIS record carries a keyword, email, owner name or com
 | `billing_contact` | PersonalInformation |  |
 | `eligibility_info` | EligibilityInfo |  |
 | `abuse_contact` | RegistrarInformation |  |
-| `name_servers` | array<string> |  |
-| `domain_status` | array<string> |  |
+| `name_servers` | array&lt;string&gt; |  |
+| `domain_status` | array&lt;string&gt; |  |
 | `whois_raw_domain` | string |  |
 | `registry_data` | RegistryData |  |
 
@@ -613,7 +630,8 @@ Find every domain whose WHOIS record carries a keyword, email, owner name or com
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
@@ -647,7 +665,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Reverse WHOIS lookup by keyword, email, owner or company: GET https://api.whoisfreaks.com/v2.0/whois/reverse
@@ -685,7 +704,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Reverse WHOIS lookup by keyword, email, owner or company (GET /v2.0/whois/reverse)
@@ -760,7 +780,8 @@ Count the domains a reverse WHOIS search by keyword, email, owner or company wou
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Count reverse WHOIS matches: GET https://api.whoisfreaks.com/v2.0/whois/reverse/count
@@ -794,7 +815,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Count reverse WHOIS matches: GET https://api.whoisfreaks.com/v2.0/whois/reverse/count
@@ -832,7 +854,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Count reverse WHOIS matches (GET /v2.0/whois/reverse/count)
@@ -904,9 +927,10 @@ Find every domain whose WHOIS contacts carry an email address, from the search i
 | `totalPages` | integer |  |
 | `hasNextPage` | boolean | True when nextPageToken is set. The page after the last full page can come back empty. |
 | `nextPageToken` | string | Pass as pageToken to get the next page |
-| `data` | array<WhoisRecordV3> |  |
+| `data` | array&lt;WhoisRecordV3&gt; |  |
 
-<details><summary><code>WhoisRecordV3</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>WhoisRecordV3</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -925,15 +949,16 @@ Find every domain whose WHOIS contacts carry an email address, from the search i
 | `billingContact` | ContactV3 |  |
 | `eligibilityInfo` | EligibilityInfoV3 |  |
 | `abuseContact` | RegistrarInformationV3 |  |
-| `nameServers` | array<string> |  |
-| `domainStatus` | array<string> |  |
+| `nameServers` | array&lt;string&gt; |  |
+| `domainStatus` | array&lt;string&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Reverse WHOIS lookup by email (v3.0): GET https://api.whoisfreaks.com/v3.0/whois/reverse
@@ -963,7 +988,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Reverse WHOIS lookup by email (v3.0): GET https://api.whoisfreaks.com/v3.0/whois/reverse
@@ -997,7 +1023,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Reverse WHOIS lookup by email (v3.0) (GET /v3.0/whois/reverse)

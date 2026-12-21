@@ -35,12 +35,13 @@ Example: `{"email": "john.doe+trial3@quickmail-hub.xyz", "ip": "185.220.101.4", 
 | `verdict` | string | The decision for this signup. allow: let it through. review: add a step (email verification, CAPTCHA, phone check, or hold free credits). block: refuse it, or create the account without trial credits. |
 | `risk_score` | integer | Sum of the weights of the reasons that fired, capped to 0 to 100. Hard-block reasons set it to 100. |
 | `risk_level` | string | low (0 to 39), medium (40 to 69) or high (70 to 100). |
-| `reasons` | array<SignupFraudReason> | Every signal that fired, hard blocks first, then by weight. Empty when nothing fired. |
+| `reasons` | array&lt;SignupFraudReason&gt; | Every signal that fired, hard blocks first, then by weight. Empty when nothing fired. |
 | `email` | SignupFraudEmail |  |
 | `domain` | SignupFraudDomain |  |
 | `ip` | SignupFraudIp |  |
 
-<details><summary><code>SignupFraudReason</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SignupFraudReason</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -52,7 +53,8 @@ Example: `{"email": "john.doe+trial3@quickmail-hub.xyz", "ip": "185.220.101.4", 
 
 </details>
 
-<details><summary><code>SignupFraudEmail</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SignupFraudEmail</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -71,7 +73,8 @@ Example: `{"email": "john.doe+trial3@quickmail-hub.xyz", "ip": "185.220.101.4", 
 
 </details>
 
-<details><summary><code>SignupFraudDomain</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SignupFraudDomain</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -85,7 +88,7 @@ Example: `{"email": "john.doe+trial3@quickmail-hub.xyz", "ip": "185.220.101.4", 
 | `age_days` | integer | Days since registration. |
 | `registrar` | string | Registrar name. |
 | `privacy_whois` | boolean | The registrant is hidden or redacted. |
-| `mx_records` | array<string> | The domain's mail servers. |
+| `mx_records` | array&lt;string&gt; | The domain's mail servers. |
 | `mx_provider` | string | Mail provider recognised from the MX records, such as google, microsoft, zoho, proofpoint. |
 | `has_null_mx` | boolean | The domain publishes a null MX and accepts no email (a hard block). |
 | `disposable_mx_host` | string | The mail server shared with known disposable services, when one is found. |
@@ -98,7 +101,8 @@ Example: `{"email": "john.doe+trial3@quickmail-hub.xyz", "ip": "185.220.101.4", 
 
 </details>
 
-<details><summary><code>SignupFraudIp</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>SignupFraudIp</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -129,7 +133,8 @@ Example: `{"email": "john.doe+trial3@quickmail-hub.xyz", "ip": "185.220.101.4", 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Signup Fraud Check: POST https://api.whoisfreaks.com/v1.0/signup/fraud
@@ -157,7 +162,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Signup Fraud Check: POST https://api.whoisfreaks.com/v1.0/signup/fraud
@@ -189,7 +195,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Signup Fraud Check (POST /v1.0/signup/fraud)
