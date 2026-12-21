@@ -21,7 +21,8 @@ Expiring Domains. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Expiring Domains: GET https://files.whoisfreaks.com/v3.1/download/domainer/expired
@@ -52,7 +53,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Expiring Domains: GET https://files.whoisfreaks.com/v3.1/download/domainer/expired
@@ -88,7 +90,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Expiring Domains (GET /v3.1/download/domainer/expired)
@@ -158,7 +161,8 @@ Expiring Cleaned WHOIS. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Expiring Cleaned WHOIS: GET https://files.whoisfreaks.com/v3.1/download/domainer/expired/cleaned
@@ -188,7 +192,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Expiring Cleaned WHOIS: GET https://files.whoisfreaks.com/v3.1/download/domainer/expired/cleaned
@@ -223,7 +228,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Expiring Cleaned WHOIS (GET /v3.1/download/domainer/expired/cleaned)
@@ -293,7 +299,8 @@ Dropped Domains. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Dropped Domains: GET https://files.whoisfreaks.com/v3.1/download/domainer/dropped
@@ -324,7 +331,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Dropped Domains: GET https://files.whoisfreaks.com/v3.1/download/domainer/dropped
@@ -360,7 +368,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Dropped Domains (GET /v3.1/download/domainer/dropped)
@@ -431,7 +440,8 @@ Dropped Domains (JSON). Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Dropped Domains (JSON): GET https://files.whoisfreaks.com/v3.1/domains/dropped
@@ -460,7 +470,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Dropped Domains (JSON): GET https://files.whoisfreaks.com/v3.1/domains/dropped
@@ -493,7 +504,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Dropped Domains (JSON) (GET /v3.1/domains/dropped)
@@ -550,7 +562,8 @@ Dropped With Backlinks. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Dropped With Backlinks: GET https://files.whoisfreaks.com/v3.3/download/domainer/dropped/backlinks
@@ -581,7 +594,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Dropped With Backlinks: GET https://files.whoisfreaks.com/v3.3/download/domainer/dropped/backlinks
@@ -617,7 +631,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Dropped With Backlinks (GET /v3.3/download/domainer/dropped/backlinks)

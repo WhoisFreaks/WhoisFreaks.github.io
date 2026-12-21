@@ -31,7 +31,8 @@ None. The API key is set once on the client.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP to Country Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/country
@@ -56,7 +57,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP to Country Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/country
@@ -85,7 +87,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP to Country Snapshot Status (GET /v3.3/status/snapshot/ip/country)
@@ -137,7 +140,8 @@ IP to Country Snapshot. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP to Country Snapshot: GET https://files.whoisfreaks.com/v3.3/download/snapshot/ip/country
@@ -167,7 +171,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP to Country Snapshot: GET https://files.whoisfreaks.com/v3.3/download/snapshot/ip/country
@@ -202,7 +207,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP to Country Snapshot (GET /v3.3/download/snapshot/ip/country)
@@ -281,7 +287,8 @@ None. The API key is set once on the client.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP to City Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/city
@@ -306,7 +313,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP to City Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/city
@@ -335,7 +343,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP to City Snapshot Status (GET /v3.3/status/snapshot/ip/city)
@@ -387,7 +396,8 @@ IP to City Snapshot. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP to City Snapshot: GET https://files.whoisfreaks.com/v3.3/download/snapshot/ip/city
@@ -417,7 +427,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP to City Snapshot: GET https://files.whoisfreaks.com/v3.3/download/snapshot/ip/city
@@ -452,7 +463,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP to City Snapshot (GET /v3.3/download/snapshot/ip/city)

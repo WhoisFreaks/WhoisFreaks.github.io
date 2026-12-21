@@ -25,7 +25,8 @@ WHOIS for an ASN. 1 credit.
 |-------|------|-------------|
 | `asn` | AsnInfo |  |
 
-<details><summary><code>AsnInfo</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>AsnInfo</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -40,10 +41,10 @@ WHOIS for an ASN. 1 credit.
 | `num_of_ipv4_routes` | string |  |
 | `num_of_ipv6_routes` | string |  |
 | `rir` | string |  |
-| `routes` | array<string> |  |
-| `downstreams` | array<AsnPeer> |  |
-| `upstreams` | array<AsnPeer> |  |
-| `peers` | array<AsnPeer> |  |
+| `routes` | array&lt;string&gt; |  |
+| `downstreams` | array&lt;AsnPeer&gt; |  |
+| `upstreams` | array&lt;AsnPeer&gt; |  |
+| `peers` | array&lt;AsnPeer&gt; |  |
 | `whois_response` | string |  |
 
 </details>
@@ -51,7 +52,8 @@ WHOIS for an ASN. 1 credit.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """ASN WHOIS Lookup: GET https://api.whoisfreaks.com/v2.0/asn-whois
@@ -79,7 +81,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // ASN WHOIS Lookup: GET https://api.whoisfreaks.com/v2.0/asn-whois
@@ -111,7 +114,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: ASN WHOIS Lookup (GET /v2.0/asn-whois)

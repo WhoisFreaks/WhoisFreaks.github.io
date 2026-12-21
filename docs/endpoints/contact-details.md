@@ -30,9 +30,10 @@ Returns the emails, phone numbers and fax numbers a website publishes for itself
 | `total_emails` | integer | Number of emails the site has. Left out when type is phone or fax. |
 | `total_phones` | integer | Number of phone numbers the site has. Left out when type is email or fax. |
 | `total_faxes` | integer | Number of fax numbers the site has. Left out when type is email or phone. |
-| `contacts` | array<ContactDetail> | The site's contacts on this page. Without type, all three types are mixed in a fixed order, so paging never repeats or skips a contact. With type, they are ranked best first. |
+| `contacts` | array&lt;ContactDetail&gt; | The site's contacts on this page. Without type, all three types are mixed in a fixed order, so paging never repeats or skips a contact. With type, they are ranked best first. |
 
-<details><summary><code>ContactDetail</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>ContactDetail</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -47,7 +48,8 @@ Returns the emails, phone numbers and fax numbers a website publishes for itself
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Contact Details Lookup: GET https://api.whoisfreaks.com/v1.0/contact-details
@@ -76,7 +78,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Contact Details Lookup: GET https://api.whoisfreaks.com/v1.0/contact-details
@@ -109,7 +112,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Contact Details Lookup (GET /v1.0/contact-details)

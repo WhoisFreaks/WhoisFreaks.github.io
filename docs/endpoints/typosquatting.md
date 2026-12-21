@@ -30,9 +30,10 @@ Find typo variants of a brand. 5 credits per page.
 | `totalPages` | integer |  |
 | `hasNextPage` | boolean |  |
 | `nextPageToken` | string |  |
-| `domains` | array<TyposquattingDomain> |  |
+| `domains` | array&lt;TyposquattingDomain&gt; |  |
 
-<details><summary><code>TyposquattingDomain</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>TyposquattingDomain</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -47,7 +48,8 @@ Find typo variants of a brand. 5 credits per page.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Typosquatting Lookup: GET https://api.whoisfreaks.com/v3.0/domain/typos
@@ -76,7 +78,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Typosquatting Lookup: GET https://api.whoisfreaks.com/v3.0/domain/typos
@@ -109,7 +112,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Typosquatting Lookup (GET /v3.0/domain/typos)
@@ -176,9 +180,10 @@ Find subdomains that carry a typo variant of a brand as one of their labels, suc
 | `totalPages` | integer |  |
 | `hasNextPage` | boolean |  |
 | `nextPageToken` | string |  |
-| `subdomains` | array<TyposquatSubdomain> |  |
+| `subdomains` | array&lt;TyposquatSubdomain&gt; |  |
 
-<details><summary><code>TyposquatSubdomain</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>TyposquatSubdomain</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -194,7 +199,8 @@ Find subdomains that carry a typo variant of a brand as one of their labels, suc
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Subdomain Typosquatting Lookup: GET https://api.whoisfreaks.com/v3.0/subdomains/typos
@@ -224,7 +230,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Subdomain Typosquatting Lookup: GET https://api.whoisfreaks.com/v3.0/subdomains/typos
@@ -258,7 +265,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Subdomain Typosquatting Lookup (GET /v3.0/subdomains/typos)
