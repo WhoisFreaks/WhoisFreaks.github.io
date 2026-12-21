@@ -27,8 +27,20 @@ Real-time SSL cert with optional chain.
 |-------|------|-------------|
 | `domainName` | string |  |
 | `queryTime` | string |  |
+| `validation` | SslValidation |  |
 | `sslCertificates` | array<SslCertificate> |  |
 | `sslRaw` | string |  |
+
+<details><summary><code>SslValidation</code> object</summary>
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `hostnameMatch` | boolean | Whether the certificate covers the host name looked up: matched against its Subject Alternative Names, with a wildcard covering one level of subdomain |
+| `chainComplete` | boolean | Whether the certificates the host sends link up to a trusted root or to a self-signed certificate. false means an intermediate certificate is missing |
+| `trust` | string | trusted: the chain reaches a root in Mozilla's list. untrusted: it ends at a self-signed certificate that isn't in the list. unknown: the chain is incomplete |
+| `selfSigned` | boolean | Whether the host's own certificate signs itself |
+
+</details>
 
 <details><summary><code>SslCertificate</code> object</summary>
 
@@ -180,10 +192,23 @@ Real-time SSL certificates for a domain, fetched both with SNI and without SNI f
 | `domainName` | string |  |
 | `queryTime` | string | yyyy-MM-dd HH:mm:ss |
 | `ipAddress` | string | IP address the non-SNI certificates were fetched from |
+| `sniValidation` | SslValidation |  |
+| `nonSniValidation` | SslValidation |  |
 | `sniSslCertificates` | array<SslCertificate> |  |
 | `nonSniSslCertificates` | array<SslCertificate> |  |
 | `sniSslRaw` | string | Raw PEM of the SNI certificates, with sslRaw=true |
 | `nonSniSslRaw` | string | Raw PEM of the non-SNI certificates, with sslRaw=true |
+
+<details><summary><code>SslValidation</code> object</summary>
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `hostnameMatch` | boolean | Whether the certificate covers the host name looked up: matched against its Subject Alternative Names, with a wildcard covering one level of subdomain |
+| `chainComplete` | boolean | Whether the certificates the host sends link up to a trusted root or to a self-signed certificate. false means an intermediate certificate is missing |
+| `trust` | string | trusted: the chain reaches a root in Mozilla's list. untrusted: it ends at a self-signed certificate that isn't in the list. unknown: the chain is incomplete |
+| `selfSigned` | boolean | Whether the host's own certificate signs itself |
+
+</details>
 
 <details><summary><code>SslCertificate</code> object</summary>
 

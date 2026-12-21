@@ -2669,6 +2669,11 @@ paths:
               example:
                 domainName: whoisfreaks.com
                 queryTime: '2024-10-04 07:17:04'
+                validation:
+                  hostnameMatch: true
+                  chainComplete: true
+                  trust: trusted
+                  selfSigned: false
                 sslCertificates:
                 - chainOrder: end-user
                   authenticationType: domain
@@ -6548,6 +6553,10 @@ components:
         ipAddress:
           type: string
           description: IP address the non-SNI certificates were fetched from
+        sniValidation:
+          $ref: "#/components/schemas/SslValidation"
+        nonSniValidation:
+          $ref: "#/components/schemas/SslValidation"
         sniSslCertificates:
           type: array
           items:
@@ -7345,6 +7354,23 @@ components:
         pemRaw:
           type: string
       additionalProperties: true
+    SslValidation:
+      type: object
+      description: "Checks on the certificate the host presents, run on every lookup with or without chain=true. Only signatures are checked, not dates: use validityEndDate for expiry. chainComplete, trust and selfSigned are left out if the list of trusted roots can't be loaded. In v2.0, sniValidation covers the certificates sent with SNI, and nonSniValidation those the IP address sends without SNI, still matched against domainName (left out when it sends none)."
+      properties:
+        hostnameMatch:
+          type: boolean
+          description: "Whether the certificate covers the host name looked up: matched against its Subject Alternative Names, with a wildcard covering one level of subdomain"
+        chainComplete:
+          type: boolean
+          description: "Whether the certificates the host sends link up to a trusted root or to a self-signed certificate. false means an intermediate certificate is missing"
+        trust:
+          type: string
+          description: "trusted: the chain reaches a root in Mozilla's list. untrusted: it ends at a self-signed certificate that isn't in the list. unknown: the chain is incomplete"
+        selfSigned:
+          type: boolean
+          description: "Whether the host's own certificate signs itself"
+      additionalProperties: true
     SslResponse:
       type: object
       properties:
@@ -7352,6 +7378,8 @@ components:
           type: string
         queryTime:
           type: string
+        validation:
+          $ref: "#/components/schemas/SslValidation"
         sslCertificates:
           type: array
           items:
