@@ -23,6 +23,8 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 ## Domain Availability
 - [`DomainAvailabilityV2.swift`](DomainAvailabilityV2.swift): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.swift`](BulkDomainAvailabilityV2.swift): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.swift`](DomainAvailabilityV3.swift): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.swift`](BulkDomainAvailabilityV3.swift): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.swift`](Typosquatting.swift): Typosquatting Lookup (`GET /v3.0/domain/typos`)

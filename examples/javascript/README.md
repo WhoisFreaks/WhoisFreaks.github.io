@@ -23,6 +23,8 @@ Install: see the [JavaScript guide](../../docs/languages/javascript.md). Set the
 ## Domain Availability
 - [`DomainAvailabilityV2.js`](DomainAvailabilityV2.js): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.js`](BulkDomainAvailabilityV2.js): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.js`](DomainAvailabilityV3.js): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.js`](BulkDomainAvailabilityV3.js): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.js`](Typosquatting.js): Typosquatting Lookup (`GET /v3.0/domain/typos`)

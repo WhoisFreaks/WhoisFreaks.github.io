@@ -23,6 +23,8 @@ Install: see the [TypeScript guide](../../docs/languages/typescript.md). Set the
 ## Domain Availability
 - [`DomainAvailabilityV2.ts`](DomainAvailabilityV2.ts): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.ts`](BulkDomainAvailabilityV2.ts): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.ts`](DomainAvailabilityV3.ts): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.ts`](BulkDomainAvailabilityV3.ts): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.ts`](Typosquatting.ts): Typosquatting Lookup (`GET /v3.0/domain/typos`)

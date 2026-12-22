@@ -23,6 +23,8 @@ Install: see the [PHP guide](../../docs/languages/php.md). Set the `WHOISFREAKS_
 ## Domain Availability
 - [`DomainAvailabilityV2.php`](DomainAvailabilityV2.php): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.php`](BulkDomainAvailabilityV2.php): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.php`](DomainAvailabilityV3.php): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.php`](BulkDomainAvailabilityV3.php): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.php`](Typosquatting.php): Typosquatting Lookup (`GET /v3.0/domain/typos`)

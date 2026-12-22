@@ -23,6 +23,8 @@ Install: see the [C# / .NET guide](../../docs/languages/csharp.md). Set the `WHO
 ## Domain Availability
 - [`DomainAvailabilityV2.cs`](DomainAvailabilityV2.cs): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.cs`](BulkDomainAvailabilityV2.cs): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.cs`](DomainAvailabilityV3.cs): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.cs`](BulkDomainAvailabilityV3.cs): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.cs`](Typosquatting.cs): Typosquatting Lookup (`GET /v3.0/domain/typos`)

@@ -104,7 +104,7 @@ try {
 
 ## Endpoints
 
-All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -728,6 +728,84 @@ $request = new BulkDomainAvailabilityRequest([
 
 try {
     $result = $api->bulkDomainAvailabilityV2($request);
+    echo $result, PHP_EOL;  // models print as JSON
+} catch (ApiException $e) {
+    fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
+    exit(1);
+}
+
+```
+
+#### Domain Availability Check with Lifecycle Stage (v3.0)
+
+`GET /v3.0/domain/availability`
+
+```php
+<?php
+// Domain Availability Check with Lifecycle Stage (v3.0)
+//
+// Parameters for domainAvailabilityV3 (GET /v3.0/domain/availability):
+//   - domain (string, required): The domain name to check
+//   - sug (boolean, optional): Whether to return TLD suggestions alongside the queried domain.
+//   - count (integer, optional): Number of TLD suggestions to return when sug=true, from 5 to 100. A value below 5 is tr...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
+use WhoisFreaks\Api\DomainAvailabilityApi;
+use WhoisFreaks\ApiException;
+use WhoisFreaks\Configuration;
+
+// Read the API key from the environment and set it once.
+$config = Configuration::getDefaultConfiguration()
+    ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
+
+$api = new DomainAvailabilityApi(new Client(), $config);
+
+try {
+    $result = $api->domainAvailabilityV3('whoisfreaks.com', true, 5);  // domain, sug, count
+    echo $result, PHP_EOL;  // models print as JSON
+} catch (ApiException $e) {
+    fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
+    exit(1);
+}
+
+```
+
+#### Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+
+`POST /v3.0/domain/availability`
+
+```php
+<?php
+// Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+//
+// Parameters for bulkDomainAvailabilityV3 (POST /v3.0/domain/availability):
+//   - domain (string, optional): Required for TLD-mode bulk check (base domain).
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - body: BulkDomainAvailabilityRequest (required): request body object
+
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
+use WhoisFreaks\Api\DomainAvailabilityApi;
+use WhoisFreaks\ApiException;
+use WhoisFreaks\Configuration;
+use WhoisFreaks\Model\BulkDomainAvailabilityRequest;
+
+// Read the API key from the environment and set it once.
+$config = Configuration::getDefaultConfiguration()
+    ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
+
+$api = new DomainAvailabilityApi(new Client(), $config);
+
+$request = new BulkDomainAvailabilityRequest([
+    'domainNames' => ['whoisfreaks.com', 'example.com'],
+]);
+
+try {
+    $result = $api->bulkDomainAvailabilityV3($request);
     echo $result, PHP_EOL;  // models print as JSON
 } catch (ApiException $e) {
     fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
