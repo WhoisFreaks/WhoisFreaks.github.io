@@ -332,11 +332,12 @@ Check availability of a single domain and optionally get suggestions across mult
 | `availability` | string | AVAILABLE, UNAVAILABLE or UNKNOWN (the lookup failed) |
 | `lifecycle_stage` | string | UNAVAILABLE domains only: registered, expired, redemption, pending_delete or restricted. See DomainAvailabilityItemV3. |
 | `expiry_date` | string | UNAVAILABLE domains only. The expiry date from the live WHOIS record. |
-| `domain_status` | array<string> | UNAVAILABLE domains only. The record's status codes, in lower case. |
+| `domain_status` | array&lt;string&gt; | UNAVAILABLE domains only. The record's status codes, in lower case. |
 | `message` | string | Restricted when the registry's WHOIS reports the name as reserved or blocked. |
-| `domain_available_response` | array<DomainAvailabilityItemV3> | Returned instead of domain and availability when sug=true. |
+| `domain_available_response` | array&lt;DomainAvailabilityItemV3&gt; | Returned instead of domain and availability when sug=true. |
 
-<details><summary><code>DomainAvailabilityItemV3</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DomainAvailabilityItemV3</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -345,7 +346,7 @@ Check availability of a single domain and optionally get suggestions across mult
 | `status` | boolean | Bulk checks only. Whether this domain's result was fetched. |
 | `lifecycle_stage` | string | UNAVAILABLE domains only. Where the domain is in its lifecycle, read from its live WHOIS record: registered (within its registration period), expired (past its expiry date, in the registrar's grace period), redemption (deleted by the registrar, still restorable for a fee), pending_delete (no longer restorable, deleted by the registry within about 5 days) or restricted (reserved, blocked or not open for registration). |
 | `expiry_date` | string | UNAVAILABLE domains only. The expiry date from the live WHOIS record (the registry's when the registrar gives none). Left out when the record has none. |
-| `domain_status` | array<string> | UNAVAILABLE domains only. The record's status codes, registrar and registry together, in lower case (clienttransferprohibited, redemptionperiod, pendingdelete). |
+| `domain_status` | array&lt;string&gt; | UNAVAILABLE domains only. The record's status codes, registrar and registry together, in lower case (clienttransferprohibited, redemptionperiod, pendingdelete). |
 | `message` | string | Restricted when the registry's WHOIS reports the name as reserved or blocked. |
 
 </details>
@@ -353,7 +354,8 @@ Check availability of a single domain and optionally get suggestions across mult
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Domain Availability Check with Lifecycle Stage (v3.0): GET https://api.whoisfreaks.com/v3.0/domain/availability
@@ -383,7 +385,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Domain Availability Check with Lifecycle Stage (v3.0): GET https://api.whoisfreaks.com/v3.0/domain/availability
@@ -417,7 +420,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Domain Availability Check with Lifecycle Stage (v3.0) (GET /v3.0/domain/availability)
@@ -478,8 +482,8 @@ Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus doma
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `domainNames` | array<string> | no | Mode 1: list of full domain names. Cannot be used with tld. |
-| `tld` | array<string> | no | Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames. |
+| `domainNames` | array&lt;string&gt; | no | Mode 1: list of full domain names. Cannot be used with tld. |
+| `tld` | array&lt;string&gt; | no | Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames. |
 
 Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
@@ -487,9 +491,10 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `bulk_domain_availability_response` | array<DomainAvailabilityItemV3> |  |
+| `bulk_domain_availability_response` | array&lt;DomainAvailabilityItemV3&gt; |  |
 
-<details><summary><code>DomainAvailabilityItemV3</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DomainAvailabilityItemV3</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -498,7 +503,7 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 | `status` | boolean | Bulk checks only. Whether this domain's result was fetched. |
 | `lifecycle_stage` | string | UNAVAILABLE domains only. Where the domain is in its lifecycle, read from its live WHOIS record: registered (within its registration period), expired (past its expiry date, in the registrar's grace period), redemption (deleted by the registrar, still restorable for a fee), pending_delete (no longer restorable, deleted by the registry within about 5 days) or restricted (reserved, blocked or not open for registration). |
 | `expiry_date` | string | UNAVAILABLE domains only. The expiry date from the live WHOIS record (the registry's when the registrar gives none). Left out when the record has none. |
-| `domain_status` | array<string> | UNAVAILABLE domains only. The record's status codes, registrar and registry together, in lower case (clienttransferprohibited, redemptionperiod, pendingdelete). |
+| `domain_status` | array&lt;string&gt; | UNAVAILABLE domains only. The record's status codes, registrar and registry together, in lower case (clienttransferprohibited, redemptionperiod, pendingdelete). |
 | `message` | string | Restricted when the registry's WHOIS reports the name as reserved or blocked. |
 
 </details>
@@ -506,7 +511,8 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk Domain Availability Check with Lifecycle Stage (v3.0): POST https://api.whoisfreaks.com/v3.0/domain/availability
@@ -536,7 +542,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk Domain Availability Check with Lifecycle Stage (v3.0): POST https://api.whoisfreaks.com/v3.0/domain/availability
@@ -570,7 +577,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk Domain Availability Check with Lifecycle Stage (v3.0) (POST /v3.0/domain/availability)
