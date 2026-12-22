@@ -23,6 +23,8 @@ Install: see the [Go guide](../../docs/languages/go.md). Set the `WHOISFREAKS_AP
 ## Domain Availability
 - [`DomainAvailabilityV2.go`](DomainAvailabilityV2.go): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.go`](BulkDomainAvailabilityV2.go): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.go`](DomainAvailabilityV3.go): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.go`](BulkDomainAvailabilityV3.go): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.go`](Typosquatting.go): Typosquatting Lookup (`GET /v3.0/domain/typos`)

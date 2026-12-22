@@ -23,6 +23,8 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 ## Domain Availability
 - [`DomainAvailabilityV2.kt`](DomainAvailabilityV2.kt): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.kt`](BulkDomainAvailabilityV2.kt): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.kt`](DomainAvailabilityV3.kt): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.kt`](BulkDomainAvailabilityV3.kt): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.kt`](Typosquatting.kt): Typosquatting Lookup (`GET /v3.0/domain/typos`)

@@ -23,6 +23,8 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 ## Domain Availability
 - [`DomainAvailabilityV2.py`](DomainAvailabilityV2.py): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.py`](BulkDomainAvailabilityV2.py): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.py`](DomainAvailabilityV3.py): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.py`](BulkDomainAvailabilityV3.py): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.py`](Typosquatting.py): Typosquatting Lookup (`GET /v3.0/domain/typos`)

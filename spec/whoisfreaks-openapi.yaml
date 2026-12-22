@@ -2484,6 +2484,111 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "429":
           $ref: "#/components/responses/RateLimited"
+  /v3.0/domain/availability:
+    get:
+      tags:
+        - Domain Availability
+      summary: Domain Availability Check with Lifecycle Stage (v3.0)
+      description:
+        Check availability of a single domain and optionally get suggestions across multiple
+        TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage,
+        expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit
+        per domain checked. sug=false checks only the queried domain; sug=true returns up to `count`
+        (max 100) TLD suggestions.
+      operationId: domainAvailabilityV3
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+          required: true
+          description: The domain name to check
+          example: whoisfreaks.com
+        - name: sug
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Whether to return TLD suggestions alongside the queried domain.
+        - name: count
+          in: query
+          schema:
+            type: integer
+            default: 5
+            minimum: 1
+            maximum: 100
+          description:
+            Number of TLD suggestions to return when sug=true, from 5 to 100. A value below 5 is
+            treated as 5.
+        - $ref: "#/components/parameters/Format"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DomainAvailabilityResponseV3"
+              example:
+                domain: whoisfreaks.com
+                availability: UNAVAILABLE
+                lifecycle_stage: registered
+                expiry_date: '2027-03-19'
+                domain_status:
+                - clienttransferprohibited
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+    post:
+      tags:
+        - Domain Availability
+      summary: Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+      description:
+        "Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain
+        query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain
+        also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked."
+      operationId: bulkDomainAvailabilityV3
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+          description: Required for TLD-mode bulk check (base domain).
+          example: whoisfreaks.com
+        - $ref: "#/components/parameters/Format"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BulkDomainAvailabilityRequest"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BulkDomainAvailabilityResponseV3"
+              example:
+                bulk_domain_availability_response:
+                - domain: jfreaks.pk
+                  availability: AVAILABLE
+                  status: true
+                - domain: whoisfreaks.com
+                  availability: UNAVAILABLE
+                  status: true
+                  lifecycle_stage: registered
+                  expiry_date: '2027-03-19'
+                  domain_status:
+                  - clienttransferprohibited
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
   /v3.0/domain/typos:
     get:
       tags:
@@ -7134,6 +7239,81 @@ components:
           items:
             $ref: "#/components/schemas/DomainAvailabilityItem"
       additionalProperties: true
+    DomainAvailabilityItemV3:
+      type: object
+      properties:
+        domain:
+          type: string
+        availability:
+          type: string
+          description: "AVAILABLE, UNAVAILABLE or UNKNOWN (the lookup failed)"
+        status:
+          type: boolean
+          description: Bulk checks only. Whether this domain's result was fetched.
+        lifecycle_stage:
+          type: string
+          description:
+            "UNAVAILABLE domains only. Where the domain is in its lifecycle, read from its live
+            WHOIS record: registered (within its registration period), expired (past its expiry date,
+            in the registrar's grace period), redemption (deleted by the registrar, still restorable
+            for a fee), pending_delete (no longer restorable, deleted by the registry within about 5
+            days) or restricted (reserved, blocked or not open for registration)."
+          example: registered
+        expiry_date:
+          type: string
+          description:
+            UNAVAILABLE domains only. The expiry date from the live WHOIS record (the registry's when
+            the registrar gives none). Left out when the record has none.
+          example: '2027-03-19'
+        domain_status:
+          type: array
+          items:
+            type: string
+          description:
+            UNAVAILABLE domains only. The record's status codes, registrar and registry together, in
+            lower case (clienttransferprohibited, redemptionperiod, pendingdelete).
+        message:
+          type: string
+          description: Restricted when the registry's WHOIS reports the name as reserved or blocked.
+      additionalProperties: true
+    DomainAvailabilityResponseV3:
+      type: object
+      properties:
+        domain:
+          type: string
+        availability:
+          type: string
+          description: "AVAILABLE, UNAVAILABLE or UNKNOWN (the lookup failed)"
+        lifecycle_stage:
+          type: string
+          description:
+            "UNAVAILABLE domains only: registered, expired, redemption, pending_delete or restricted.
+            See DomainAvailabilityItemV3."
+        expiry_date:
+          type: string
+          description: UNAVAILABLE domains only. The expiry date from the live WHOIS record.
+        domain_status:
+          type: array
+          items:
+            type: string
+          description: UNAVAILABLE domains only. The record's status codes, in lower case.
+        message:
+          type: string
+          description: Restricted when the registry's WHOIS reports the name as reserved or blocked.
+        domain_available_response:
+          type: array
+          description: Returned instead of domain and availability when sug=true.
+          items:
+            $ref: "#/components/schemas/DomainAvailabilityItemV3"
+      additionalProperties: true
+    BulkDomainAvailabilityResponseV3:
+      type: object
+      properties:
+        bulk_domain_availability_response:
+          type: array
+          items:
+            $ref: "#/components/schemas/DomainAvailabilityItemV3"
+      additionalProperties: true
     TyposquatSubdomainsResponse:
       type: object
       properties:
@@ -8930,5 +9110,5 @@ components:
           description:
             "Mode 2: TLDs to check against the domain query param. Cannot be used with\
             \ domainNames."
-      description: Request body for POST /v2.0/domain/availability. Use domainNames OR tld.
+      description: Request body for POST /v2.0 and /v3.0/domain/availability. Use domainNames OR tld.
       additionalProperties: true

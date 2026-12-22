@@ -23,6 +23,8 @@ Install: see the [Java guide](../../docs/languages/java.md). Set the `WHOISFREAK
 ## Domain Availability
 - [`DomainAvailabilityV2.java`](DomainAvailabilityV2.java): Domain Availability Check with Suggestions (`GET /v2.0/domain/availability`)
 - [`BulkDomainAvailabilityV2.java`](BulkDomainAvailabilityV2.java): Bulk Domain Availability Check (`POST /v2.0/domain/availability`)
+- [`DomainAvailabilityV3.java`](DomainAvailabilityV3.java): Domain Availability Check with Lifecycle Stage (v3.0) (`GET /v3.0/domain/availability`)
+- [`BulkDomainAvailabilityV3.java`](BulkDomainAvailabilityV3.java): Bulk Domain Availability Check with Lifecycle Stage (v3.0) (`POST /v3.0/domain/availability`)
 
 ## Typosquatting
 - [`Typosquatting.java`](Typosquatting.java): Typosquatting Lookup (`GET /v3.0/domain/typos`)

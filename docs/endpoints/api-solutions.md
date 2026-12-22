@@ -2,7 +2,7 @@
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-**32 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
+**34 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
 
 ## Categories
 
@@ -38,10 +38,12 @@ DNS lookup APIs (live, historical, reverse, bulk)
 
 Check domain availability
 
-2 endpoints:
+4 endpoints:
 
 - **Domain Availability Check with Suggestions**: `GET /v2.0/domain/availability`
 - **Bulk Domain Availability Check**: `POST /v2.0/domain/availability`
+- **Domain Availability Check with Lifecycle Stage (v3.0)**: `GET /v3.0/domain/availability`
+- **Bulk Domain Availability Check with Lifecycle Stage (v3.0)**: `POST /v3.0/domain/availability`
 
 ### [Typosquatting](typosquatting.md)
 

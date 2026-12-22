@@ -144,7 +144,7 @@ public class WhoisLive {
 
 ## Endpoints
 
-All 100 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -706,6 +706,76 @@ public class BulkDomainAvailabilityV2 {
             .domainNames(Arrays.asList("whoisfreaks.com", "example.com"));
         // bulkDomainAvailabilityV2(bulkDomainAvailabilityRequest, domain, format); null leaves an optional parameter unset
         BulkDomainAvailabilityResponse result = api.bulkDomainAvailabilityV2(body, null, null);
+        System.out.println(result);
+    }
+}
+
+```
+
+#### Domain Availability Check with Lifecycle Stage (v3.0)
+
+`GET /v3.0/domain/availability`
+
+```java
+// Runnable example: Domain Availability Check with Lifecycle Stage (v3.0) (GET /v3.0/domain/availability)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DomainAvailabilityV3
+// Parameters for domainAvailabilityV3 (GET /v3.0/domain/availability):
+//   - domain (string, required): The domain name to check
+//   - sug (boolean, optional): Whether to return TLD suggestions alongside the queried domain.
+//   - count (integer, optional): Number of TLD suggestions to return when sug=true, from 5 to 100. A value below 5 is tr...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.DomainAvailabilityApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.DomainAvailabilityResponseV3;
+
+public class DomainAvailabilityV3 {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        DomainAvailabilityApi api = new DomainAvailabilityApi(client);
+
+        // domainAvailabilityV3(domain, sug, count, format); null leaves an optional parameter unset
+        DomainAvailabilityResponseV3 result = api.domainAvailabilityV3("whoisfreaks.com", true, 5, null);
+        System.out.println(result);
+    }
+}
+
+```
+
+#### Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+
+`POST /v3.0/domain/availability`
+
+```java
+// Runnable example: Bulk Domain Availability Check with Lifecycle Stage (v3.0) (POST /v3.0/domain/availability)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=BulkDomainAvailabilityV3
+// Parameters for bulkDomainAvailabilityV3 (POST /v3.0/domain/availability):
+//   - domain (string, optional): Required for TLD-mode bulk check (base domain).
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - body: BulkDomainAvailabilityRequest (required): request body object
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.DomainAvailabilityApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.BulkDomainAvailabilityRequest;
+import com.whoisfreaks.client.model.BulkDomainAvailabilityResponseV3;
+
+import java.util.Arrays;
+
+public class BulkDomainAvailabilityV3 {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        DomainAvailabilityApi api = new DomainAvailabilityApi(client);
+
+        BulkDomainAvailabilityRequest body = new BulkDomainAvailabilityRequest()
+            .domainNames(Arrays.asList("whoisfreaks.com", "example.com"));
+        // bulkDomainAvailabilityV3(bulkDomainAvailabilityRequest, domain, format); null leaves an optional parameter unset
+        BulkDomainAvailabilityResponseV3 result = api.bulkDomainAvailabilityV3(body, null, null);
         System.out.println(result);
     }
 }
