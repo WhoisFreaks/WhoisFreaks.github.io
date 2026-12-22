@@ -20,7 +20,8 @@ IP Security Snapshot. Returns the file/snapshot described by this operation.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP Security Snapshot: GET https://files.whoisfreaks.com/v3.3/download/snapshot/ip/security
@@ -50,7 +51,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP Security Snapshot: GET https://files.whoisfreaks.com/v3.3/download/snapshot/ip/security
@@ -85,7 +87,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP Security Snapshot (GET /v3.3/download/snapshot/ip/security)
@@ -164,7 +167,8 @@ None. The API key is set once on the client.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP Security Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/security
@@ -189,7 +193,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP Security Snapshot Status: GET https://files.whoisfreaks.com/v3.3/status/snapshot/ip/security
@@ -218,7 +223,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP Security Snapshot Status (GET /v3.3/status/snapshot/ip/security)

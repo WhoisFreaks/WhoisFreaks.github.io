@@ -28,7 +28,8 @@ Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 | `asn` | IpSecurityAsn |  |
 | `security` | IpSecurity |  |
 
-<details><summary><code>IpLocation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpLocation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -55,7 +56,8 @@ Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 
 </details>
 
-<details><summary><code>IpSecurityNetwork</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityNetwork</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -67,7 +69,8 @@ Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 
 </details>
 
-<details><summary><code>IpSecurityAsn</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityAsn</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -81,19 +84,20 @@ Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 
 </details>
 
-<details><summary><code>IpSecurity</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurity</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `threat_score` | integer |  |
 | `is_tor` | boolean |  |
 | `is_proxy` | boolean |  |
-| `proxy_provider_names` | array<string> |  |
+| `proxy_provider_names` | array&lt;string&gt; |  |
 | `proxy_confidence_score` | integer |  |
 | `proxy_last_seen` | string |  |
 | `is_residential_proxy` | boolean |  |
 | `is_vpn` | boolean |  |
-| `vpn_provider_names` | array<string> |  |
+| `vpn_provider_names` | array&lt;string&gt; |  |
 | `vpn_confidence_score` | integer |  |
 | `vpn_last_seen` | string |  |
 | `is_relay` | boolean |  |
@@ -110,7 +114,8 @@ Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP Reputation Lookup: GET https://api.whoisfreaks.com/v1.0/security
@@ -137,7 +142,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP Reputation Lookup: GET https://api.whoisfreaks.com/v1.0/security
@@ -168,7 +174,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP Reputation Lookup (GET /v1.0/security)
@@ -222,7 +229,7 @@ None. The API key is set once on the client.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `ips` | array<string> | yes | Up to 100 items. |
+| `ips` | array&lt;string&gt; | yes | Up to 100 items. |
 
 Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
@@ -236,7 +243,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 | `asn` | IpSecurityAsn |  |
 | `security` | IpSecurity |  |
 
-<details><summary><code>IpLocation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpLocation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -263,7 +271,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 </details>
 
-<details><summary><code>IpSecurityNetwork</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityNetwork</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -275,7 +284,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 </details>
 
-<details><summary><code>IpSecurityAsn</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityAsn</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -289,19 +299,20 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 </details>
 
-<details><summary><code>IpSecurity</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurity</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `threat_score` | integer |  |
 | `is_tor` | boolean |  |
 | `is_proxy` | boolean |  |
-| `proxy_provider_names` | array<string> |  |
+| `proxy_provider_names` | array&lt;string&gt; |  |
 | `proxy_confidence_score` | integer |  |
 | `proxy_last_seen` | string |  |
 | `is_residential_proxy` | boolean |  |
 | `is_vpn` | boolean |  |
-| `vpn_provider_names` | array<string> |  |
+| `vpn_provider_names` | array&lt;string&gt; |  |
 | `vpn_confidence_score` | integer |  |
 | `vpn_last_seen` | string |  |
 | `is_relay` | boolean |  |
@@ -318,7 +329,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk IP Reputation: POST https://api.whoisfreaks.com/v1.0/security
@@ -346,7 +358,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk IP Reputation: POST https://api.whoisfreaks.com/v1.0/security
@@ -378,7 +391,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk IP Reputation (POST /v1.0/security)
@@ -442,7 +456,8 @@ Same lookup as /v1.0/security on a restructured response. The ASN block moves to
 | `asn` | IpSecurityAsn |  |
 | `security` | IpSecurity |  |
 
-<details><summary><code>IpLocation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpLocation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -469,7 +484,8 @@ Same lookup as /v1.0/security on a restructured response. The ASN block moves to
 
 </details>
 
-<details><summary><code>IpSecurityNetwork</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityNetwork</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -481,7 +497,8 @@ Same lookup as /v1.0/security on a restructured response. The ASN block moves to
 
 </details>
 
-<details><summary><code>IpSecurityAsn</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityAsn</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -495,19 +512,20 @@ Same lookup as /v1.0/security on a restructured response. The ASN block moves to
 
 </details>
 
-<details><summary><code>IpSecurity</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurity</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `threat_score` | integer |  |
 | `is_tor` | boolean |  |
 | `is_proxy` | boolean |  |
-| `proxy_provider_names` | array<string> |  |
+| `proxy_provider_names` | array&lt;string&gt; |  |
 | `proxy_confidence_score` | integer |  |
 | `proxy_last_seen` | string |  |
 | `is_residential_proxy` | boolean |  |
 | `is_vpn` | boolean |  |
-| `vpn_provider_names` | array<string> |  |
+| `vpn_provider_names` | array&lt;string&gt; |  |
 | `vpn_confidence_score` | integer |  |
 | `vpn_last_seen` | string |  |
 | `is_relay` | boolean |  |
@@ -524,7 +542,8 @@ Same lookup as /v1.0/security on a restructured response. The ASN block moves to
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP Reputation Lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/security
@@ -551,7 +570,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP Reputation Lookup (v2.0): GET https://api.whoisfreaks.com/v2.0/security
@@ -582,7 +602,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP Reputation Lookup (v2.0) (GET /v2.0/security)
@@ -636,7 +657,7 @@ None. The API key is set once on the client.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `ips` | array<string> | yes | Up to 100 items. |
+| `ips` | array&lt;string&gt; | yes | Up to 100 items. |
 
 Example: `{"ips": ["1.1.1.1", "2.2.2.2", "8.8.8.8"]}`
 
@@ -650,7 +671,8 @@ Example: `{"ips": ["1.1.1.1", "2.2.2.2", "8.8.8.8"]}`
 | `asn` | IpSecurityAsn |  |
 | `security` | IpSecurity |  |
 
-<details><summary><code>IpLocation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpLocation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -677,7 +699,8 @@ Example: `{"ips": ["1.1.1.1", "2.2.2.2", "8.8.8.8"]}`
 
 </details>
 
-<details><summary><code>IpSecurityNetwork</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityNetwork</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -689,7 +712,8 @@ Example: `{"ips": ["1.1.1.1", "2.2.2.2", "8.8.8.8"]}`
 
 </details>
 
-<details><summary><code>IpSecurityAsn</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurityAsn</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -703,19 +727,20 @@ Example: `{"ips": ["1.1.1.1", "2.2.2.2", "8.8.8.8"]}`
 
 </details>
 
-<details><summary><code>IpSecurity</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpSecurity</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `threat_score` | integer |  |
 | `is_tor` | boolean |  |
 | `is_proxy` | boolean |  |
-| `proxy_provider_names` | array<string> |  |
+| `proxy_provider_names` | array&lt;string&gt; |  |
 | `proxy_confidence_score` | integer |  |
 | `proxy_last_seen` | string |  |
 | `is_residential_proxy` | boolean |  |
 | `is_vpn` | boolean |  |
-| `vpn_provider_names` | array<string> |  |
+| `vpn_provider_names` | array&lt;string&gt; |  |
 | `vpn_confidence_score` | integer |  |
 | `vpn_last_seen` | string |  |
 | `is_relay` | boolean |  |
@@ -732,7 +757,8 @@ Example: `{"ips": ["1.1.1.1", "2.2.2.2", "8.8.8.8"]}`
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk IP Reputation (v2.0): POST https://api.whoisfreaks.com/v2.0/security
@@ -760,7 +786,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk IP Reputation (v2.0): POST https://api.whoisfreaks.com/v2.0/security
@@ -792,7 +819,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk IP Reputation (v2.0) (POST /v2.0/security)

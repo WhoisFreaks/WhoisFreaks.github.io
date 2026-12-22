@@ -28,9 +28,10 @@ Check availability of a single domain and optionally get suggestions across mult
 | `domain` | string |  |
 | `availability` | string |  |
 | `message` | string |  |
-| `domain_available_response` | array<DomainAvailabilityItem> |  |
+| `domain_available_response` | array&lt;DomainAvailabilityItem&gt; |  |
 
-<details><summary><code>DomainAvailabilityItem</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DomainAvailabilityItem</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -43,7 +44,8 @@ Check availability of a single domain and optionally get suggestions across mult
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Domain Availability Check with Suggestions: GET https://api.whoisfreaks.com/v2.0/domain/availability
@@ -73,7 +75,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Domain Availability Check with Suggestions: GET https://api.whoisfreaks.com/v2.0/domain/availability
@@ -107,7 +110,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Domain Availability Check with Suggestions (GET /v2.0/domain/availability)
@@ -168,8 +172,8 @@ Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus doma
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `domainNames` | array<string> | no | Mode 1: list of full domain names. Cannot be used with tld. |
-| `tld` | array<string> | no | Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames. |
+| `domainNames` | array&lt;string&gt; | no | Mode 1: list of full domain names. Cannot be used with tld. |
+| `tld` | array&lt;string&gt; | no | Mode 2: TLDs to check against the domain query param. Cannot be used with domainNames. |
 
 Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
@@ -177,9 +181,10 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `bulk_domain_availability_response` | array<DomainAvailabilityItem> |  |
+| `bulk_domain_availability_response` | array&lt;DomainAvailabilityItem&gt; |  |
 
-<details><summary><code>DomainAvailabilityItem</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DomainAvailabilityItem</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -192,7 +197,8 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk Domain Availability Check: POST https://api.whoisfreaks.com/v2.0/domain/availability
@@ -222,7 +228,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk Domain Availability Check: POST https://api.whoisfreaks.com/v2.0/domain/availability
@@ -256,7 +263,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk Domain Availability Check (POST /v2.0/domain/availability)

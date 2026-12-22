@@ -28,7 +28,8 @@ Get location, ASN, currency for an IP. 1 credit.
 | `network` | GeoNetwork |  |
 | `currency` | Currency |  |
 
-<details><summary><code>IpLocation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpLocation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -55,17 +56,19 @@ Get location, ASN, currency for an IP. 1 credit.
 
 </details>
 
-<details><summary><code>CountryMetadata</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>CountryMetadata</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `calling_code` | string |  |
 | `tld` | string |  |
-| `languages` | array<string> |  |
+| `languages` | array&lt;string&gt; |  |
 
 </details>
 
-<details><summary><code>GeoNetwork</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>GeoNetwork</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -75,7 +78,8 @@ Get location, ASN, currency for an IP. 1 credit.
 
 </details>
 
-<details><summary><code>Currency</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>Currency</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -88,7 +92,8 @@ Get location, ASN, currency for an IP. 1 credit.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """IP Geolocation Lookup: GET https://api.whoisfreaks.com/v1.0/geolocation
@@ -115,7 +120,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // IP Geolocation Lookup: GET https://api.whoisfreaks.com/v1.0/geolocation
@@ -146,7 +152,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: IP Geolocation Lookup (GET /v1.0/geolocation)
@@ -200,7 +207,7 @@ None. The API key is set once on the client.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `ips` | array<string> | yes | Up to 100 items. |
+| `ips` | array&lt;string&gt; | yes | Up to 100 items. |
 
 Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
@@ -214,7 +221,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 | `network` | GeoNetwork |  |
 | `currency` | Currency |  |
 
-<details><summary><code>IpLocation</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>IpLocation</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -241,17 +249,19 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 </details>
 
-<details><summary><code>CountryMetadata</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>CountryMetadata</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `calling_code` | string |  |
 | `tld` | string |  |
-| `languages` | array<string> |  |
+| `languages` | array&lt;string&gt; |  |
 
 </details>
 
-<details><summary><code>GeoNetwork</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>GeoNetwork</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -261,7 +271,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 </details>
 
-<details><summary><code>Currency</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>Currency</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -274,7 +285,8 @@ Example: `{"ips": ["8.8.8.8", "1.1.1.1"]}`
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk IP Geolocation: POST https://api.whoisfreaks.com/v1.0/geolocation
@@ -302,7 +314,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk IP Geolocation: POST https://api.whoisfreaks.com/v1.0/geolocation
@@ -334,7 +347,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk IP Geolocation (POST /v1.0/geolocation)

@@ -34,9 +34,10 @@ Real-time DNS record lookup. 1 credit per query.
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
-<details><summary><code>DnsRecord</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsRecord</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -51,7 +52,7 @@ Real-time DNS record lookup. 1 credit per query.
 | `priority` | integer |  |
 | `exchange` | string |  |
 | `target` | string |  |
-| `strings` | array<string> |  |
+| `strings` | array&lt;string&gt; |  |
 | `host` | string |  |
 | `admin` | string |  |
 | `serial` | integer | SOA serial; values above 2^31 are common, so it is 64-bit |
@@ -65,7 +66,8 @@ Real-time DNS record lookup. 1 credit per query.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Live DNS Lookup: GET https://api.whoisfreaks.com/v2.0/dns/live
@@ -98,7 +100,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Live DNS Lookup: GET https://api.whoisfreaks.com/v2.0/dns/live
@@ -135,7 +138,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Live DNS Lookup (GET /v2.0/dns/live)
@@ -204,9 +208,10 @@ All historical DNS records. 2 credits per page (100 records/page).
 | `totalPages` | integer |  |
 | `currentPage` | integer |  |
 | `totalRecords` | integer |  |
-| `historicalDnsRecords` | array<DnsResponse> |  |
+| `historicalDnsRecords` | array&lt;DnsResponse&gt; |  |
 
-<details><summary><code>DnsResponse</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsResponse</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -216,14 +221,15 @@ All historical DNS records. 2 credits per page (100 records/page).
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Historical DNS Lookup: GET https://api.whoisfreaks.com/v2.0/dns/historical
@@ -253,7 +259,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Historical DNS Lookup: GET https://api.whoisfreaks.com/v2.0/dns/historical
@@ -287,7 +294,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Historical DNS Lookup (GET /v2.0/dns/historical)
@@ -355,9 +363,10 @@ Search domains by IP or DNS value. 5 credits per page.
 | `totalRecords` | integer |  |
 | `totalPages` | integer |  |
 | `currentPage` | integer |  |
-| `reverseDnsRecords` | array<DnsResponse> |  |
+| `reverseDnsRecords` | array&lt;DnsResponse&gt; |  |
 
-<details><summary><code>DnsResponse</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsResponse</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -367,14 +376,15 @@ Search domains by IP or DNS value. 5 credits per page.
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Reverse DNS Lookup: GET https://api.whoisfreaks.com/v2.1/dns/reverse
@@ -406,7 +416,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Reverse DNS Lookup: GET https://api.whoisfreaks.com/v2.1/dns/reverse
@@ -442,7 +453,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Reverse DNS Lookup (GET /v2.1/dns/reverse)
@@ -511,9 +523,10 @@ Same records as /v2.0/dns/historical, with two differences. Each entry reports f
 | `totalRecords` | integer |  |
 | `totalPages` | integer |  |
 | `currentPage` | integer |  |
-| `historicalDnsRecords` | array<DnsEntryV2_2> |  |
+| `historicalDnsRecords` | array&lt;DnsEntryV2_2&gt; |  |
 
-<details><summary><code>DnsEntryV2_2</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsEntryV2_2</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -524,14 +537,15 @@ Same records as /v2.0/dns/historical, with two differences. Each entry reports f
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Historical DNS Lookup (v2.2): GET https://api.whoisfreaks.com/v2.2/dns/historical
@@ -563,7 +577,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Historical DNS Lookup (v2.2): GET https://api.whoisfreaks.com/v2.2/dns/historical
@@ -599,7 +614,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Historical DNS Lookup (v2.2) (GET /v2.2/dns/historical)
@@ -669,9 +685,10 @@ Same response as /v2.2/dns/historical. The difference is in error handling. Up t
 | `totalRecords` | integer |  |
 | `totalPages` | integer |  |
 | `currentPage` | integer |  |
-| `historicalDnsRecords` | array<DnsEntryV2_2> |  |
+| `historicalDnsRecords` | array&lt;DnsEntryV2_2&gt; |  |
 
-<details><summary><code>DnsEntryV2_2</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsEntryV2_2</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -682,14 +699,15 @@ Same response as /v2.2/dns/historical. The difference is in error handling. Up t
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Historical DNS Lookup (v2.3): GET https://api.whoisfreaks.com/v2.3/dns/historical
@@ -721,7 +739,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Historical DNS Lookup (v2.3): GET https://api.whoisfreaks.com/v2.3/dns/historical
@@ -757,7 +776,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Historical DNS Lookup (v2.3) (GET /v2.3/dns/historical)
@@ -828,9 +848,10 @@ Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen inst
 | `totalRecords` | integer |  |
 | `totalPages` | integer |  |
 | `currentPage` | integer |  |
-| `reverseDnsRecords` | array<DnsEntryV2_2> |  |
+| `reverseDnsRecords` | array&lt;DnsEntryV2_2&gt; |  |
 
-<details><summary><code>DnsEntryV2_2</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsEntryV2_2</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -841,14 +862,15 @@ Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen inst
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Reverse DNS Lookup (v2.2): GET https://api.whoisfreaks.com/v2.2/dns/reverse
@@ -881,7 +903,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Reverse DNS Lookup (v2.2): GET https://api.whoisfreaks.com/v2.2/dns/reverse
@@ -918,7 +941,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Reverse DNS Lookup (v2.2) (GET /v2.2/dns/reverse)
@@ -990,9 +1014,10 @@ Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of 
 | `totalRecordsCapped` | boolean | True when counting stopped at the 10,000 cap, so the real total is higher. Present from v2.3 only. |
 | `totalPages` | integer |  |
 | `currentPage` | integer |  |
-| `reverseDnsRecords` | array<DnsEntryV2_2> |  |
+| `reverseDnsRecords` | array&lt;DnsEntryV2_2&gt; |  |
 
-<details><summary><code>DnsEntryV2_2</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsEntryV2_2</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -1003,14 +1028,15 @@ Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of 
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Reverse DNS Lookup (v2.3): GET https://api.whoisfreaks.com/v2.3/dns/reverse
@@ -1043,7 +1069,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Reverse DNS Lookup (v2.3): GET https://api.whoisfreaks.com/v2.3/dns/reverse
@@ -1080,7 +1107,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Reverse DNS Lookup (v2.3) (GET /v2.3/dns/reverse)
@@ -1145,8 +1173,8 @@ Up to 100 domains + 100 IPs in one request.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `domainNames` | array<string> | no |  |
-| `ipAddresses` | array<string> | no |  |
+| `domainNames` | array&lt;string&gt; | no |  |
+| `ipAddresses` | array&lt;string&gt; | no |  |
 
 Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
@@ -1154,9 +1182,10 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `bulk_dns_info` | array<DnsResponse> |  |
+| `bulk_dns_info` | array&lt;DnsResponse&gt; |  |
 
-<details><summary><code>DnsResponse</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>DnsResponse</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -1166,14 +1195,15 @@ Example: `{"domainNames": ["whoisfreaks.com", "example.com"]}`
 | `status` | boolean |  |
 | `domainRegistered` | boolean |  |
 | `dnsTypes` | object |  |
-| `dnsRecords` | array<DnsRecord> |  |
+| `dnsRecords` | array&lt;DnsRecord&gt; |  |
 
 </details>
 
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Bulk DNS Lookup: POST https://api.whoisfreaks.com/v2.0/dns/bulk/live
@@ -1205,7 +1235,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Bulk DNS Lookup: POST https://api.whoisfreaks.com/v2.0/dns/bulk/live
@@ -1241,7 +1272,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Bulk DNS Lookup (POST /v2.0/dns/bulk/live)

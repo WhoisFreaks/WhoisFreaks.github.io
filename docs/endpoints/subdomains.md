@@ -33,9 +33,10 @@ All subdomains including nested. 2 credits per query.
 | `total_pages` | integer |  |
 | `query_time` | string |  |
 | `total_records` | integer |  |
-| `subdomains` | array<Subdomain> |  |
+| `subdomains` | array&lt;Subdomain&gt; |  |
 
-<details><summary><code>Subdomain</code> object</summary>
+<details markdown="1">
+<summary markdown="span"><code>Subdomain</code> object</summary>
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -50,7 +51,8 @@ All subdomains including nested. 2 credits per query.
 
 **Usage**
 
-<details><summary>Python</summary>
+<details markdown="1">
+<summary markdown="span">Python</summary>
 
 ```python
 """Subdomains Lookup: GET https://api.whoisfreaks.com/v1.0/subdomains
@@ -82,7 +84,8 @@ with whoisfreaks.ApiClient(config) as client:
 
 </details>
 
-<details><summary>TypeScript</summary>
+<details markdown="1">
+<summary markdown="span">TypeScript</summary>
 
 ```typescript
 // Subdomains Lookup: GET https://api.whoisfreaks.com/v1.0/subdomains
@@ -118,7 +121,8 @@ main().catch(async (err: unknown) => {
 
 </details>
 
-<details><summary>Go</summary>
+<details markdown="1">
+<summary markdown="span">Go</summary>
 
 ```go
 // Runnable example: Subdomains Lookup (GET /v1.0/subdomains)
