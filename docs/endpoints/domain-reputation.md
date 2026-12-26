@@ -10,7 +10,7 @@ Real-time domain threat assessment and trust scoring
 
 `GET https://api.whoisfreaks.com/v1/domain/security`
 
-Real-time domain threat assessment. Returns risk verdict, trust score, DGA analysis, threat intelligence matches, and security signals. 1 credit.
+Real-time domain threat assessment. Returns risk verdict, trust score, DGA analysis, threat intelligence matches, and security signals. 3 credits.
 
 **Parameters**
 
