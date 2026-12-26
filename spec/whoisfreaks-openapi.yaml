@@ -3634,7 +3634,7 @@ paths:
       summary: Domain Reputation Lookup
       description:
         Real-time domain threat assessment. Returns risk verdict, trust score, DGA analysis,
-        threat intelligence matches, and security signals. 1 credit.
+        threat intelligence matches, and security signals. 3 credits.
       operationId: domainReputation
       parameters:
         - name: domainName
