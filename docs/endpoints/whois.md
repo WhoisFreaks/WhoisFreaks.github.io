@@ -412,7 +412,7 @@ func main() {
 
 `GET https://api.whoisfreaks.com/v2.0/whois/history`
 
-Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
+Every WHOIS record captured for the domain since 1985, in one response (no pagination). Cost 2 credits.
 
 **Parameters**
 

@@ -25,7 +25,7 @@ defaults:
   - scope: { path: "docs/endpoints/whois.md" }
     values:
       title: "WHOIS API: Live, History, Reverse and Bulk WHOIS Lookup"
-      description: "WHOIS API reference: live WHOIS lookup, WHOIS history back to 1986, reverse WHOIS search by keyword, and bulk WHOIS, with parameters, response fields and SDK examples."
+      description: "WHOIS API reference: live WHOIS lookup, WHOIS history back to 1985, reverse WHOIS search by keyword, and bulk WHOIS, with parameters, response fields and SDK examples."
   - scope: { path: "docs/endpoints/dns.md" }
     values:
       title: "DNS Lookup API: Live, Historical, Reverse and Bulk DNS"
