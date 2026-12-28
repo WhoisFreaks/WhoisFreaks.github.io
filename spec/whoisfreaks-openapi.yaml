@@ -5375,7 +5375,7 @@ paths:
         - WHOIS
       operationId: whoisReverse
       summary: Reverse WHOIS lookup by keyword, email, owner or company
-      description: "Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page."
+      description: "Find the domains registered with an email, owner name or company, or whose name contains a keyword. Pass exactly one of keyword, email, owner or company. Results come 50 domains per page, or 100 with mode=mini. 5 credits per page, and none when no domain matches."
       parameters:
         - name: keyword
           in: query
@@ -5405,7 +5405,7 @@ paths:
           required: false
           schema:
             type: string
-          description: "Email address in the WHOIS record, matched exactly or as a regex."
+          description: "Email address in the WHOIS record, matched exactly or with * as a wildcard."
         - name: owner
           in: query
           required: false

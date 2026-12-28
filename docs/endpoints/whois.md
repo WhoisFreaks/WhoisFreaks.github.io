@@ -572,7 +572,7 @@ func main() {
 
 `GET https://api.whoisfreaks.com/v2.0/whois/reverse`
 
-Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
+Find the domains registered with an email, owner name or company, or whose name contains a keyword. Pass exactly one of keyword, email, owner or company. Results come 50 domains per page, or 100 with mode=mini. 5 credits per page, and none when no domain matches.
 
 **Parameters**
 
@@ -581,7 +581,7 @@ Find every domain whose WHOIS record carries a keyword, email, owner name or com
 | `keyword` | query | no | string |  | Domain keyword to search for. Matches every domain that contains it unless exact is true. |
 | `page` | query | no | integer |  | Page number |
 | `format` | query | no | string |  | Response format. JSON when the parameter is left out. (one of: json, xml) |
-| `email` | query | no | string |  | Email address in the WHOIS record, matched exactly or as a regex. |
+| `email` | query | no | string |  | Email address in the WHOIS record, matched exactly or with * as a wildcard. |
 | `owner` | query | no | string |  | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. |
 | `company` | query | no | string |  | Company name in the WHOIS record. Matched as a phrase unless exact is true. |
 | `mode` | query | no | string | `default` | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name. (one of: default, mini) |
@@ -654,7 +654,7 @@ with whoisfreaks.ApiClient(config) as client:
     #   keyword (str, optional, keyword): Domain keyword to search for. Matches every domain that contains it unless ex...
     #   page (int, optional, keyword): Page number
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml
-    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or as a regex
+    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or with * as a wildcard
     #   owner (str, optional, keyword): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
     #   company (str, optional, keyword): Company name in the WHOIS record. Matched as a phrase unless exact is true
     #   mode (str, optional, keyword): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"
@@ -681,7 +681,7 @@ const api = new WHOISApi(config);
 //   keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless ex...
 //   page (number, optional): Page number
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out
-//   email (string, optional): Email address in the WHOIS record, matched exactly or as a regex
+//   email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard
 //   owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
 //   company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true
 //   mode ("default" | "mini", optional): default returns each full WHOIS record. mini returns only num, domain_name, c...; default "default"
@@ -714,7 +714,7 @@ main().catch(async (err: unknown) => {
 //   - keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless exact is true.
 //   - page (integer, optional): Page number
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
-//   - email (string, optional): Email address in the WHOIS record, matched exactly or as a regex.
+//   - email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard.
 //   - owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
 //   - company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true.
 //   - mode (string (one of: default, mini), optional): default returns each full WHOIS record. mini returns only num, domain_name, create_date...
