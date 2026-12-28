@@ -4,6 +4,7 @@
 //   - keyword (string, optional): Brand or label to find typo variants for. Pass either keyword or pattern, not both.
 //   - pattern (string, optional): Wildcard search string, where '*' matches any characters. Pass either keyword or patter...
 //   - pageToken (string, optional): Token from nextPageToken in the previous response, needed from page 2 onward. Send it w...
+//   - includeCombos (boolean, optional): Set true to also return registered domains whose name starts with the keyword, such as ...
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.TyposquattingApi;
@@ -17,8 +18,8 @@ public class Typosquatting {
         auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
         TyposquattingApi api = new TyposquattingApi(client);
 
-        // typosquatting(keyword, pattern, pageToken); null leaves an optional parameter unset
-        TyposquattingResponse result = api.typosquatting("whoisfreaks", null, null);
+        // typosquatting(keyword, pattern, pageToken, includeCombos); null leaves an optional parameter unset
+        TyposquattingResponse result = api.typosquatting("whoisfreaks", null, null, null);
         System.out.println(result);
     }
 }
