@@ -16,8 +16,10 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 - [`DnsReverse.swift`](DnsReverse.swift): Reverse DNS Lookup (`GET /v2.1/dns/reverse`)
 - [`DnsHistoricalV22.swift`](DnsHistoricalV22.swift): Historical DNS Lookup (v2.2) (`GET /v2.2/dns/historical`)
 - [`DnsHistoricalV23.swift`](DnsHistoricalV23.swift): Historical DNS Lookup (v2.3) (`GET /v2.3/dns/historical`)
+- [`DnsHistoricalV24.swift`](DnsHistoricalV24.swift): Historical DNS Lookup (v2.4) (`GET /v2.4/dns/historical`)
 - [`DnsReverseV22.swift`](DnsReverseV22.swift): Reverse DNS Lookup (v2.2) (`GET /v2.2/dns/reverse`)
 - [`DnsReverseV23.swift`](DnsReverseV23.swift): Reverse DNS Lookup (v2.3) (`GET /v2.3/dns/reverse`)
+- [`DnsReverseV24.swift`](DnsReverseV24.swift): Reverse DNS Lookup (v2.4) (`GET /v2.4/dns/reverse`)
 - [`DnsBulk.swift`](DnsBulk.swift): Bulk DNS Lookup (`POST /v2.0/dns/bulk/live`)
 
 ## Domain Availability

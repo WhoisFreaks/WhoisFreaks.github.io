@@ -144,7 +144,7 @@ public class WhoisLive {
 
 ## Endpoints
 
-All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 104 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -365,11 +365,11 @@ public class WhoisReverseV3 {
 // Parameters for dnsLive (GET /v2.0/dns/live):
 //   - domainName (string, optional): Domain to look up.
 //   - ipAddress (string, optional): Use for PTR lookups
-//   - type (string, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
 //   - relativeRecords (boolean, optional): Keeps the records picked up for other names along the way, such as a CNAME target's own...
 //   - isAuthoritative (boolean, optional): Set true to read the records from the zone's own nameservers instead of a recursive res...
-//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
@@ -383,7 +383,7 @@ public class DnsLive {
         auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
         DnsApi api = new DnsApi(client);
 
-        // dnsLive(type, domainName, ipAddress, cnameDepth, relativeRecords, isAuthoritative, format); null leaves an optional parameter unset
+        // dnsLive(type, domainName, ipAddress, format, cnameDepth, relativeRecords, isAuthoritative); null leaves an optional parameter unset
         DnsResponse result = api.dnsLive("A,MX,TXT", "whoisfreaks.com", null, null, null, null, null);
         System.out.println(result);
     }
@@ -400,7 +400,7 @@ public class DnsLive {
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsHistorical
 // Parameters for dnsHistorical (GET /v2.0/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 import com.whoisfreaks.client.ApiClient;
@@ -432,8 +432,8 @@ public class DnsHistorical {
 // Runnable example: Reverse DNS Lookup (GET /v2.1/dns/reverse)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsReverse
 // Parameters for dnsReverse (GET /v2.1/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
@@ -468,7 +468,7 @@ public class DnsReverse {
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsHistoricalV22
 // Parameters for dnsHistoricalV22 (GET /v2.2/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -503,7 +503,7 @@ public class DnsHistoricalV22 {
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsHistoricalV23
 // Parameters for dnsHistoricalV23 (GET /v2.3/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -529,6 +529,41 @@ public class DnsHistoricalV23 {
 
 ```
 
+#### Historical DNS Lookup (v2.4)
+
+`GET /v2.4/dns/historical`
+
+```java
+// Runnable example: Historical DNS Lookup (v2.4) (GET /v2.4/dns/historical)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsHistoricalV24
+// Parameters for dnsHistoricalV24 (GET /v2.4/dns/historical):
+//   - domainName (string, required): Domain to look up.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+//   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.DnsApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV2_4;
+
+public class DnsHistoricalV24 {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        DnsApi api = new DnsApi(client);
+
+        // dnsHistoricalV24(domainName, type, page, sort, sortBy, format); null leaves an optional parameter unset
+        HistoricalDnsResponseV2_4 result = api.dnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
+        System.out.println(result);
+    }
+}
+
+```
+
 #### Reverse DNS Lookup (v2.2)
 
 `GET /v2.2/dns/reverse`
@@ -537,8 +572,8 @@ public class DnsHistoricalV23 {
 // Runnable example: Reverse DNS Lookup (v2.2) (GET /v2.2/dns/reverse)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsReverseV22
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -573,8 +608,8 @@ public class DnsReverseV22 {
 // Runnable example: Reverse DNS Lookup (v2.3) (GET /v2.3/dns/reverse)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsReverseV23
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -601,6 +636,42 @@ public class DnsReverseV23 {
 
 ```
 
+#### Reverse DNS Lookup (v2.4)
+
+`GET /v2.4/dns/reverse`
+
+```java
+// Runnable example: Reverse DNS Lookup (v2.4) (GET /v2.4/dns/reverse)
+// Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsReverseV24
+// Parameters for dnsReverseV24 (GET /v2.4/dns/reverse):
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
+//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+//   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.ApiClient;
+import com.whoisfreaks.client.Configuration;
+import com.whoisfreaks.client.api.DnsApi;
+import com.whoisfreaks.client.auth.ApiKeyAuth;
+import com.whoisfreaks.client.model.ReverseDnsResponseV2_4;
+
+public class DnsReverseV24 {
+    public static void main(String[] args) throws Exception {
+        ApiClient client = Configuration.getDefaultApiClient();
+        ApiKeyAuth auth = (ApiKeyAuth) client.getAuthentication("ApiKeyAuth");
+        auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
+        DnsApi api = new DnsApi(client);
+
+        // dnsReverseV24(value, type, exact, page, sort, sortBy, format); null leaves an optional parameter unset
+        ReverseDnsResponseV2_4 result = api.dnsReverseV24("8.8.8.8", "a", null, 1, null, null, null);
+        System.out.println(result);
+    }
+}
+
+```
+
 #### Bulk DNS Lookup
 
 `POST /v2.0/dns/bulk/live`
@@ -609,10 +680,10 @@ public class DnsReverseV23 {
 // Runnable example: Bulk DNS Lookup (POST /v2.0/dns/bulk/live)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsBulk
 // Parameters for dnsBulk (POST /v2.0/dns/bulk/live):
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
-//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
-//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
+//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
 //   - body: DnsBulkRequest (required): request body object
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
@@ -632,7 +703,7 @@ public class DnsBulk {
 
         DnsBulkRequest body = new DnsBulkRequest()
             .domainNames(Arrays.asList("whoisfreaks.com", "example.com"));
-        // dnsBulk(type, dnsBulkRequest, cname_depth, isAuthoritative, format); null leaves an optional parameter unset
+        // dnsBulk(type, dnsBulkRequest, format, cname_depth, isAuthoritative); null leaves an optional parameter unset
         BulkDnsResponse result = api.dnsBulk("A,MX,TXT", body, null, null, null);
         System.out.println(result);
     }

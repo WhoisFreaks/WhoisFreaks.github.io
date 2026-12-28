@@ -2,7 +2,7 @@
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-**34 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
+**36 endpoints** across **13 categories**. Requests need your API key unless noted otherwise. See [Authentication](../authentication.md).
 
 ## Categories
 
@@ -23,15 +23,17 @@ WHOIS lookup APIs (live, historical, reverse, bulk)
 
 DNS lookup APIs (live, historical, reverse, bulk)
 
-8 endpoints:
+10 endpoints:
 
 - **Live DNS Lookup**: `GET /v2.0/dns/live`
 - **Historical DNS Lookup**: `GET /v2.0/dns/historical`
 - **Reverse DNS Lookup**: `GET /v2.1/dns/reverse`
 - **Historical DNS Lookup (v2.2)**: `GET /v2.2/dns/historical`
 - **Historical DNS Lookup (v2.3)**: `GET /v2.3/dns/historical`
+- **Historical DNS Lookup (v2.4)**: `GET /v2.4/dns/historical`
 - **Reverse DNS Lookup (v2.2)**: `GET /v2.2/dns/reverse`
 - **Reverse DNS Lookup (v2.3)**: `GET /v2.3/dns/reverse`
+- **Reverse DNS Lookup (v2.4)**: `GET /v2.4/dns/reverse`
 - **Bulk DNS Lookup**: `POST /v2.0/dns/bulk/live`
 
 ### [Domain Availability](domain-availability.md)

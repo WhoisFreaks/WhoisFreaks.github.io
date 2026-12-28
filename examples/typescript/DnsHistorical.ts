@@ -8,7 +8,7 @@ const api = new DNSApi(config);
 
 // dnsHistorical({ domainName, type, page?, format? })
 //   domainName (string, required): Domain to look up
-//   type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
 async function main(): Promise<void> {

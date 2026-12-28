@@ -16,8 +16,10 @@ Install: see the [TypeScript guide](../../docs/languages/typescript.md). Set the
 - [`DnsReverse.ts`](DnsReverse.ts): Reverse DNS Lookup (`GET /v2.1/dns/reverse`)
 - [`DnsHistoricalV22.ts`](DnsHistoricalV22.ts): Historical DNS Lookup (v2.2) (`GET /v2.2/dns/historical`)
 - [`DnsHistoricalV23.ts`](DnsHistoricalV23.ts): Historical DNS Lookup (v2.3) (`GET /v2.3/dns/historical`)
+- [`DnsHistoricalV24.ts`](DnsHistoricalV24.ts): Historical DNS Lookup (v2.4) (`GET /v2.4/dns/historical`)
 - [`DnsReverseV22.ts`](DnsReverseV22.ts): Reverse DNS Lookup (v2.2) (`GET /v2.2/dns/reverse`)
 - [`DnsReverseV23.ts`](DnsReverseV23.ts): Reverse DNS Lookup (v2.3) (`GET /v2.3/dns/reverse`)
+- [`DnsReverseV24.ts`](DnsReverseV24.ts): Reverse DNS Lookup (v2.4) (`GET /v2.4/dns/reverse`)
 - [`DnsBulk.ts`](DnsBulk.ts): Bulk DNS Lookup (`POST /v2.0/dns/bulk/live`)
 
 ## Domain Availability

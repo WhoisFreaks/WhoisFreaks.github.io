@@ -8,11 +8,11 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsBulk(type, dnsBulkRequest, opts)
-//   type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   dnsBulkRequest (DnsBulkRequest, required): request body
-//   opts.cname_depth (number, optional): How many CNAME links to follow before returning the records they point at. 0,...; default 0
-//   opts.isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a re...; default false
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+//   opts.cname_depth (number, optional): How many CNAME links to follow before returning the records they point at, fr...; default 0
+//   opts.isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a re...; default false
 async function main() {
   const body = DnsBulkRequest.constructFromObject({ domainNames: ["whoisfreaks.com", "example.com"] });
   const result = await api.dnsBulk("A,MX,TXT", body);

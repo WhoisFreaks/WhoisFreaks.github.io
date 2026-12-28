@@ -15,11 +15,11 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_bulk parameters:
-    #   type (str, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   dns_bulk_request (DnsBulkRequest, required): request body
-    #   cname_depth (int, optional, keyword): How many CNAME links to follow before returning the records they point at. 0,...; default 0
-    #   is_authoritative (bool, optional, keyword): Set true to read the records from each zone's own nameservers instead of a re...; default False
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    #   cname_depth (int, optional, keyword): How many CNAME links to follow before returning the records they point at, fr...; default 0
+    #   is_authoritative (bool, optional, keyword): Set true to read the records from each zone's own nameservers instead of a re...; default False
     body = whoisfreaks.DnsBulkRequest(domain_names=["whoisfreaks.com", "example.com"])
     result = api.dns_bulk("A,MX,TXT", body)
     print(json.dumps(result.to_dict(), indent=2))

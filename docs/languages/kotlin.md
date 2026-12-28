@@ -111,7 +111,7 @@ fun main() {
 
 ## Endpoints
 
-All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 104 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -281,11 +281,11 @@ fun main() {
 // Parameters for dnsLive (GET /v2.0/dns/live):
 //   - domainName (string, optional): Domain to look up.
 //   - ipAddress (string, optional): Use for PTR lookups
-//   - type (string, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
 //   - relativeRecords (boolean, optional): Keeps the records picked up for other names along the way, such as a CNAME target's own...
 //   - isAuthoritative (boolean, optional): Set true to read the records from the zone's own nameservers instead of a recursive res...
-//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 import com.whoisfreaks.client.apis.DNSApi
 import com.whoisfreaks.client.infrastructure.ApiClient
 
@@ -308,7 +308,7 @@ fun main() {
 // Run it from the Getting Started project: gradle run -PmainClass=DnsHistoricalKt
 // Parameters for dnsHistorical (GET /v2.0/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 import com.whoisfreaks.client.apis.DNSApi
@@ -332,8 +332,8 @@ fun main() {
 // Runnable example: Reverse DNS Lookup (GET /v2.1/dns/reverse)
 // Run it from the Getting Started project: gradle run -PmainClass=DnsReverseKt
 // Parameters for dnsReverse (GET /v2.1/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
@@ -360,7 +360,7 @@ fun main() {
 // Run it from the Getting Started project: gradle run -PmainClass=DnsHistoricalV22Kt
 // Parameters for dnsHistoricalV22 (GET /v2.2/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -387,7 +387,7 @@ fun main() {
 // Run it from the Getting Started project: gradle run -PmainClass=DnsHistoricalV23Kt
 // Parameters for dnsHistoricalV23 (GET /v2.3/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -405,6 +405,33 @@ fun main() {
 
 ```
 
+#### Historical DNS Lookup (v2.4)
+
+`GET /v2.4/dns/historical`
+
+```kotlin
+// Runnable example: Historical DNS Lookup (v2.4) (GET /v2.4/dns/historical)
+// Run it from the Getting Started project: gradle run -PmainClass=DnsHistoricalV24Kt
+// Parameters for dnsHistoricalV24 (GET /v2.4/dns/historical):
+//   - domainName (string, required): Domain to look up.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+//   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.apis.DNSApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = DNSApi()
+
+    val result = api.dnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", page = 1)
+    println(result)
+}
+
+```
+
 #### Reverse DNS Lookup (v2.2)
 
 `GET /v2.2/dns/reverse`
@@ -413,8 +440,8 @@ fun main() {
 // Runnable example: Reverse DNS Lookup (v2.2) (GET /v2.2/dns/reverse)
 // Run it from the Getting Started project: gradle run -PmainClass=DnsReverseV22Kt
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -441,8 +468,8 @@ fun main() {
 // Runnable example: Reverse DNS Lookup (v2.3) (GET /v2.3/dns/reverse)
 // Run it from the Getting Started project: gradle run -PmainClass=DnsReverseV23Kt
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -461,6 +488,34 @@ fun main() {
 
 ```
 
+#### Reverse DNS Lookup (v2.4)
+
+`GET /v2.4/dns/reverse`
+
+```kotlin
+// Runnable example: Reverse DNS Lookup (v2.4) (GET /v2.4/dns/reverse)
+// Run it from the Getting Started project: gradle run -PmainClass=DnsReverseV24Kt
+// Parameters for dnsReverseV24 (GET /v2.4/dns/reverse):
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
+//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+//   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+import com.whoisfreaks.client.apis.DNSApi
+import com.whoisfreaks.client.infrastructure.ApiClient
+
+fun main() {
+    ApiClient.apiKey["apiKey"] = System.getenv("WHOISFREAKS_API_KEY")  // set once, sent with every call
+    val api = DNSApi()
+
+    val result = api.dnsReverseV24("8.8.8.8", DNSApi.TypeDnsReverseV24.a, page = 1)
+    println(result)
+}
+
+```
+
 #### Bulk DNS Lookup
 
 `POST /v2.0/dns/bulk/live`
@@ -469,10 +524,10 @@ fun main() {
 // Runnable example: Bulk DNS Lookup (POST /v2.0/dns/bulk/live)
 // Run it from the Getting Started project: gradle run -PmainClass=DnsBulkKt
 // Parameters for dnsBulk (POST /v2.0/dns/bulk/live):
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
-//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
-//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
+//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
 //   - body: DnsBulkRequest (required): request body object
 import com.whoisfreaks.client.apis.DNSApi
 import com.whoisfreaks.client.infrastructure.ApiClient

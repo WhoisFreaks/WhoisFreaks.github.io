@@ -104,7 +104,7 @@ try {
 
 ## Endpoints
 
-All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 104 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -350,11 +350,11 @@ try {
 // Parameters for dnsLive (GET /v2.0/dns/live):
 //   - domainName (string, optional): Domain to look up.
 //   - ipAddress (string, optional): Use for PTR lookups
-//   - type (string, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
 //   - relativeRecords (boolean, optional): Keeps the records picked up for other names along the way, such as a CNAME target's own...
 //   - isAuthoritative (boolean, optional): Set true to read the records from the zone's own nameservers instead of a recursive res...
-//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -389,7 +389,7 @@ try {
 //
 // Parameters for dnsHistorical (GET /v2.0/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 
@@ -425,8 +425,8 @@ try {
 // Reverse DNS Lookup
 //
 // Parameters for dnsReverse (GET /v2.1/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
@@ -465,7 +465,7 @@ try {
 //
 // Parameters for dnsHistoricalV22 (GET /v2.2/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -504,7 +504,7 @@ try {
 //
 // Parameters for dnsHistoricalV23 (GET /v2.3/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -533,6 +533,45 @@ try {
 
 ```
 
+#### Historical DNS Lookup (v2.4)
+
+`GET /v2.4/dns/historical`
+
+```php
+<?php
+// Historical DNS Lookup (v2.4)
+//
+// Parameters for dnsHistoricalV24 (GET /v2.4/dns/historical):
+//   - domainName (string, required): Domain to look up.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+//   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
+use WhoisFreaks\Api\DNSApi;
+use WhoisFreaks\ApiException;
+use WhoisFreaks\Configuration;
+
+// Read the API key from the environment and set it once.
+$config = Configuration::getDefaultConfiguration()
+    ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
+
+$api = new DNSApi(new Client(), $config);
+
+try {
+    $result = $api->dnsHistoricalV24('whoisfreaks.com', 'A,MX,TXT', 1);  // domainName, type, page
+    echo $result, PHP_EOL;  // models print as JSON
+} catch (ApiException $e) {
+    fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
+    exit(1);
+}
+
+```
+
 #### Reverse DNS Lookup (v2.2)
 
 `GET /v2.2/dns/reverse`
@@ -542,8 +581,8 @@ try {
 // Reverse DNS Lookup (v2.2)
 //
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -582,8 +621,8 @@ try {
 // Reverse DNS Lookup (v2.3)
 //
 // Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -613,6 +652,46 @@ try {
 
 ```
 
+#### Reverse DNS Lookup (v2.4)
+
+`GET /v2.4/dns/reverse`
+
+```php
+<?php
+// Reverse DNS Lookup (v2.4)
+//
+// Parameters for dnsReverseV24 (GET /v2.4/dns/reverse):
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
+//   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
+//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+//   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
+use WhoisFreaks\Api\DNSApi;
+use WhoisFreaks\ApiException;
+use WhoisFreaks\Configuration;
+
+// Read the API key from the environment and set it once.
+$config = Configuration::getDefaultConfiguration()
+    ->setApiKey('apiKey', getenv('WHOISFREAKS_API_KEY'));
+
+$api = new DNSApi(new Client(), $config);
+
+try {
+    $result = $api->dnsReverseV24('8.8.8.8', 'a', false, 1);  // value, type, exact, page
+    echo $result, PHP_EOL;  // models print as JSON
+} catch (ApiException $e) {
+    fwrite(STDERR, 'Request failed: HTTP ' . $e->getCode() . ' ' . $e->getResponseBody() . PHP_EOL);
+    exit(1);
+}
+
+```
+
 #### Bulk DNS Lookup
 
 `POST /v2.0/dns/bulk/live`
@@ -622,10 +701,10 @@ try {
 // Bulk DNS Lookup
 //
 // Parameters for dnsBulk (POST /v2.0/dns/bulk/live):
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
-//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
-//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
+//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
 //   - body: DnsBulkRequest (required): request body object
 
 require __DIR__ . '/vendor/autoload.php';

@@ -15,8 +15,8 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_reverse parameters:
-    #   value (str, required): IP, CIDR, or record value
-    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+    #   value (str, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"

@@ -2,7 +2,7 @@
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for dnsHistoricalV22 (GET /v2.2/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 //   - sortBy (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
