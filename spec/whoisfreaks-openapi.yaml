@@ -5025,7 +5025,7 @@ paths:
         - WHOIS
       operationId: whoisHistory
       summary: Historical WHOIS records for a domain
-      description: Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
+      description: Every WHOIS record captured for the domain since 1985, in one response (no pagination). Cost 2 credits.
       parameters:
         - name: domainName
           in: query
