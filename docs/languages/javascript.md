@@ -209,7 +209,7 @@ const api = new WHOISApi(client);
 //   opts.keyword (string, optional): Domain keyword to search for. Matches every domain that contains it unless ex...
 //   opts.page (number, optional): Page number
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml
-//   opts.email (string, optional): Email address in the WHOIS record, matched exactly or as a regex
+//   opts.email (string, optional): Email address in the WHOIS record, matched exactly or with * as a wildcard
 //   opts.owner (string, optional): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
 //   opts.company (string, optional): Company name in the WHOIS record. Matched as a phrase unless exact is true
 //   opts.mode (string, optional): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"

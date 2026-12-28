@@ -206,7 +206,7 @@ with whoisfreaks.ApiClient(config) as client:
     #   keyword (str, optional, keyword): Domain keyword to search for. Matches every domain that contains it unless ex...
     #   page (int, optional, keyword): Page number
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml
-    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or as a regex
+    #   email (str, optional, keyword): Email address in the WHOIS record, matched exactly or with * as a wildcard
     #   owner (str, optional, keyword): Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact...
     #   company (str, optional, keyword): Company name in the WHOIS record. Matched as a phrase unless exact is true
     #   mode (str, optional, keyword): default returns each full WHOIS record. mini returns only num, domain_name, c...; one of default, mini; default "default"
