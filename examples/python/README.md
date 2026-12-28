@@ -16,8 +16,10 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 - [`DnsReverse.py`](DnsReverse.py): Reverse DNS Lookup (`GET /v2.1/dns/reverse`)
 - [`DnsHistoricalV22.py`](DnsHistoricalV22.py): Historical DNS Lookup (v2.2) (`GET /v2.2/dns/historical`)
 - [`DnsHistoricalV23.py`](DnsHistoricalV23.py): Historical DNS Lookup (v2.3) (`GET /v2.3/dns/historical`)
+- [`DnsHistoricalV24.py`](DnsHistoricalV24.py): Historical DNS Lookup (v2.4) (`GET /v2.4/dns/historical`)
 - [`DnsReverseV22.py`](DnsReverseV22.py): Reverse DNS Lookup (v2.2) (`GET /v2.2/dns/reverse`)
 - [`DnsReverseV23.py`](DnsReverseV23.py): Reverse DNS Lookup (v2.3) (`GET /v2.3/dns/reverse`)
+- [`DnsReverseV24.py`](DnsReverseV24.py): Reverse DNS Lookup (v2.4) (`GET /v2.4/dns/reverse`)
 - [`DnsBulk.py`](DnsBulk.py): Bulk DNS Lookup (`POST /v2.0/dns/bulk/live`)
 
 ## Domain Availability

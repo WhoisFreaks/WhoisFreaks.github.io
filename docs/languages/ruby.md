@@ -109,7 +109,7 @@ end
 
 ## Endpoints
 
-All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 104 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -327,11 +327,11 @@ end
 # Parameters for dnsLive (GET /v2.0/dns/live):
 #   - domain_name (string, optional): Domain to look up.
 #   - ip_address (string, optional): Use for PTR lookups
-#   - type (string, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-#   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
+#   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+#   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
 #   - relative_records (boolean, optional): Keeps the records picked up for other names along the way, such as a CNAME target's own...
 #   - is_authoritative (boolean, optional): Set true to read the records from the zone's own nameservers instead of a recursive res...
-#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 
 require "json"
 require "whoisfreaks"
@@ -362,7 +362,7 @@ end
 #
 # Parameters for dnsHistorical (GET /v2.0/dns/historical):
 #   - domain_name (string, required): Domain to look up.
-#   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+#   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 
@@ -394,8 +394,8 @@ end
 # Reverse DNS Lookup
 #
 # Parameters for dnsReverse (GET /v2.1/dns/reverse):
-#   - value (string, required): IP, CIDR, or record value
-#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+#   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 #   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
@@ -430,7 +430,7 @@ end
 #
 # Parameters for dnsHistoricalV22 (GET /v2.2/dns/historical):
 #   - domain_name (string, required): Domain to look up.
-#   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+#   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 #   - sort_by (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -465,7 +465,7 @@ end
 #
 # Parameters for dnsHistoricalV23 (GET /v2.3/dns/historical):
 #   - domain_name (string, required): Domain to look up.
-#   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+#   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
 #   - sort_by (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
@@ -491,6 +491,41 @@ end
 
 ```
 
+#### Historical DNS Lookup (v2.4)
+
+`GET /v2.4/dns/historical`
+
+```ruby
+# Historical DNS Lookup (v2.4)
+#
+# Parameters for dnsHistoricalV24 (GET /v2.4/dns/historical):
+#   - domain_name (string, required): Domain to look up.
+#   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+#   - page (integer, optional): Page of results to return. Defaults to 1.
+#   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+#   - sort_by (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::DNSApi.new
+
+begin
+  result = api.dns_historical_v24("whoisfreaks.com", "A,MX,TXT", page: 1)
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
 #### Reverse DNS Lookup (v2.2)
 
 `GET /v2.2/dns/reverse`
@@ -499,8 +534,8 @@ end
 # Reverse DNS Lookup (v2.2)
 #
 # Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
-#   - value (string, required): IP, CIDR, or record value
-#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+#   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 #   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -535,8 +570,8 @@ end
 # Reverse DNS Lookup (v2.3)
 #
 # Parameters for dnsReverseV23 (GET /v2.3/dns/reverse):
-#   - value (string, required): IP, CIDR, or record value
-#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+#   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 #   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 #   - page (integer, optional): Page of results to return. Defaults to 1.
 #   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
@@ -563,6 +598,42 @@ end
 
 ```
 
+#### Reverse DNS Lookup (v2.4)
+
+`GET /v2.4/dns/reverse`
+
+```ruby
+# Reverse DNS Lookup (v2.4)
+#
+# Parameters for dnsReverseV24 (GET /v2.4/dns/reverse):
+#   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+#   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
+#   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
+#   - page (integer, optional): Page of results to return. Defaults to 1.
+#   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.
+#   - sort_by (string (one of: firstSeen, lastSeen), optional): Field to sort on. Only applies when sort is given.
+#   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+
+require "json"
+require "whoisfreaks"
+
+# Read the API key from the environment and set it once.
+WhoisFreaks.configure do |config|
+  config.api_key["apiKey"] = ENV.fetch("WHOISFREAKS_API_KEY")
+end
+
+api = WhoisFreaks::DNSApi.new
+
+begin
+  result = api.dns_reverse_v24("8.8.8.8", "a", page: 1)
+  puts JSON.pretty_generate(result.to_hash)
+rescue WhoisFreaks::ApiError => e
+  warn "Request failed: HTTP #{e.code} #{e.response_body}"
+  exit 1
+end
+
+```
+
 #### Bulk DNS Lookup
 
 `POST /v2.0/dns/bulk/live`
@@ -571,10 +642,10 @@ end
 # Bulk DNS Lookup
 #
 # Parameters for dnsBulk (POST /v2.0/dns/bulk/live):
-#   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
-#   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
-#   - is_authoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
+#   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 #   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+#   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
+#   - is_authoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
 #   - body: DnsBulkRequest (required): request body object
 
 require "json"

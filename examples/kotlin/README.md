@@ -16,8 +16,10 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 - [`DnsReverse.kt`](DnsReverse.kt): Reverse DNS Lookup (`GET /v2.1/dns/reverse`)
 - [`DnsHistoricalV22.kt`](DnsHistoricalV22.kt): Historical DNS Lookup (v2.2) (`GET /v2.2/dns/historical`)
 - [`DnsHistoricalV23.kt`](DnsHistoricalV23.kt): Historical DNS Lookup (v2.3) (`GET /v2.3/dns/historical`)
+- [`DnsHistoricalV24.kt`](DnsHistoricalV24.kt): Historical DNS Lookup (v2.4) (`GET /v2.4/dns/historical`)
 - [`DnsReverseV22.kt`](DnsReverseV22.kt): Reverse DNS Lookup (v2.2) (`GET /v2.2/dns/reverse`)
 - [`DnsReverseV23.kt`](DnsReverseV23.kt): Reverse DNS Lookup (v2.3) (`GET /v2.3/dns/reverse`)
+- [`DnsReverseV24.kt`](DnsReverseV24.kt): Reverse DNS Lookup (v2.4) (`GET /v2.4/dns/reverse`)
 - [`DnsBulk.kt`](DnsBulk.kt): Bulk DNS Lookup (`POST /v2.0/dns/bulk/live`)
 
 ## Domain Availability

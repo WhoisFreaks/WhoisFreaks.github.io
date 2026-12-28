@@ -16,8 +16,10 @@ Install: see the [Ruby guide](../../docs/languages/ruby.md). Set the `WHOISFREAK
 - [`DnsReverse.rb`](DnsReverse.rb): Reverse DNS Lookup (`GET /v2.1/dns/reverse`)
 - [`DnsHistoricalV22.rb`](DnsHistoricalV22.rb): Historical DNS Lookup (v2.2) (`GET /v2.2/dns/historical`)
 - [`DnsHistoricalV23.rb`](DnsHistoricalV23.rb): Historical DNS Lookup (v2.3) (`GET /v2.3/dns/historical`)
+- [`DnsHistoricalV24.rb`](DnsHistoricalV24.rb): Historical DNS Lookup (v2.4) (`GET /v2.4/dns/historical`)
 - [`DnsReverseV22.rb`](DnsReverseV22.rb): Reverse DNS Lookup (v2.2) (`GET /v2.2/dns/reverse`)
 - [`DnsReverseV23.rb`](DnsReverseV23.rb): Reverse DNS Lookup (v2.3) (`GET /v2.3/dns/reverse`)
+- [`DnsReverseV24.rb`](DnsReverseV24.rb): Reverse DNS Lookup (v2.4) (`GET /v2.4/dns/reverse`)
 - [`DnsBulk.rb`](DnsBulk.rb): Bulk DNS Lookup (`POST /v2.0/dns/bulk/live`)
 
 ## Domain Availability

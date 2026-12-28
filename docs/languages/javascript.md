@@ -99,7 +99,7 @@ main().catch((err) => {
 
 ## Endpoints
 
-All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 104 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -309,13 +309,13 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsLive(type, opts)
-//   type (string, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   opts.domainName (string, optional): Domain to look up
 //   opts.ipAddress (string, optional): Use for PTR lookups
-//   opts.cnameDepth (number, optional): How many CNAME links to follow before returning the records they point at. 0,...; default 0
+//   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+//   opts.cnameDepth (number, optional): How many CNAME links to follow before returning the records they point at, fr...; default 0
 //   opts.relativeRecords (boolean, optional): Keeps the records picked up for other names along the way, such as a CNAME ta...; default true
 //   opts.isAuthoritative (boolean, optional): Set true to read the records from the zone's own nameservers instead of a rec...; default false
-//   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
 async function main() {
   const result = await api.dnsLive("A,MX,TXT", { domainName: "whoisfreaks.com" });
   console.log(JSON.stringify(result, null, 2));
@@ -344,7 +344,7 @@ const api = new DNSApi(client);
 
 // dnsHistorical(domainName, type, opts)
 //   domainName (string, required): Domain to look up
-//   type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
 async function main() {
@@ -374,8 +374,8 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsReverse(value, type, opts)
-//   value (string, required): IP, CIDR, or record value
-//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+//   value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
 //   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
@@ -408,7 +408,7 @@ const api = new DNSApi(client);
 
 // dnsHistoricalV22(domainName, type, opts)
 //   domainName (string, required): Domain to look up
-//   type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 //   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
@@ -441,13 +441,46 @@ const api = new DNSApi(client);
 
 // dnsHistoricalV23(domainName, type, opts)
 //   domainName (string, required): Domain to look up
-//   type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
 //   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
 async function main() {
   const result = await api.dnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", { page: 1 });
+  console.log(JSON.stringify(result, null, 2));
+}
+
+main().catch((err) => {
+  // API errors carry the HTTP status and the parsed error body
+  console.error(err.status ? `HTTP ${err.status}: ${JSON.stringify(err.body)}` : err);
+  process.exitCode = 1;
+});
+```
+
+#### Historical DNS Lookup (v2.4)
+
+`GET /v2.4/dns/historical`
+
+```javascript
+// Historical DNS Lookup (v2.4): GET https://api.whoisfreaks.com/v2.4/dns/historical
+// Run: WHOISFREAKS_API_KEY=your_api_key node DnsHistoricalV24.js
+const { ApiClient, DNSApi } = require("whoisfreaks-js");
+
+// Set the API key once; the client adds it to every request.
+const client = ApiClient.instance;
+client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
+const api = new DNSApi(client);
+
+// dnsHistoricalV24(domainName, type, opts)
+//   domainName (string, required): Domain to look up
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
+//   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
+//   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
+//   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
+//   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+async function main() {
+  const result = await api.dnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", { page: 1 });
   console.log(JSON.stringify(result, null, 2));
 }
 
@@ -473,8 +506,8 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsReverseV22(value, type, opts)
-//   value (string, required): IP, CIDR, or record value
-//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+//   value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
 //   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
@@ -507,8 +540,8 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsReverseV23(value, type, opts)
-//   value (string, required): IP, CIDR, or record value
-//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+//   value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
 //   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
@@ -516,6 +549,40 @@ const api = new DNSApi(client);
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
 async function main() {
   const result = await api.dnsReverseV23("8.8.8.8", "a", { page: 1 });
+  console.log(JSON.stringify(result, null, 2));
+}
+
+main().catch((err) => {
+  // API errors carry the HTTP status and the parsed error body
+  console.error(err.status ? `HTTP ${err.status}: ${JSON.stringify(err.body)}` : err);
+  process.exitCode = 1;
+});
+```
+
+#### Reverse DNS Lookup (v2.4)
+
+`GET /v2.4/dns/reverse`
+
+```javascript
+// Reverse DNS Lookup (v2.4): GET https://api.whoisfreaks.com/v2.4/dns/reverse
+// Run: WHOISFREAKS_API_KEY=your_api_key node DnsReverseV24.js
+const { ApiClient, DNSApi } = require("whoisfreaks-js");
+
+// Set the API key once; the client adds it to every request.
+const client = ApiClient.instance;
+client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
+const api = new DNSApi(client);
+
+// dnsReverseV24(value, type, opts)
+//   value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
+//   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
+//   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
+//   opts.sort (string, optional): Sort direction. Omit to leave the results unsorted; one of asc, desc
+//   opts.sortBy (string, optional): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
+//   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+async function main() {
+  const result = await api.dnsReverseV24("8.8.8.8", "a", { page: 1 });
   console.log(JSON.stringify(result, null, 2));
 }
 
@@ -541,11 +608,11 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsBulk(type, dnsBulkRequest, opts)
-//   type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+//   type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
 //   dnsBulkRequest (DnsBulkRequest, required): request body
-//   opts.cname_depth (number, optional): How many CNAME links to follow before returning the records they point at. 0,...; default 0
-//   opts.isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a re...; default false
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+//   opts.cname_depth (number, optional): How many CNAME links to follow before returning the records they point at, fr...; default 0
+//   opts.isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a re...; default false
 async function main() {
   const body = DnsBulkRequest.constructFromObject({ domainNames: ["whoisfreaks.com", "example.com"] });
   const result = await api.dnsBulk("A,MX,TXT", body);

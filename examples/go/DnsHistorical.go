@@ -2,7 +2,7 @@
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for dnsHistorical (GET /v2.0/dns/historical):
 //   - domainName (string, required): Domain to look up.
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 

@@ -8,8 +8,8 @@ client.authentications["ApiKeyAuth"].apiKey = process.env.WHOISFREAKS_API_KEY;
 const api = new DNSApi(client);
 
 // dnsReverse(value, type, opts)
-//   value (string, required): IP, CIDR, or record value
-//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+//   value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+//   type (string, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
 //   opts.exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   opts.page (number, optional): Page of results to return. Defaults to 1; default 1
 //   opts.format (string, optional): Response format. JSON when the parameter is left out; one of json, xml; default "json"

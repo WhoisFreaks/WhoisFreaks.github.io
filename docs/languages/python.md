@@ -92,7 +92,7 @@ with whoisfreaks.ApiClient(config) as client:
 
 ## Endpoints
 
-All 102 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
+All 104 endpoints are shown below, grouped by category. Each includes its method, path, parameters, and a runnable example. See the [full endpoint reference](../endpoints/README.md) for response shapes and field details.
 
 ### WHOIS
 
@@ -303,13 +303,13 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_live parameters:
-    #   type (str, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   domain_name (str, optional, keyword): Domain to look up
     #   ip_address (str, optional, keyword): Use for PTR lookups
-    #   cname_depth (int, optional, keyword): How many CNAME links to follow before returning the records they point at. 0,...; default 0
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    #   cname_depth (int, optional, keyword): How many CNAME links to follow before returning the records they point at, fr...; default 0
     #   relative_records (bool, optional, keyword): Keeps the records picked up for other names along the way, such as a CNAME ta...; default True
     #   is_authoritative (bool, optional, keyword): Set true to read the records from the zone's own nameservers instead of a rec...; default False
-    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.dns_live("A,MX,TXT", domain_name="whoisfreaks.com")
     print(json.dumps(result.to_dict(), indent=2))
 ```
@@ -337,7 +337,7 @@ with whoisfreaks.ApiClient(config) as client:
 
     # dns_historical parameters:
     #   domain_name (str, required): Domain to look up
-    #   type (str, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.dns_historical("whoisfreaks.com", "A,MX,TXT", page=1)
@@ -366,8 +366,8 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_reverse parameters:
-    #   value (str, required): IP, CIDR, or record value
-    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+    #   value (str, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
@@ -399,7 +399,7 @@ with whoisfreaks.ApiClient(config) as client:
 
     # dns_historical_v22 parameters:
     #   domain_name (str, required): Domain to look up
-    #   type (str, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
@@ -431,12 +431,44 @@ with whoisfreaks.ApiClient(config) as client:
 
     # dns_historical_v23 parameters:
     #   domain_name (str, required): Domain to look up
-    #   type (str, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.dns_historical_v23("whoisfreaks.com", "A,MX,TXT", page=1)
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+#### Historical DNS Lookup (v2.4)
+
+`GET /v2.4/dns/historical`
+
+```python
+"""Historical DNS Lookup (v2.4): GET https://api.whoisfreaks.com/v2.4/dns/historical
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python DnsHistoricalV24.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.DNSApi(client)
+
+    # dns_historical_v24 parameters:
+    #   domain_name (str, required): Domain to look up
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
+    #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
+    #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
+    #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    result = api.dns_historical_v24("whoisfreaks.com", "A,MX,TXT", page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
 
@@ -462,8 +494,8 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_reverse_v22 parameters:
-    #   value (str, required): IP, CIDR, or record value
-    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+    #   value (str, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
@@ -495,14 +527,47 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_reverse_v23 parameters:
-    #   value (str, required): IP, CIDR, or record value
-    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa
+    #   value (str, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
     #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
     #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.dns_reverse_v23("8.8.8.8", "a", page=1)
+    print(json.dumps(result.to_dict(), indent=2))
+```
+
+#### Reverse DNS Lookup (v2.4)
+
+`GET /v2.4/dns/reverse`
+
+```python
+"""Reverse DNS Lookup (v2.4): GET https://api.whoisfreaks.com/v2.4/dns/reverse
+
+Run it with your API key in the environment:
+    WHOISFREAKS_API_KEY=your_api_key python DnsReverseV24.py
+"""
+import json
+import os
+
+import whoisfreaks
+
+config = whoisfreaks.Configuration()
+config.api_key["ApiKeyAuth"] = os.environ["WHOISFREAKS_API_KEY"]  # set once for every request
+
+with whoisfreaks.ApiClient(config) as client:
+    api = whoisfreaks.DNSApi(client)
+
+    # dns_reverse_v24 parameters:
+    #   value (str, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+    #   type (str, required): DNS record type to search by; one of a, mx, cname, ns, aaaa, txt, soa, spf
+    #   exact (bool, optional, keyword): Set true to match value exactly. Defaults to false, where value is treated as...; default False
+    #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
+    #   sort (str, optional, keyword): Sort direction. Omit to leave the results unsorted; one of asc, desc
+    #   sort_by (str, optional, keyword): Field to sort on. Only applies when sort is given; one of firstSeen, lastSeen; default "lastSeen"
+    #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    result = api.dns_reverse_v24("8.8.8.8", "a", page=1)
     print(json.dumps(result.to_dict(), indent=2))
 ```
 
@@ -528,11 +593,11 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.DNSApi(client)
 
     # dns_bulk parameters:
-    #   type (str, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   dns_bulk_request (DnsBulkRequest, required): request body
-    #   cname_depth (int, optional, keyword): How many CNAME links to follow before returning the records they point at. 0,...; default 0
-    #   is_authoritative (bool, optional, keyword): Set true to read the records from each zone's own nameservers instead of a re...; default False
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
+    #   cname_depth (int, optional, keyword): How many CNAME links to follow before returning the records they point at, fr...; default 0
+    #   is_authoritative (bool, optional, keyword): Set true to read the records from each zone's own nameservers instead of a re...; default False
     body = whoisfreaks.DnsBulkRequest(domain_names=["whoisfreaks.com", "example.com"])
     result = api.dns_bulk("A,MX,TXT", body)
     print(json.dumps(result.to_dict(), indent=2))

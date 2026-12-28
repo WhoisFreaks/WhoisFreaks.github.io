@@ -7,8 +7,8 @@ const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new DNSApi(config);
 
 // dnsReverseV23({ value, type, exact?, page?, sort?, sortBy?, format? })
-//   value (string, required): IP, CIDR, or record value
-//   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa", required): DNS record type to search by
+//   value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address ...
+//   type ("a" | "mx" | "cname" | "ns" | "aaaa" | "txt" | "soa" | "spf", required): DNS record type to search by
 //   exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as...; default false
 //   page (number, optional): Page of results to return. Defaults to 1; default 1
 //   sort ("asc" | "desc", optional): Sort direction. Omit to leave the results unsorted

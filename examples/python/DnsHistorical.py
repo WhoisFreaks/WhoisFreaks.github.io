@@ -16,7 +16,7 @@ with whoisfreaks.ApiClient(config) as client:
 
     # dns_historical parameters:
     #   domain_name (str, required): Domain to look up
-    #   type (str, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to...; default "all"
+    #   type (str, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A...
     #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.dns_historical("whoisfreaks.com", "A,MX,TXT", page=1)

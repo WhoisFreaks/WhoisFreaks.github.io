@@ -3,11 +3,11 @@
 // Parameters for dnsLive (GET /v2.0/dns/live):
 //   - domainName (string, optional): Domain to look up.
 //   - ipAddress (string, optional): Use for PTR lookups
-//   - type (string, required): all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
-//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
+//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cnameDepth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
 //   - relativeRecords (boolean, optional): Keeps the records picked up for other names along the way, such as a CNAME target's own...
 //   - isAuthoritative (boolean, optional): Set true to read the records from the zone's own nameservers instead of a recursive res...
-//   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
@@ -21,7 +21,7 @@ public class DnsLive {
         auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
         DnsApi api = new DnsApi(client);
 
-        // dnsLive(type, domainName, ipAddress, cnameDepth, relativeRecords, isAuthoritative, format); null leaves an optional parameter unset
+        // dnsLive(type, domainName, ipAddress, format, cnameDepth, relativeRecords, isAuthoritative); null leaves an optional parameter unset
         DnsResponse result = api.dnsLive("A,MX,TXT", "whoisfreaks.com", null, null, null, null, null);
         System.out.println(result);
     }

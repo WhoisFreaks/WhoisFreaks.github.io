@@ -1,8 +1,8 @@
 // Runnable example: Reverse DNS Lookup (v2.2) (GET /v2.2/dns/reverse)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsReverseV22
 // Parameters for dnsReverseV22 (GET /v2.2/dns/reverse):
-//   - value (string, required): IP, CIDR, or record value
-//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa), required): DNS record type to search by.
+//   - value (string, required): What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR ...
+//   - type (string (one of: a, mx, cname, ns, aaaa, txt, soa, spf), required): DNS record type to search by.
 //   - exact (boolean, optional): Set true to match value exactly. Defaults to false, where value is treated as a pattern...
 //   - page (integer, optional): Page of results to return. Defaults to 1.
 //   - sort (string (one of: asc, desc), optional): Sort direction. Omit to leave the results unsorted.

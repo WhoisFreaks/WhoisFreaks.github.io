@@ -1,10 +1,10 @@
 // Runnable example: Bulk DNS Lookup (POST /v2.0/dns/bulk/live)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=DnsBulk
 // Parameters for dnsBulk (POST /v2.0/dns/bulk/live):
-//   - type (string, required): Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
-//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at. 0, the defau...
-//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
+//   - type (string, required): all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request w...
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
+//   - cname_depth (integer, optional): How many CNAME links to follow before returning the records they point at, from 0 (the ...
+//   - isAuthoritative (boolean, optional): Set true to read the records from each zone's own nameservers instead of a recursive re...
 //   - body: DnsBulkRequest (required): request body object
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
@@ -24,7 +24,7 @@ public class DnsBulk {
 
         DnsBulkRequest body = new DnsBulkRequest()
             .domainNames(Arrays.asList("whoisfreaks.com", "example.com"));
-        // dnsBulk(type, dnsBulkRequest, cname_depth, isAuthoritative, format); null leaves an optional parameter unset
+        // dnsBulk(type, dnsBulkRequest, format, cname_depth, isAuthoritative); null leaves an optional parameter unset
         BulkDnsResponse result = api.dnsBulk("A,MX,TXT", body, null, null, null);
         System.out.println(result);
     }

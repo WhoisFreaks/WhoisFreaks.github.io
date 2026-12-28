@@ -559,17 +559,17 @@ paths:
           in: query
           schema:
             type: string
-            default: all
           required: true
-          description: "all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME"
+          description: "all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400."
           example: "A,MX,TXT"
+        - $ref: "#/components/parameters/Format"
         - name: cnameDepth
-          description: "How many CNAME links to follow before returning the records they point at. 0, the default, returns only what the queried name itself holds. Anything outside 1 to 4 is treated as 0."
+          description: "How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords=false or isAuthoritative=true to leave them out."
           in: query
           schema:
             type: integer
             minimum: 0
-            maximum: 4
+            maximum: 15
             default: 0
           example: 1
         - name: relativeRecords
@@ -584,8 +584,6 @@ paths:
           schema:
             type: boolean
             default: false
-          example: true
-        - $ref: "#/components/parameters/Format"
       responses:
         "200":
           description: Successful response
@@ -613,11 +611,10 @@ paths:
           required: true
           example: whoisfreaks.com
         - name: type
-          description: "Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all."
+          description: "all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400."
           in: query
           schema:
             type: string
-            default: all
           required: true
           example: "A,MX,TXT"
         - name: page
@@ -906,7 +903,7 @@ paths:
           schema:
             type: string
           required: true
-          description: IP, CIDR, or record value
+          description: "What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server."
           example: 8.8.8.8
         - name: type
           description: "DNS record type to search by."
@@ -921,6 +918,7 @@ paths:
               - aaaa
               - txt
               - soa
+              - spf
           required: true
         - name: exact
           description: "Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP."
@@ -2170,11 +2168,10 @@ paths:
           required: true
           example: whoisfreaks.com
         - name: type
-          description: "Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all."
+          description: "all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400."
           in: query
           schema:
             type: string
-            default: all
           required: true
           example: "A,MX,TXT"
         - name: page
@@ -2216,11 +2213,10 @@ paths:
           required: true
           example: whoisfreaks.com
         - name: type
-          description: "Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all."
+          description: "all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400."
           in: query
           schema:
             type: string
-            default: all
           required: true
           example: "A,MX,TXT"
         - name: page
@@ -2240,6 +2236,96 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HistoricalDnsResponseV2_2"
+        "408":
+          $ref: "#/components/responses/RequestTimeout"
+        4XX:
+          $ref: "#/components/responses/ErrorResponse"
+  /v2.4/dns/historical:
+    get:
+      tags:
+        - DNS
+      summary: Historical DNS Lookup (v2.4)
+      description:
+        Every record carries its own firstSeen and lastSeen. An entry still groups the records last
+        seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the
+        entry had dates, so records that shared a last seen day also shared one firstSeen. A name
+        without history and a page after the last one both return HTTP 404. 2 credits per page (100
+        records/page).
+      operationId: dnsHistoricalV24
+      parameters:
+        - name: domainName
+          description: "Domain to look up."
+          in: query
+          schema:
+            type: string
+          required: true
+          example: whoisfreaks.com
+        - name: type
+          description: "all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400."
+          in: query
+          schema:
+            type: string
+          required: true
+          example: "A,MX,TXT"
+        - name: page
+          description: "Page of results to return. Defaults to 1."
+          in: query
+          schema:
+            type: integer
+            default: 1
+          example: 1
+        - $ref: "#/components/parameters/SortOrder"
+        - $ref: "#/components/parameters/SortBy"
+        - $ref: "#/components/parameters/Format"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalDnsResponseV2_4"
+              example:
+                totalRecords: 41
+                totalPages: 1
+                currentPage: 1
+                historicalDnsRecords:
+                - firstSeen: '2024-11-05'
+                  lastSeen: '2026-12-28'
+                  domainName: whoisfreaks.com.
+                  dnsTypes:
+                    A: 1
+                    MX: 15
+                  dnsRecords:
+                  - name: whoisfreaks.com
+                    type: 15
+                    dnsType: MX
+                    ttl: 3600
+                    rawText: "whoisfreaks.com.\t3600\tIN\tMX\t0 whoisfreaks-com.mail.protection.outlook.com."
+                    rRsetType: 15
+                    firstSeen: '2024-11-05'
+                    lastSeen: '2026-12-28'
+                    target: whoisfreaks-com.mail.protection.outlook.com.
+                    priority: 0
+                  - name: whoisfreaks.com
+                    type: 1
+                    dnsType: A
+                    ttl: 300
+                    rawText: "whoisfreaks.com.\t300\tIN\tA\t188.114.96.0"
+                    rRsetType: 1
+                    firstSeen: '2026-04-14'
+                    lastSeen: '2026-12-28'
+                    address: 188.114.96.0
+                  - name: whoisfreaks.com
+                    type: 1
+                    dnsType: A
+                    ttl: 300
+                    rawText: "whoisfreaks.com.\t300\tIN\tA\t188.114.97.0"
+                    rRsetType: 1
+                    firstSeen: '2026-04-14'
+                    lastSeen: '2026-12-28'
+                    address: 188.114.97.0
+        "404":
+          $ref: "#/components/responses/NoRecords"
         "408":
           $ref: "#/components/responses/RequestTimeout"
         4XX:
@@ -2313,6 +2399,65 @@ paths:
           $ref: "#/components/responses/RequestTimeout"
         4XX:
           $ref: "#/components/responses/ErrorResponse"
+  /v2.4/dns/reverse:
+    get:
+      tags:
+        - DNS
+      summary: Reverse DNS Lookup (v2.4)
+      description:
+        Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and
+        the dates of an entry span all of its records. The total still stops at 10,000 and
+        totalRecordsCapped reports whether it did. A search without matches and a page after the
+        last one both return HTTP 404. 5 credits per page.
+      operationId: dnsReverseV24
+      parameters:
+        - $ref: "#/components/parameters/ReverseValue"
+        - $ref: "#/components/parameters/ReverseType"
+        - $ref: "#/components/parameters/ReverseExact"
+        - name: page
+          description: "Page of results to return. Defaults to 1."
+          in: query
+          schema:
+            type: integer
+            default: 1
+          example: 1
+        - $ref: "#/components/parameters/SortOrder"
+        - $ref: "#/components/parameters/SortBy"
+        - $ref: "#/components/parameters/Format"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReverseDnsResponseV2_4"
+              example:
+                totalRecords: 10
+                totalRecordsCapped: false
+                totalPages: 1
+                currentPage: 1
+                reverseDnsRecords:
+                - firstSeen: '2024-05-10'
+                  lastSeen: '2025-04-08'
+                  domainName: whoisfreaks.com
+                  dnsTypes:
+                    A: 1
+                  dnsRecords:
+                  - name: whoisfreaks.com
+                    type: 1
+                    dnsType: A
+                    ttl: 3600
+                    rawText: "whoisfreaks.com.\t3600\tIN\tA\t172.233.38.245"
+                    rRsetType: 1
+                    firstSeen: '2024-05-10'
+                    lastSeen: '2025-04-08'
+                    address: 172.233.38.245
+        "404":
+          $ref: "#/components/responses/NoRecords"
+        "408":
+          $ref: "#/components/responses/RequestTimeout"
+        4XX:
+          $ref: "#/components/responses/ErrorResponse"
   /v2.0/dns/bulk/live:
     post:
       tags:
@@ -2322,20 +2467,20 @@ paths:
       operationId: dnsBulk
       parameters:
         - name: type
-          description: "Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all."
+          description: "all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400."
           in: query
           schema:
             type: string
-            default: all
           required: true
           example: "A,MX,TXT"
+        - $ref: "#/components/parameters/Format"
         - name: cname_depth
-          description: "How many CNAME links to follow before returning the records they point at. 0, the default, returns only what each queried name itself holds. Anything outside 1 to 4 is treated as 0. Note the spelling: the single lookup endpoint names this cnameDepth."
+          description: "How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative=true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth."
           in: query
           schema:
             type: integer
             minimum: 0
-            maximum: 4
+            maximum: 15
             default: 0
         - name: isAuthoritative
           description: "Set true to read the records from each zone's own nameservers instead of a recursive resolver, so every TTL is the zone's full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database."
@@ -2343,7 +2488,6 @@ paths:
           schema:
             type: boolean
             default: false
-        - $ref: "#/components/parameters/Format"
       requestBody:
         required: true
         content:
@@ -6431,7 +6575,7 @@ components:
       schema:
         type: string
       required: true
-      description: IP, CIDR, or record value
+      description: "What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server."
       example: 8.8.8.8
     ReverseType:
       name: type
@@ -6447,6 +6591,7 @@ components:
           - aaaa
           - txt
           - soa
+          - spf
       required: true
     ReverseExact:
       name: exact
@@ -6476,6 +6621,12 @@ components:
             $ref: "#/components/schemas/ErrorResponse"
     RateLimited:
       description: Too many requests
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NoRecords:
+      description: No records match, or the page is after the last one
       content:
         application/json:
           schema:
@@ -7179,6 +7330,127 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DnsEntryV2_2"
+      additionalProperties: true
+    DnsRecordV2_4:
+      type: object
+      properties:
+        type:
+          type: integer
+          description: "Numeric DNS record type: 1 A, 2 NS, 5 CNAME, 6 SOA, 12 PTR, 15 MX, 16 TXT, 28 AAAA, 99 SPF."
+        dnsType:
+          type: string
+          description: Record type name, e.g. A, MX, TXT
+        name:
+          type: string
+        ttl:
+          type: integer
+        rawText:
+          type: string
+          description: The record in zone-file format
+        rRsetType:
+          type: integer
+        firstSeen:
+          type: string
+          nullable: true
+          description: Date this record was first observed (yyyy-MM-dd). null for a few old records whose first day is not known
+        lastSeen:
+          type: string
+          description: Date this record was last observed (yyyy-MM-dd)
+        singleName:
+          type: string
+          description: Target host for NS, CNAME and PTR records
+        address:
+          type: string
+        priority:
+          type: integer
+        exchange:
+          type: string
+        target:
+          type: string
+        strings:
+          type: array
+          items:
+            type: string
+        host:
+          type: string
+        admin:
+          type: string
+        serial:
+          type: integer
+          format: int64
+          description: SOA serial; values above 2^31 are common, so it is 64-bit
+        refresh:
+          type: integer
+        retry:
+          type: integer
+        expire:
+          type: integer
+        minimum:
+          type: integer
+      additionalProperties: true
+      description: A DNS record of any type (A/AAAA/MX/NS/CNAME/TXT/SPF/SOA) with the dates it was seen.
+    DnsEntryV2_4:
+      type: object
+      properties:
+        domainName:
+          type: string
+        ipAddress:
+          type: string
+        firstSeen:
+          type: string
+          nullable: true
+          description: Earliest firstSeen among dnsRecords (yyyy-MM-dd). null when none of them has one
+        lastSeen:
+          type: string
+          description: Latest lastSeen among dnsRecords (yyyy-MM-dd)
+        status:
+          type: boolean
+        domainRegistered:
+          type: boolean
+        dnsTypes:
+          type: object
+        dnsRecords:
+          type: array
+          items:
+            $ref: "#/components/schemas/DnsRecordV2_4"
+      additionalProperties: true
+      description:
+        DNS entry as returned from v2.4. Each record in dnsRecords has its own dates, and the
+        entry's dates span them.
+    HistoricalDnsResponseV2_4:
+      type: object
+      properties:
+        totalRecords:
+          type: integer
+        totalPages:
+          type: integer
+        currentPage:
+          type: integer
+        historicalDnsRecords:
+          type: array
+          items:
+            $ref: "#/components/schemas/DnsEntryV2_4"
+      additionalProperties: true
+    ReverseDnsResponseV2_4:
+      type: object
+      properties:
+        totalRecords:
+          type: integer
+          description:
+            Matching records. When totalRecordsCapped is true this is the cap, not the real total.
+        totalRecordsCapped:
+          type: boolean
+          description:
+            True when counting stopped at the 10,000 cap, so the real total is higher. Present
+            from v2.3 onwards.
+        totalPages:
+          type: integer
+        currentPage:
+          type: integer
+        reverseDnsRecords:
+          type: array
+          items:
+            $ref: "#/components/schemas/DnsEntryV2_4"
       additionalProperties: true
     BulkDnsResponse:
       type: object
