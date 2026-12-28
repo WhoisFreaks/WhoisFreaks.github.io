@@ -2610,10 +2610,16 @@ paths:
             type: string
           example: "whois*"
         - name: pageToken
-          description: "Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern."
+          description: "Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it."
           in: query
           schema:
             type: string
+        - name: includeCombos
+          description: "Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page."
+          in: query
+          schema:
+            type: boolean
+            default: false
       responses:
         "200":
           description: Successful response

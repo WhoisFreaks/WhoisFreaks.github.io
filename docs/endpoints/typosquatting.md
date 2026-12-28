@@ -18,7 +18,8 @@ Find typo variants of a brand. 5 credits per page.
 |-----------|----|----------|------|---------|-------------|
 | `keyword` | query | no | string |  | Brand or label to find typo variants for. Pass either keyword or pattern, not both. |
 | `pattern` | query | no | string |  | Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both. |
-| `pageToken` | query | no | string |  | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern. |
+| `pageToken` | query | no | string |  | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. |
+| `includeCombos` | query | no | boolean | `false` | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. |
 
 **Response** (`TyposquattingResponse`)
 
@@ -72,6 +73,7 @@ with whoisfreaks.ApiClient(config) as client:
     #   keyword (str, optional, keyword): Brand or label to find typo variants for. Pass either keyword or pattern, not...
     #   pattern (str, optional, keyword): Wildcard search string, where '*' matches any characters. Pass either keyword...
     #   page_token (str, optional, keyword): Token from nextPageToken in the previous response, needed from page 2 onward....
+    #   include_combos (bool, optional, keyword): Set true to also return registered domains whose name starts with the keyword...; default False
     result = api.typosquatting(keyword="whoisfreaks")
     print(json.dumps(result.to_dict(), indent=2))
 ```
@@ -90,10 +92,11 @@ import { Configuration, TyposquattingApi, ResponseError } from "whoisfreaks";
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new TyposquattingApi(config);
 
-// typosquatting({ keyword?, pattern?, pageToken? })
+// typosquatting({ keyword?, pattern?, pageToken?, includeCombos? })
 //   keyword (string, optional): Brand or label to find typo variants for. Pass either keyword or pattern, not...
 //   pattern (string, optional): Wildcard search string, where '*' matches any characters. Pass either keyword...
 //   pageToken (string, optional): Token from nextPageToken in the previous response, needed from page 2 onward....
+//   includeCombos (boolean, optional): Set true to also return registered domains whose name starts with the keyword...; default false
 async function main(): Promise<void> {
   const result = await api.typosquatting({ keyword: "whoisfreaks" });
   console.log(JSON.stringify(result, null, 2));
@@ -122,6 +125,7 @@ main().catch(async (err: unknown) => {
 //   - keyword (string, optional): Brand or label to find typo variants for. Pass either keyword or pattern, not both.
 //   - pattern (string, optional): Wildcard search string, where '*' matches any characters. Pass either keyword or patter...
 //   - pageToken (string, optional): Token from nextPageToken in the previous response, needed from page 2 onward. Send it w...
+//   - includeCombos (boolean, optional): Set true to also return registered domains whose name starts with the keyword, such as ...
 
 package main
 
