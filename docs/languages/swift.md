@@ -12,7 +12,7 @@ The official **WhoisFreaks Swift SDK**: a complete client for WHOIS, DNS, SSL, d
 ## Install
 
 ```swift
-.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.28.0")
+.package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.30.0")
 ```
 
 ## Build from Source
@@ -48,7 +48,7 @@ let package = Package(
     name: "WhoisFreaksTest",
     platforms: [.macOS(.v10_15)],
     dependencies: [
-        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.28.0"),
+        .package(url: "https://github.com/WhoisFreaks/whoisfreaks-swift.git", from: "0.30.0"),
     ],
     targets: [
         .executableTarget(
