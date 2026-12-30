@@ -46,11 +46,11 @@ def _returns(op, ctx):
     for _ct, media in (_response(op, ctx).get("content") or {}).items():
         sch = ctx.deref(media).get("schema") or {}
         if "$ref" in sch:
-            return "model", sch["$ref"].split("/")[-1]
+            return "model", sch["$ref"].split("/")[-1].replace("_", "")
         if sch.get("type") == "array":
             items = sch.get("items") or {}
             if "$ref" in items:
-                return "models", items["$ref"].split("/")[-1]
+                return "models", items["$ref"].split("/")[-1].replace("_", "")
             return "strings", None
         if sch.get("type") == "string":
             return "string", None

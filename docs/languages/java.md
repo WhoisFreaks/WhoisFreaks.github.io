@@ -477,7 +477,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.HistoricalDnsResponseV2_2;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV22;
 
 public class DnsHistoricalV22 {
     public static void main(String[] args) throws Exception {
@@ -487,7 +487,7 @@ public class DnsHistoricalV22 {
         DnsApi api = new DnsApi(client);
 
         // dnsHistoricalV22(domainName, type, page, sort, sortBy, format); null leaves an optional parameter unset
-        HistoricalDnsResponseV2_2 result = api.dnsHistoricalV22("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
+        HistoricalDnsResponseV22 result = api.dnsHistoricalV22("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
         System.out.println(result);
     }
 }
@@ -512,7 +512,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.HistoricalDnsResponseV2_2;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV22;
 
 public class DnsHistoricalV23 {
     public static void main(String[] args) throws Exception {
@@ -522,7 +522,7 @@ public class DnsHistoricalV23 {
         DnsApi api = new DnsApi(client);
 
         // dnsHistoricalV23(domainName, type, page, sort, sortBy, format); null leaves an optional parameter unset
-        HistoricalDnsResponseV2_2 result = api.dnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
+        HistoricalDnsResponseV22 result = api.dnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
         System.out.println(result);
     }
 }
@@ -547,7 +547,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.HistoricalDnsResponseV2_4;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV24;
 
 public class DnsHistoricalV24 {
     public static void main(String[] args) throws Exception {
@@ -557,7 +557,7 @@ public class DnsHistoricalV24 {
         DnsApi api = new DnsApi(client);
 
         // dnsHistoricalV24(domainName, type, page, sort, sortBy, format); null leaves an optional parameter unset
-        HistoricalDnsResponseV2_4 result = api.dnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
+        HistoricalDnsResponseV24 result = api.dnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
         System.out.println(result);
     }
 }
@@ -583,7 +583,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.ReverseDnsResponseV2_2;
+import com.whoisfreaks.client.model.ReverseDnsResponseV22;
 
 public class DnsReverseV22 {
     public static void main(String[] args) throws Exception {
@@ -593,7 +593,7 @@ public class DnsReverseV22 {
         DnsApi api = new DnsApi(client);
 
         // dnsReverseV22(value, type, exact, page, sort, sortBy, format); null leaves an optional parameter unset
-        ReverseDnsResponseV2_2 result = api.dnsReverseV22("8.8.8.8", "a", null, 1, null, null, null);
+        ReverseDnsResponseV22 result = api.dnsReverseV22("8.8.8.8", "a", null, 1, null, null, null);
         System.out.println(result);
     }
 }
@@ -619,7 +619,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.ReverseDnsResponseV2_3;
+import com.whoisfreaks.client.model.ReverseDnsResponseV23;
 
 public class DnsReverseV23 {
     public static void main(String[] args) throws Exception {
@@ -629,7 +629,7 @@ public class DnsReverseV23 {
         DnsApi api = new DnsApi(client);
 
         // dnsReverseV23(value, type, exact, page, sort, sortBy, format); null leaves an optional parameter unset
-        ReverseDnsResponseV2_3 result = api.dnsReverseV23("8.8.8.8", "a", null, 1, null, null, null);
+        ReverseDnsResponseV23 result = api.dnsReverseV23("8.8.8.8", "a", null, 1, null, null, null);
         System.out.println(result);
     }
 }
@@ -655,7 +655,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.ReverseDnsResponseV2_4;
+import com.whoisfreaks.client.model.ReverseDnsResponseV24;
 
 public class DnsReverseV24 {
     public static void main(String[] args) throws Exception {
@@ -665,7 +665,7 @@ public class DnsReverseV24 {
         DnsApi api = new DnsApi(client);
 
         // dnsReverseV24(value, type, exact, page, sort, sortBy, format); null leaves an optional parameter unset
-        ReverseDnsResponseV2_4 result = api.dnsReverseV24("8.8.8.8", "a", null, 1, null, null, null);
+        ReverseDnsResponseV24 result = api.dnsReverseV24("8.8.8.8", "a", null, 1, null, null, null);
         System.out.println(result);
     }
 }
@@ -1195,12 +1195,12 @@ public class IpReputationV2 {
 // Runnable example: Bulk IP Reputation (v2.0) (POST /v2.0/security)
 // Run it from the Getting Started project: mvn -q compile exec:java -Dexec.mainClass=BulkIpReputationV2
 // Parameters for bulkIpReputationV2 (POST /v2.0/security):
-//   - body: BulkGeolocationRequest (required): request body object
+//   - body: BulkIpReputationV2Request (required): request body object
 import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.IpReputationApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.BulkGeolocationRequest;
+import com.whoisfreaks.client.model.BulkIpReputationV2Request;
 import com.whoisfreaks.client.model.IpReputationResponse;
 
 import java.util.Arrays;
@@ -1213,7 +1213,7 @@ public class BulkIpReputationV2 {
         auth.setApiKey(System.getenv("WHOISFREAKS_API_KEY"));  // set once, sent with every call
         IpReputationApi api = new IpReputationApi(client);
 
-        BulkGeolocationRequest body = new BulkGeolocationRequest()
+        BulkIpReputationV2Request body = new BulkIpReputationV2Request()
             .ips(Arrays.asList("1.1.1.1", "2.2.2.2", "8.8.8.8"));
         List<IpReputationResponse> result = api.bulkIpReputationV2(body);
         System.out.println(result);

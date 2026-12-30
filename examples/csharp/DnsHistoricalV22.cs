@@ -18,5 +18,5 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-HistoricalDnsResponseV2_2 result = api.DnsHistoricalV22("whoisfreaks.com", "A,MX,TXT", page: 1);
+HistoricalDnsResponseV22 result = api.DnsHistoricalV22("whoisfreaks.com", "A,MX,TXT", page: 1);
 Console.WriteLine(result.ToJson());

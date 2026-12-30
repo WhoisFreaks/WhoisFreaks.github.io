@@ -1046,8 +1046,8 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.IPReputationApi(client)
 
     # bulk_ip_reputation_v2 parameters:
-    #   bulk_geolocation_request (BulkGeolocationRequest, required): request body
-    body = whoisfreaks.BulkGeolocationRequest(ips=["1.1.1.1", "2.2.2.2", "8.8.8.8"])
+    #   bulk_ip_reputation_v2_request (BulkIpReputationV2Request, required): request body
+    body = whoisfreaks.BulkIpReputationV2Request(ips=["1.1.1.1", "2.2.2.2", "8.8.8.8"])
     results = api.bulk_ip_reputation_v2(body)
     print(json.dumps([item.to_dict() for item in results], indent=2))
 ```

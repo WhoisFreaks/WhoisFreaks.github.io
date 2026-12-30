@@ -385,7 +385,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-HistoricalDnsResponseV2_2 result = api.DnsHistoricalV22("whoisfreaks.com", "A,MX,TXT", page: 1);
+HistoricalDnsResponseV22 result = api.DnsHistoricalV22("whoisfreaks.com", "A,MX,TXT", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```
@@ -415,7 +415,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-HistoricalDnsResponseV2_2 result = api.DnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", page: 1);
+HistoricalDnsResponseV22 result = api.DnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```
@@ -445,7 +445,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-HistoricalDnsResponseV2_4 result = api.DnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", page: 1);
+HistoricalDnsResponseV24 result = api.DnsHistoricalV24("whoisfreaks.com", "A,MX,TXT", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```
@@ -476,7 +476,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-ReverseDnsResponseV2_2 result = api.DnsReverseV22("8.8.8.8", "a", page: 1);
+ReverseDnsResponseV22 result = api.DnsReverseV22("8.8.8.8", "a", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```
@@ -507,7 +507,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-ReverseDnsResponseV2_3 result = api.DnsReverseV23("8.8.8.8", "a", page: 1);
+ReverseDnsResponseV23 result = api.DnsReverseV23("8.8.8.8", "a", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```
@@ -538,7 +538,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-ReverseDnsResponseV2_4 result = api.DnsReverseV24("8.8.8.8", "a", page: 1);
+ReverseDnsResponseV24 result = api.DnsReverseV24("8.8.8.8", "a", page: 1);
 Console.WriteLine(result.ToJson());
 
 ```
@@ -985,7 +985,7 @@ Console.WriteLine(result.ToJson());
 // Runnable example: Bulk IP Reputation (v2.0) (POST /v2.0/security)
 // Run it from the Getting Started project: replace Program.cs with this file, then `dotnet run`
 // Parameters for bulkIpReputationV2 (POST /v2.0/security):
-//   - body: BulkGeolocationRequest (required): request body object
+//   - body: BulkIpReputationV2Request (required): request body object
 using System;
 using System.Collections.Generic;
 using WhoisFreaks.Api;
@@ -998,7 +998,7 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new IPReputationApi(config);
 
-var body = new BulkGeolocationRequest(ips: new List<string> { "1.1.1.1", "2.2.2.2", "8.8.8.8" });
+var body = new BulkIpReputationV2Request(ips: new List<string> { "1.1.1.1", "2.2.2.2", "8.8.8.8" });
 List<IpReputationResponse> result = api.BulkIpReputationV2(body);
 foreach (var item in result)
 {
