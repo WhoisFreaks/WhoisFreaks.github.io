@@ -12,7 +12,7 @@ The official **WhoisFreaks Kotlin SDK**: a complete client for WHOIS, DNS, SSL, 
 ## Install
 
 ```kotlin
-implementation("com.whoisfreaks:whoisfreaks-kotlin:0.30.0")
+implementation("com.whoisfreaks:whoisfreaks-kotlin:0.27.0")
 ```
 
 ## Build from Source
@@ -54,7 +54,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.30.0")
+    implementation("com.whoisfreaks:whoisfreaks-kotlin:0.27.0")
 }
 
 application {

@@ -129,7 +129,7 @@ def example(op, ctx):
 
 def getting_started(ctx):
     pkg = ctx.LANGS["kotlin"]["pkg"]
-    v = ctx.SDK_VERSION
+    v = ctx.MAVEN_VERSION
     return [
         "You need JDK 11 or later and [Gradle](https://gradle.org/install/) 8. "
         "Create the project directory:", "",
