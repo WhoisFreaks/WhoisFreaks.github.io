@@ -20,7 +20,8 @@ OUT  = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "docs-repo")
 OWNER = os.environ.get("OWNER", "WhoisFreaks")
 # SDK release these docs describe; install lines pin to it. CI regenerates
 # with this default, so bump it with each release.
-SDK_VERSION = os.environ.get("SDK_VERSION", "0.30.0")
+SDK_VERSION = os.environ.get("SDK_VERSION", "0.32.0")
+MAVEN_VERSION = os.environ.get("MAVEN_VERSION", "0.27.0")
 
 spec = yaml.safe_load(open(SPEC))
 comps = spec.get("components", {})
@@ -48,8 +49,9 @@ LANGS = {
 }
 LANG_ORDER = list(LANGS.keys())
 
-def install_snippet(lang, version=SDK_VERSION):
+def install_snippet(lang):
     m = LANGS[lang]; pkg = m["pkg"]
+    version = MAVEN_VERSION if lang in ("java", "kotlin") else SDK_VERSION
     if lang == "python":
         return "bash", f"pip install {pkg}"
     if lang == "javascript":
@@ -325,7 +327,7 @@ def _pascal(op_id):
 import importlib, types
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CTX = types.SimpleNamespace(
-    OWNER=OWNER, SDK_VERSION=SDK_VERSION, LANGS=LANGS, spec=spec, deref=deref,
+    OWNER=OWNER, SDK_VERSION=SDK_VERSION, MAVEN_VERSION=MAVEN_VERSION, LANGS=LANGS, spec=spec, deref=deref,
     install_snippet=install_snippet, method_name=method_name, api_class=api_class,
     go_accessor=go_accessor, py_snake=py_snake, py_module=py_module,
     params_comment=params_comment, pascal=_pascal, split_words=split_words,

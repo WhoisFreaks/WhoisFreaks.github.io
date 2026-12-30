@@ -181,7 +181,7 @@ def example(op, ctx):
 
 def getting_started(ctx):
     g, a = ctx.LANGS["java"]["pkg"].split(":")
-    v = ctx.SDK_VERSION
+    v = ctx.MAVEN_VERSION
     return [
         "You need JDK 8 or later and Maven. Create the project directory:", "",
         "```bash",

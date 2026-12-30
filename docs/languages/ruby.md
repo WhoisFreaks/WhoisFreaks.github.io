@@ -43,7 +43,7 @@ mkdir whoisfreaks-test && cd whoisfreaks-test
 ```ruby
 source "https://rubygems.org"
 
-gem "whoisfreaks", "~> 0.30.0"
+gem "whoisfreaks", "~> 0.32.0"
 ```
 
 3. Install it:
