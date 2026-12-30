@@ -12,7 +12,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.ReverseDnsResponseV2_3;
+import com.whoisfreaks.client.model.ReverseDnsResponseV23;
 
 public class DnsReverseV23 {
     public static void main(String[] args) throws Exception {
@@ -22,7 +22,7 @@ public class DnsReverseV23 {
         DnsApi api = new DnsApi(client);
 
         // dnsReverseV23(value, type, exact, page, sort, sortBy, format); null leaves an optional parameter unset
-        ReverseDnsResponseV2_3 result = api.dnsReverseV23("8.8.8.8", "a", null, 1, null, null, null);
+        ReverseDnsResponseV23 result = api.dnsReverseV23("8.8.8.8", "a", null, 1, null, null, null);
         System.out.println(result);
     }
 }

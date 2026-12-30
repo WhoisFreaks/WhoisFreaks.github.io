@@ -19,5 +19,5 @@ var apiKey = Environment.GetEnvironmentVariable("WHOISFREAKS_API_KEY")
 config.AddApiKey("apiKey", apiKey);  // set once, sent with every call
 var api = new DNSApi(config);
 
-ReverseDnsResponseV2_2 result = api.DnsReverseV22("8.8.8.8", "a", page: 1);
+ReverseDnsResponseV22 result = api.DnsReverseV22("8.8.8.8", "a", page: 1);
 Console.WriteLine(result.ToJson());

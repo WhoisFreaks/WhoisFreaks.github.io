@@ -1400,7 +1400,7 @@ func main() {
 // Runnable example: Bulk IP Reputation (v2.0) (POST /v2.0/security)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for bulkIpReputationV2 (POST /v2.0/security):
-//   - body: BulkGeolocationRequest (required): request body object
+//   - body: BulkIpReputationV2Request (required): request body object
 
 package main
 
@@ -1420,9 +1420,9 @@ func main() {
 		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
-	body := whoisfreaks.NewBulkGeolocationRequest([]string{"1.1.1.1", "2.2.2.2", "8.8.8.8"})
+	body := whoisfreaks.NewBulkIpReputationV2Request([]string{"1.1.1.1", "2.2.2.2", "8.8.8.8"})
 	result, _, err := client.IPReputationAPI.BulkIpReputationV2(ctx).
-		BulkGeolocationRequest(*body).Execute()
+		BulkIpReputationV2Request(*body).Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

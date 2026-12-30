@@ -653,7 +653,7 @@ Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An i
 
 None. The API key is set once on the client.
 
-**Request body** (`application/json`, model `BulkGeolocationRequest`)
+**Request body** (`application/json`, model `BulkIpReputationV2Request`)
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -778,8 +778,8 @@ with whoisfreaks.ApiClient(config) as client:
     api = whoisfreaks.IPReputationApi(client)
 
     # bulk_ip_reputation_v2 parameters:
-    #   bulk_geolocation_request (BulkGeolocationRequest, required): request body
-    body = whoisfreaks.BulkGeolocationRequest(ips=["1.1.1.1", "2.2.2.2", "8.8.8.8"])
+    #   bulk_ip_reputation_v2_request (BulkIpReputationV2Request, required): request body
+    body = whoisfreaks.BulkIpReputationV2Request(ips=["1.1.1.1", "2.2.2.2", "8.8.8.8"])
     results = api.bulk_ip_reputation_v2(body)
     print(json.dumps([item.to_dict() for item in results], indent=2))
 ```
@@ -792,17 +792,17 @@ with whoisfreaks.ApiClient(config) as client:
 ```typescript
 // Bulk IP Reputation (v2.0): POST https://api.whoisfreaks.com/v2.0/security
 // Run: WHOISFREAKS_API_KEY=your_api_key npx tsx BulkIpReputationV2.ts
-import { Configuration, IPReputationApi, ResponseError, type BulkGeolocationRequest } from "whoisfreaks";
+import { Configuration, IPReputationApi, ResponseError, type BulkIpReputationV2Request } from "whoisfreaks";
 
 // Set the API key once; the client adds it to every request.
 const config = new Configuration({ apiKey: process.env.WHOISFREAKS_API_KEY });
 const api = new IPReputationApi(config);
 
-// bulkIpReputationV2({ bulkGeolocationRequest })
-//   bulkGeolocationRequest (BulkGeolocationRequest, required): request body
+// bulkIpReputationV2({ bulkIpReputationV2Request })
+//   bulkIpReputationV2Request (BulkIpReputationV2Request, required): request body
 async function main(): Promise<void> {
-  const body: BulkGeolocationRequest = { ips: ["1.1.1.1", "2.2.2.2", "8.8.8.8"] };
-  const results = await api.bulkIpReputationV2({ bulkGeolocationRequest: body });
+  const body: BulkIpReputationV2Request = { ips: ["1.1.1.1", "2.2.2.2", "8.8.8.8"] };
+  const results = await api.bulkIpReputationV2({ bulkIpReputationV2Request: body });
   console.log(JSON.stringify(results, null, 2));
 }
 
@@ -826,7 +826,7 @@ main().catch(async (err: unknown) => {
 // Runnable example: Bulk IP Reputation (v2.0) (POST /v2.0/security)
 // Run it from the Getting Started module: save it as main.go, then `go run .`
 // Parameters for bulkIpReputationV2 (POST /v2.0/security):
-//   - body: BulkGeolocationRequest (required): request body object
+//   - body: BulkIpReputationV2Request (required): request body object
 
 package main
 
@@ -846,9 +846,9 @@ func main() {
 		map[string]whoisfreaks.APIKey{"ApiKeyAuth": {Key: os.Getenv("WHOISFREAKS_API_KEY")}})
 	client := whoisfreaks.NewAPIClient(whoisfreaks.NewConfiguration())
 
-	body := whoisfreaks.NewBulkGeolocationRequest([]string{"1.1.1.1", "2.2.2.2", "8.8.8.8"})
+	body := whoisfreaks.NewBulkIpReputationV2Request([]string{"1.1.1.1", "2.2.2.2", "8.8.8.8"})
 	result, _, err := client.IPReputationAPI.BulkIpReputationV2(ctx).
-		BulkGeolocationRequest(*body).Execute()
+		BulkIpReputationV2Request(*body).Execute()
 	if err != nil {
 		log.Fatal(err)
 	}

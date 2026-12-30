@@ -1145,7 +1145,7 @@ end
 # Bulk IP Reputation (v2.0)
 #
 # Parameters for bulkIpReputationV2 (POST /v2.0/security):
-#   - body: BulkGeolocationRequest (required): request body object
+#   - body: BulkIpReputationV2Request (required): request body object
 
 require "json"
 require "whoisfreaks"
@@ -1157,7 +1157,7 @@ end
 
 api = WhoisFreaks::IPReputationApi.new
 
-request = WhoisFreaks::BulkGeolocationRequest.new(ips: ["1.1.1.1", "2.2.2.2", "8.8.8.8"])
+request = WhoisFreaks::BulkIpReputationV2Request.new(ips: ["1.1.1.1", "2.2.2.2", "8.8.8.8"])
 
 begin
   results = api.bulk_ip_reputation_v2(request)

@@ -102,8 +102,9 @@ def method_name(op_id, lang):
 import json
 
 # Inline request bodies become models named <OperationId>Request, except that
-# openapi-generator reuses the first model when two inline schemas are identical
-# (bulkIpReputation's body is the same as bulkGeolocation's: BulkGeolocationRequest).
+# openapi-generator reuses the first model when two inline schemas are identical,
+# example included (bulkIpReputation's body is the same as bulkGeolocation's, so it
+# is BulkGeolocationRequest; bulkIpReputationV2's has an example, so it is not).
 _INLINE_BODY_NAMES = {}
 def _body_model(op):
     rb = op.get("requestBody")
@@ -112,7 +113,7 @@ def _body_model(op):
     sch = ((deref(rb).get("content") or {}).get("application/json") or {}).get("schema") or {}
     if sch.get("$ref"):
         return sch["$ref"].split("/")[-1]
-    key = json.dumps({k: v for k, v in sch.items() if k != "example"}, sort_keys=True)
+    key = json.dumps(sch, sort_keys=True)
     if key not in _INLINE_BODY_NAMES:
         oid = op.get("operationId") or ""
         _INLINE_BODY_NAMES[key] = oid[:1].upper() + oid[1:] + "Request"

@@ -11,7 +11,7 @@ import com.whoisfreaks.client.ApiClient;
 import com.whoisfreaks.client.Configuration;
 import com.whoisfreaks.client.api.DnsApi;
 import com.whoisfreaks.client.auth.ApiKeyAuth;
-import com.whoisfreaks.client.model.HistoricalDnsResponseV2_2;
+import com.whoisfreaks.client.model.HistoricalDnsResponseV22;
 
 public class DnsHistoricalV23 {
     public static void main(String[] args) throws Exception {
@@ -21,7 +21,7 @@ public class DnsHistoricalV23 {
         DnsApi api = new DnsApi(client);
 
         // dnsHistoricalV23(domainName, type, page, sort, sortBy, format); null leaves an optional parameter unset
-        HistoricalDnsResponseV2_2 result = api.dnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
+        HistoricalDnsResponseV22 result = api.dnsHistoricalV23("whoisfreaks.com", "A,MX,TXT", 1, null, null, null);
         System.out.println(result);
     }
 }
