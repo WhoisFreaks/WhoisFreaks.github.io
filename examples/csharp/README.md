@@ -30,6 +30,7 @@ Install: see the [C# / .NET guide](../../docs/languages/csharp.md). Set the `WHO
 
 ## Typosquatting
 - [`Typosquatting.cs`](Typosquatting.cs): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.cs`](TyposquattingV31.cs): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.cs`](SubdomainTyposquatting.cs): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

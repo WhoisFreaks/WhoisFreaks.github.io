@@ -30,6 +30,7 @@ Install: see the [Java guide](../../docs/languages/java.md). Set the `WHOISFREAK
 
 ## Typosquatting
 - [`Typosquatting.java`](Typosquatting.java): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.java`](TyposquattingV31.java): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.java`](SubdomainTyposquatting.java): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

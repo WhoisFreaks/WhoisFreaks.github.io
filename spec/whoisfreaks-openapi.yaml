@@ -2798,6 +2798,78 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+  /v3.1/domain/typos:
+    get:
+      tags:
+        - Typosquatting
+      summary: Typosquatting Lookup with Variant Type (v3.1)
+      description: >-
+        Find registered domains that look like a brand. Same request, results
+        and price as v3.0; v3.1 also returns variantType for each domain, which
+        says what kind of lookalike it is. Pass either keyword or pattern, not
+        both. 5 credits per page.
+      operationId: typosquattingV31
+      parameters:
+        - name: keyword
+          description: "Brand or label to find lookalike domains for. Pass either keyword or pattern, not both."
+          in: query
+          schema:
+            type: string
+          example: whoisfreaks
+        - name: pattern
+          description: "Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both."
+          in: query
+          schema:
+            type: string
+          example: "whois*"
+        - name: pageToken
+          description: "Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it."
+          in: query
+          schema:
+            type: string
+        - name: includeCombos
+          description: "Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page."
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TyposquattingResponseV3_1"
+              example:
+                status: true
+                totalRecords: 24912
+                currentPage: 1
+                totalPages: 250
+                hasNextPage: true
+                nextPageToken: eyJkb21haW5OYW1lIjoiNHBheXBhbC5jb20iLCJjdXJyZW50UGFnZSI6MX0=
+                domains:
+                - domainName: 0aypal.com
+                  createDate: '2007-08-11'
+                  expiryDate: '2027-08-11'
+                  lastSeen: '2026-09-17'
+                  isDropped: false
+                  variantType: keyboard_slip
+                - domainName: 0paypal.com
+                  createDate: '2025-05-30'
+                  expiryDate: '2027-05-30'
+                  lastSeen: '2026-07-06'
+                  isDropped: false
+                  variantType: typo
+                - domainName: 1paypal.com
+                  createDate: '2026-02-02'
+                  expiryDate: '2027-02-02'
+                  lastSeen: '2026-07-18'
+                  isDropped: false
+                  variantType: typo
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /v3.0/subdomains/typos:
     get:
       tags:
@@ -7679,6 +7751,51 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/TyposquattingDomain"
+      additionalProperties: true
+    TyposquattingDomainV3_1:
+      type: object
+      properties:
+        domainName:
+          type: string
+        createDate:
+          type: string
+        expiryDate:
+          type: string
+        lastSeen:
+          type: string
+        isDropped:
+          type: boolean
+        variantType:
+          type: string
+          enum:
+            - typo
+            - keyboard_slip
+            - homoglyph
+            - added_word
+            - other_extension
+            - pattern_match
+          description: "Kind of lookalike the domain is. typo: a misspelling. keyboard_slip: one letter swapped for the key beside it. homoglyph: looks like the brand, such as 0 for o or a Cyrillic letter in an xn-- name. added_word: the brand plus a word. other_extension: the exact name on any extension. pattern_match: only matches the wildcards of the pattern."
+          example: homoglyph
+      additionalProperties: true
+    TyposquattingResponseV3_1:
+      type: object
+      properties:
+        status:
+          type: boolean
+        totalRecords:
+          type: integer
+        currentPage:
+          type: integer
+        totalPages:
+          type: integer
+        hasNextPage:
+          type: boolean
+        nextPageToken:
+          type: string
+        domains:
+          type: array
+          items:
+            $ref: "#/components/schemas/TyposquattingDomainV3_1"
       additionalProperties: true
     SslUnitInfo:
       type: object

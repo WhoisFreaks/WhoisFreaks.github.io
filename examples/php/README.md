@@ -30,6 +30,7 @@ Install: see the [PHP guide](../../docs/languages/php.md). Set the `WHOISFREAKS_
 
 ## Typosquatting
 - [`Typosquatting.php`](Typosquatting.php): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.php`](TyposquattingV31.php): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.php`](SubdomainTyposquatting.php): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL
