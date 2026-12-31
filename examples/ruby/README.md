@@ -30,6 +30,7 @@ Install: see the [Ruby guide](../../docs/languages/ruby.md). Set the `WHOISFREAK
 
 ## Typosquatting
 - [`Typosquatting.rb`](Typosquatting.rb): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.rb`](TyposquattingV31.rb): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.rb`](SubdomainTyposquatting.rb): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

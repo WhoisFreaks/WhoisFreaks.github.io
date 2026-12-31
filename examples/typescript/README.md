@@ -30,6 +30,7 @@ Install: see the [TypeScript guide](../../docs/languages/typescript.md). Set the
 
 ## Typosquatting
 - [`Typosquatting.ts`](Typosquatting.ts): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.ts`](TyposquattingV31.ts): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.ts`](SubdomainTyposquatting.ts): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

@@ -22,6 +22,7 @@ _SHOW_OPTIONAL = {
     "domainAvailabilityV2": {"sug": True, "count": None},
     "dnsLive": {"domainName": None},
     "typosquatting": {"keyword": None},
+    "typosquattingV31": {"keyword": None},
 }
 
 

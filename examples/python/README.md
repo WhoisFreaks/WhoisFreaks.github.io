@@ -30,6 +30,7 @@ Install: see the [Python guide](../../docs/languages/python.md). Set the `WHOISF
 
 ## Typosquatting
 - [`Typosquatting.py`](Typosquatting.py): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.py`](TyposquattingV31.py): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.py`](SubdomainTyposquatting.py): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

@@ -30,6 +30,7 @@ Install: see the [Swift guide](../../docs/languages/swift.md). Set the `WHOISFRE
 
 ## Typosquatting
 - [`Typosquatting.swift`](Typosquatting.swift): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.swift`](TyposquattingV31.swift): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.swift`](SubdomainTyposquatting.swift): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

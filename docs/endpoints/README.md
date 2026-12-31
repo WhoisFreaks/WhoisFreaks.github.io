@@ -1,17 +1,17 @@
 # Endpoint Reference
 
-The WhoisFreaks API exposes **104 endpoints** across **25 categories**, organized into 3 sections. Every endpoint is available in all 10 SDKs.
+The WhoisFreaks API exposes **105 endpoints** across **25 categories**, organized into 3 sections. Every endpoint is available in all 10 SDKs.
 
 ## API Solutions
 
 Real-time and on-demand lookup APIs. Query a single domain, IP, or ASN and get structured JSON (or XML) back immediately.
 
-36 endpoints across 13 categories. See the [API Solutions overview](api-solutions.md).
+37 endpoints across 13 categories. See the [API Solutions overview](api-solutions.md).
 
 - [WHOIS](whois.md): 6 endpoints
 - [DNS](dns.md): 10 endpoints
 - [Domain Availability](domain-availability.md): 4 endpoints
-- [Typosquatting](typosquatting.md): 2 endpoints
+- [Typosquatting](typosquatting.md): 3 endpoints
 - [SSL](ssl.md): 2 endpoints
 - [Geolocation](geolocation.md): 2 endpoints
 - [Subdomains](subdomains.md): 1 endpoint
@@ -73,6 +73,7 @@ Manage your account, monitor API usage and credits, and rotate your API key.
 | API Solutions | Domain Availability | GET | `/v3.0/domain/availability` | `domainAvailabilityV3` |
 | API Solutions | Domain Availability | POST | `/v3.0/domain/availability` | `bulkDomainAvailabilityV3` |
 | API Solutions | Typosquatting | GET | `/v3.0/domain/typos` | `typosquatting` |
+| API Solutions | Typosquatting | GET | `/v3.1/domain/typos` | `typosquattingV31` |
 | API Solutions | Typosquatting | GET | `/v3.0/subdomains/typos` | `subdomainTyposquatting` |
 | API Solutions | SSL | GET | `/v1.0/ssl/live` | `sslLookup` |
 | API Solutions | SSL | GET | `/v2.0/ssl/live` | `sslLookupV2` |

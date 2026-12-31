@@ -30,6 +30,7 @@ Install: see the [Kotlin guide](../../docs/languages/kotlin.md). Set the `WHOISF
 
 ## Typosquatting
 - [`Typosquatting.kt`](Typosquatting.kt): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.kt`](TyposquattingV31.kt): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.kt`](SubdomainTyposquatting.kt): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL

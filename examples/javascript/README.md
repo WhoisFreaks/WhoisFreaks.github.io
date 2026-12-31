@@ -30,6 +30,7 @@ Install: see the [JavaScript guide](../../docs/languages/javascript.md). Set the
 
 ## Typosquatting
 - [`Typosquatting.js`](Typosquatting.js): Typosquatting Lookup (`GET /v3.0/domain/typos`)
+- [`TyposquattingV31.js`](TyposquattingV31.js): Typosquatting Lookup with Variant Type (v3.1) (`GET /v3.1/domain/typos`)
 - [`SubdomainTyposquatting.js`](SubdomainTyposquatting.js): Subdomain Typosquatting Lookup (`GET /v3.0/subdomains/typos`)
 
 ## SSL
