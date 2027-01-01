@@ -3400,7 +3400,7 @@ paths:
       tags:
         - Subdomains
       summary: Subdomains Lookup
-      description: All subdomains including nested. 2 credits per query.
+      description: "Subdomains including nested, 100 per page, up to the first 500,000 of a domain. 2 credits per query. For the full list, use the Subdomains Database: https://whoisfreaks.com/products/subdomains-database"
       operationId: subdomains
       parameters:
         - name: domain
@@ -3433,7 +3433,7 @@ paths:
               - active
               - inactive
         - name: page
-          description: "Page of results to return. Defaults to 1."
+          description: "Page of results to return. Defaults to 1. The last page is 5000, a later one returns a 400 error."
           in: query
           schema:
             type: integer
@@ -7557,10 +7557,12 @@ components:
           type: integer
         total_pages:
           type: integer
+          description: "Number of pages you can request, never more than 5000. It is an estimate when total_records is one."
         query_time:
           type: string
         total_records:
           type: integer
+          description: "Number of subdomains found. It is an estimate for a domain with too many records to count on every request."
         subdomains:
           type: array
           items:

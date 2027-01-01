@@ -10,7 +10,7 @@ Subdomain enumeration
 
 `GET https://api.whoisfreaks.com/v1.0/subdomains`
 
-All subdomains including nested. 2 credits per query.
+Subdomains including nested, 100 per page, up to the first 500,000 of a domain. 2 credits per query. For the full list, use the Subdomains Database: https://whoisfreaks.com/products/subdomains-database
 
 **Parameters**
 
@@ -20,7 +20,7 @@ All subdomains including nested. 2 credits per query.
 | `after` | query | no | string (date) |  | Only return records created after this date, in YYYY-MM-DD format. Defaults to the oldest record held, and must not be in the future or later than before. |
 | `before` | query | no | string (date) |  | Only return records created before this date, in YYYY-MM-DD format. Defaults to today, and must not be in the future. |
 | `status` | query | no | string |  | Limit results to active or inactive subdomains. Both are returned when the parameter is left out. (one of: active, inactive) |
-| `page` | query | no | integer | `1` | Page of results to return. Defaults to 1. |
+| `page` | query | no | integer | `1` | Page of results to return. Defaults to 1. The last page is 5000, a later one returns a 400 error. |
 | `format` | query | no | string | `json` | Response format. JSON when the parameter is left out. (one of: json, xml) |
 
 **Response** (`SubdomainsResponse`)
@@ -30,9 +30,9 @@ All subdomains including nested. 2 credits per query.
 | `domain` | string |  |
 | `status` | boolean |  |
 | `current_page` | integer |  |
-| `total_pages` | integer |  |
+| `total_pages` | integer | Number of pages you can request, never more than 5000. It is an estimate when total_records is one. |
 | `query_time` | string |  |
-| `total_records` | integer |  |
+| `total_records` | integer | Number of subdomains found. It is an estimate for a domain with too many records to count on every request. |
 | `subdomains` | array&lt;Subdomain&gt; |  |
 
 <details markdown="1">
@@ -76,7 +76,7 @@ with whoisfreaks.ApiClient(config) as client:
     #   after (datetime.date, optional, keyword): Only return records created after this date, in YYYY-MM-DD format. Defaults t...
     #   before (datetime.date, optional, keyword): Only return records created before this date, in YYYY-MM-DD format. Defaults ...
     #   status (str, optional, keyword): Limit results to active or inactive subdomains. Both are returned when the pa...; one of active, inactive
-    #   page (int, optional, keyword): Page of results to return. Defaults to 1; default 1
+    #   page (int, optional, keyword): Page of results to return. Defaults to 1. The last page is 5000, a later one ...; default 1
     #   format (str, optional, keyword): Response format. JSON when the parameter is left out; one of json, xml; default "json"
     result = api.subdomains("whoisfreaks.com", page=1)
     print(json.dumps(result.to_dict(), indent=2))
@@ -101,7 +101,7 @@ const api = new SubdomainsApi(config);
 //   after (Date, optional): Only return records created after this date, in YYYY-MM-DD format. Defaults t...
 //   before (Date, optional): Only return records created before this date, in YYYY-MM-DD format. Defaults ...
 //   status ("active" | "inactive", optional): Limit results to active or inactive subdomains. Both are returned when the pa...
-//   page (number, optional): Page of results to return. Defaults to 1; default 1
+//   page (number, optional): Page of results to return. Defaults to 1. The last page is 5000, a later one ...; default 1
 //   format ("json" | "xml", optional): Response format. JSON when the parameter is left out; default "json"
 async function main(): Promise<void> {
   const result = await api.subdomains({ domain: "whoisfreaks.com", page: 1 });
@@ -132,7 +132,7 @@ main().catch(async (err: unknown) => {
 //   - after (string, optional): Only return records created after this date, in YYYY-MM-DD format. Defaults to the olde...
 //   - before (string, optional): Only return records created before this date, in YYYY-MM-DD format. Defaults to today, ...
 //   - status (string (one of: active, inactive), optional): Limit results to active or inactive subdomains. Both are returned when the parameter is...
-//   - page (integer, optional): Page of results to return. Defaults to 1.
+//   - page (integer, optional): Page of results to return. Defaults to 1. The last page is 5000, a later one returns a ...
 //   - format (string (one of: json, xml), optional): Response format. JSON when the parameter is left out.
 
 package main
